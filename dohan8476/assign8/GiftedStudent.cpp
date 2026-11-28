@@ -11,18 +11,8 @@ GiftedStudent::~GiftedStudent() = default;
 GiftedStudent::GiftedStudent(const MyString &studentID, const MyString &studentName,
                              const MyString &middleSchoolName, const MyString &course, const MyString &phoneNumber,
                              const MyString &parentName, const MyString &parentPhoneNumber)
-            : studentID(studentID), middleSchoolName(middleSchoolName),
-            parentName(parentName), parentPhoneNumber(parentPhoneNumber) {
-
-        this->studentName = studentName;
-        this->course = course;
-        this->phoneNumber = phoneNumber;
-}
-
-void GiftedStudent::input() {
-    cin >> studentID >> studentName >> middleSchoolName >> course >>
-            phoneNumber >> parentName >> parentPhoneNumber;
-}
+            : AdStudent(studentName, course, phoneNumber), studentID(studentID), middleSchoolName(middleSchoolName),
+            parentName(parentName), parentPhoneNumber(parentPhoneNumber) {}
 
 void GiftedStudent::modify() {
     cout << "Input Modified Info with School Course Tel ParentName ParentTel\n";

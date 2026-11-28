@@ -7,20 +7,12 @@ LifeLongStudent::LifeLongStudent() = default;
 
 LifeLongStudent::LifeLongStudent(const MyString &studentID, const MyString &studentName,
     const MyString &course, int fee, const MyString &phoneNumber)
-        :studentID(studentID), fee(fee){
-    this->studentName = studentName;
-    this->course = course;
-    this->phoneNumber = phoneNumber;
-}
+        : AdStudent(studentName, course, phoneNumber), studentID(studentID), fee(fee){}
 
 LifeLongStudent::~LifeLongStudent() = default;
 
 const MyString &LifeLongStudent::getID() const {
     return this->studentID;
-}
-
-void LifeLongStudent::input() {
-    cin >> studentID >> studentName >> course >> fee >> phoneNumber;
 }
 
 void LifeLongStudent::modify() {

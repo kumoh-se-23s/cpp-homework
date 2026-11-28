@@ -16,7 +16,6 @@ class GiftedStudent : public AdStudent {
         ~GiftedStudent() override;
 
         const MyString& getID() const override { return studentID; }
-        void input() override;
         void modify() override;
         MyString toString() const override;
         MyString toFileFormatString() const override;

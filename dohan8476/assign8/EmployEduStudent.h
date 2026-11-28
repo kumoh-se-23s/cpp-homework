@@ -12,12 +12,15 @@ class EmployEduStudent : public AdStudent{
 
     public:
         EmployEduStudent();
+        //file 읽을 때 사용
         EmployEduStudent(const MyString& studentID, const MyString& studentName, const MyString& companyName,
                      const MyString& position, const MyString& course, const MyString& phoneNumber);
+        //insert 등 console에서 생성때 사용
+        EmployEduStudent(const MyString& studentName, const MyString& companyName,
+                 const MyString& position, const MyString& course, const MyString& phoneNumber);
         ~EmployEduStudent() override;
 
         const MyString& getID() const override;
-        void input() override;
         void modify() override;
         MyString toString() const override;
         MyString toFileFormatString() const override;

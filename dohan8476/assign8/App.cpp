@@ -1,10 +1,8 @@
 #include "App.h"
 #include "FileIO.h"
-#include "GiftedStudent.h"
-#include "LifeLongStudent.h"
-#include "EmployEduStudent.h"
-#include "ShortTermEduStudent.h"
 #include <iostream>
+
+#include "StudentFactory.h"
 
 using namespace std;
 
@@ -66,14 +64,8 @@ void App::handleInsert() {
     cout << "Input: ";
     cin >> type;
 
-    AdStudent* student = nullptr;
-    if (type == "Gifted") student = new GiftedStudent();
-    else if (type == "LifeLong") student = new LifeLongStudent();
-    else if (type == "EmployeeEdu") student = new EmployEduStudent();
-    else if (type == "ShortTermEdu") student = new ShortTermEduStudent();
-    else return;
-
-    student->input();
+    AdStudent* student = StudentFactory::createFromConsole(type, cin);
+    if (student == nullptr) return;
 
     if (studentList.find(student->getID()) != nullptr) {
         cout << "<ERROR> The same ID already exists." << endl;

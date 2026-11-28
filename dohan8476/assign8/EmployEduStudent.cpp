@@ -9,17 +9,17 @@ EmployEduStudent::EmployEduStudent() = default;
 
 EmployEduStudent::EmployEduStudent(const MyString &studentID, const MyString &studentName, const MyString &companyName,
     const MyString &position, const MyString &course, const MyString &phoneNumber)
-        : studentID(studentID),companyName(companyName),position(position){
-    this->studentName = studentName;
-    this->course = course;
-    this->phoneNumber = phoneNumber;
-
-    //nextID 동기화
+        : AdStudent(studentName, course, phoneNumber), studentID(studentID),companyName(companyName),position(position){
+    //file에서 넘어오는 nextID 동기화
     int num = stoi(studentID, 1);
     if (num >= nextID) {
         nextID = num + 1;
     }
 }
+
+EmployEduStudent::EmployEduStudent(const MyString& studentName, const MyString& companyName,
+    const MyString& position, const MyString& course, const MyString& phoneNumber)
+    : AdStudent(studentName, course, phoneNumber), studentID(generateID()), companyName(companyName), position(position) {}
 
 EmployEduStudent::~EmployEduStudent() = default;
 
@@ -35,11 +35,6 @@ MyString EmployEduStudent::generateID() {
 
 const MyString &EmployEduStudent::getID() const {
     return studentID;
-}
-
-void EmployEduStudent::input() {
-    studentID = generateID();
-    cin >> studentName >> companyName >> position >> course >> phoneNumber;
 }
 
 void EmployEduStudent::modify() {

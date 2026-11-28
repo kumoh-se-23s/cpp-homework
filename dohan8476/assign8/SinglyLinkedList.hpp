@@ -7,6 +7,9 @@ class SinglyLinkedList {
     public:
         SinglyLinkedList() : head(nullptr), size(0) {}
         ~SinglyLinkedList() { clear(); }
+        //여기서도 복사방지
+        SinglyLinkedList(const SinglyLinkedList&) = delete;
+        SinglyLinkedList& operator=(const SinglyLinkedList&) = delete;
 
         void add(T* newNode);
         void insert(int index, T* newNode);

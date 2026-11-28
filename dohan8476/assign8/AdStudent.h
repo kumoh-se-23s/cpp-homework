@@ -8,6 +8,8 @@ class AdStudent {
         MyString studentName;
         MyString course;
         MyString phoneNumber;
+        AdStudent() = default;
+        AdStudent(const MyString& studentName, const MyString& course, const MyString& phoneNumber);
 
     public:
         virtual ~AdStudent();
@@ -17,12 +19,11 @@ class AdStudent {
         bool operator ==(const AdStudent& other) const;
         bool operator ==(const MyString& key) const;
 
-        [[nodiscard]] const MyString& getName() const;
-        [[nodiscard]] const MyString& getCourse() const;
-        [[nodiscard]] const MyString& getPhoneNumber() const;
+        const MyString& getName() const;
+        const MyString& getCourse() const;
+        const MyString& getPhoneNumber() const;
 
         virtual const MyString& getID() const = 0;
-        virtual void input() = 0;
         virtual void modify() = 0;
         virtual MyString toString() const = 0;
         virtual MyString toFileFormatString() const = 0;

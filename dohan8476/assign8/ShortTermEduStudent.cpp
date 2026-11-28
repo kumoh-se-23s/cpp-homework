@@ -9,17 +9,17 @@ ShortTermEduStudent::ShortTermEduStudent() = default;
 
 ShortTermEduStudent::ShortTermEduStudent(const MyString &studentID, const MyString &studentName,
     const MyString &course, const MyString &offerDepartment, const MyString &phoneNumber)
-        :studentID(studentID), offerDepartment(offerDepartment){
-    this->studentName = studentName;
-    this->course = course;
-    this->phoneNumber = phoneNumber;
-
-    //nextID 동기화
+        : AdStudent(studentName, course, phoneNumber), studentID(studentID), offerDepartment(offerDepartment){
+    //file에서 넘어오는 nextID 동기화
     int num = stoi(studentID, 1);
     if (num >= nextID) {
         nextID = num + 1;
     }
 }
+
+ShortTermEduStudent::ShortTermEduStudent(const MyString& studentName, const MyString& course,
+    const MyString& offerDepartment, const MyString& phoneNumber)
+    : AdStudent(studentName, course, phoneNumber), studentID(generateID()), offerDepartment(offerDepartment) {}
 
 ShortTermEduStudent::~ShortTermEduStudent() = default;
 
@@ -37,10 +37,6 @@ const MyString &ShortTermEduStudent::getID() const {
     return studentID;
 }
 
-void ShortTermEduStudent::input() {
-    studentID = generateID();
-    cin >> studentName >> course >> offerDepartment >> phoneNumber;
-}
 
 void ShortTermEduStudent::modify() {
     cout << "Input Modified Info with Course Dept Tel\n";

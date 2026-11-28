@@ -12,7 +12,6 @@ class LifeLongStudent : public AdStudent{
         ~LifeLongStudent() override;
 
         const MyString& getID() const override;
-        void input() override;
         void modify() override;
         MyString toString() const override;
         MyString toFileFormatString() const override;
