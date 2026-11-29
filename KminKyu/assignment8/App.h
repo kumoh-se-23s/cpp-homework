@@ -21,7 +21,7 @@ private:
     bool loadFromFile();
 
     //파일으로 학생 정보를 저장하는 메소드
-    bool saveToFile();
+    void saveToFile();
 
     void insert();
 

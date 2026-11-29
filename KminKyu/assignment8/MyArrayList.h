@@ -42,6 +42,8 @@ public:
 private:
     void resize();
 };
+template <typename T>
+std::ostream& operator<<(std::ostream& out, const MyArrayList<T>& arrayList);
 
 
 #include "MyArrayList.tpp"

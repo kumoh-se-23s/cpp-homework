@@ -12,6 +12,8 @@ App::App(int argc, char* argv[]) : fileIO(argc > 1 ? argv[1] : nullptr) {
     if (!loadFromFile()) {
         fileIO.closeRead();
     }
+    cout << "*********************************************\n"
+            "--------- AdStudent List ---------\n";
     cout << controller;
 }
 
@@ -107,6 +109,18 @@ bool App::loadFromFile() {
 }
 
 bool App::saveToFile() {
+    char command = '\0';
+    MyString clear;
+    while (command != 'W' && command != 'C' && command != 'w' && command != 'c') {
+        if (!(cin >> command)) {
+            cin.clear();
+            getline(cin, clear);
+        } else {
+            if (command != 'W' && command != 'C' && command != 'w' && command != 'c') {
+                cout << "<ERROR> Invalid Input\n";
+            }
+        }
+    }
     if (!fileIO.openWrite()) {
         return false;
     }
