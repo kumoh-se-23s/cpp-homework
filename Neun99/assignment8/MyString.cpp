@@ -225,11 +225,28 @@ MyString MyString::trim() const {
     int startIdx;
     int endIdx;
 
-    for (startIdx = 0; startIdx < size && isWhiteSpace(str[startIdx]); startIdx++) {
-    }
-    for (endIdx = size - 1; endIdx >= 0 && isWhiteSpace(str[endIdx]); endIdx--) {
-    }
+    for (startIdx = 0; startIdx < size && isWhiteSpace(str[startIdx]); startIdx++) {}
+    for (endIdx = size - 1; endIdx >= 0 && isWhiteSpace(str[endIdx]); endIdx--) {}
     return substr(startIdx, endIdx - startIdx + 1);
+}
+
+//패딩
+MyString MyString::padding(int width, char filler) const {
+    int newSize = max(width, size);
+    MyString result = MyString(newSize);
+
+    int idx;
+    for (idx = 0; idx < width - size; idx++) {
+        result.str[idx] = filler;
+    }
+
+    for (int srcIdx = 0; srcIdx < size; srcIdx++, idx++) {
+        result.str[idx] = str[srcIdx];
+    }
+
+    result.size = newSize;
+    result.str[newSize] = '\0';
+    return result;
 }
 
 //연산자 오버로딩--------------------
@@ -558,4 +575,11 @@ int MyString::compareTo(const char *chArr, int chArrSize) const {
             return -1;
     }
     return 0;
+}
+
+//padding용 더 큰 수 리턴
+int MyString::max(int val1, int val2) {
+    if (val1 >= val2)
+        return val1;
+    return val2;
 }

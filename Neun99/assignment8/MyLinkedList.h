@@ -1,5 +1,4 @@
 #pragma once
-#include "Node.h"
 #include "MyIterator.hpp"
 
 template<typename T>
@@ -9,8 +8,8 @@ public:
     ~MyLinkedList();
 
     void addAsc(T* newItem);
-    template <typename K> bool remove(const K& key);
-    template <typename K> T* getByKey(const K& key) const;
+    template <typename K> void remove(const K& key);
+    template <typename K> T* findByKey(const K& key) const;
     MyIterator<T> getIterator() const;
 private:
     Node<T>* head;

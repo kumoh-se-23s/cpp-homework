@@ -2,7 +2,7 @@
 #include "Node.h"
 
 template<typename T>
-Node<T>::Node(const T *item) {
+Node<T>::Node(T *item) {
     this->item = item;
     nextNode = nullptr;
 }
@@ -23,11 +23,11 @@ Node<T> *Node<T>::getNextNode() const {
 }
 
 template<typename T>
-void Node<T>::setItem(const T *item) {
+void Node<T>::setItem(T *item) {
     this->item = item;
 }
 
 template<typename T>
-void Node<T>::setNextNode(const Node *nextNode) {
+void Node<T>::setNextNode(Node *nextNode) {
     this->nextNode = nextNode;
 }

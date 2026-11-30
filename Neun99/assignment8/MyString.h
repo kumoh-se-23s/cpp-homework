@@ -31,6 +31,7 @@ public:
     MyString &replace(int pos, int len, const MyString &subStr);
     MyString &erase(int pos, int cnt);
     MyString trim() const;
+    MyString padding(int width, char filler) const;
     void clear();
 
     //연산자 오버로딩-------------
@@ -78,6 +79,7 @@ private:
     void replaceChArr(const char *chArr, int chArrSize, int pos, int len);
     int compareTo(const char *chArr, int chArrSize) const;
     static int min(int val1, int val2);
+    static int max(int val1, int val2);
 };
 
 ostream &operator<<(ostream &out, const MyString &str);

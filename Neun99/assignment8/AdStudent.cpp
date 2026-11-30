@@ -35,6 +35,10 @@ void AdStudent::setTel(const MyString &tel) {
 }
 
 // 연산자오버로딩------------------------------------------
+bool AdStudent::operator==(const MyString &key) const {
+    return getKey() == key || getTel() == key;
+}
+
 bool AdStudent::operator==(const AdStudent &std2) const {
     if (name == std2.name)
         return tel == std2.tel;
@@ -42,7 +46,7 @@ bool AdStudent::operator==(const AdStudent &std2) const {
 }
 
 bool AdStudent::operator!=(const AdStudent &std2) const {
-    return this != &std2;
+    return !(*this == std2);
 }
 
 bool AdStudent::operator>(const AdStudent &std2) const {

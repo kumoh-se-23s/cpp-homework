@@ -19,8 +19,8 @@ void MyLinkedList<T>::addAsc(T* newItem) {
 
     bool isInserted = false;
     Node<T>* preNode = head;
-    for (Node<T> curNode = head->getNextNode(); !isInserted && curNode != nullptr; curNode = curNode->getNextNode()) {
-        if (curNode.getItem() > newItem) {
+    for (Node<T> *curNode = head->getNextNode(); !isInserted && curNode != nullptr; curNode = curNode->getNextNode()) {
+        if (*curNode->getItem() > *newItem) {
             addAfter(newNode, preNode);
             isInserted = true;
         }
@@ -33,9 +33,9 @@ void MyLinkedList<T>::addAsc(T* newItem) {
 //키값으로 찾아 반환
 template<typename T>
 template<typename K>
-T *MyLinkedList<T>::getByKey(const K &key) const {
-    for (Node<T> curNode = head->getNextNode(); curNode != nullptr; curNode = curNode.getNextNode()) {
-        if (curNode->getItem() == key)
+T *MyLinkedList<T>::findByKey(const K &key) const {
+    for (Node<T> *curNode = head->getNextNode(); curNode != nullptr; curNode = curNode->getNextNode()) {
+        if (*curNode->getItem() == key)
             return curNode->getItem();
     }
     return nullptr; //다 돌았는데 없으면
@@ -51,16 +51,15 @@ MyIterator<T> MyLinkedList<T>::getIterator() const {
 //키값 제거
 template<typename T>
 template<typename K>
-bool MyLinkedList<T>::remove(const K &key) {
+void MyLinkedList<T>::remove(const K &key) {
     Node<T>* preNode = head;
-    for (Node<T> curNode = head->getNextNode(); curNode != nullptr; curNode = curNode.getNextNode()) {
-        if (curNode.getItem() == key) { //찾았으면 지우고 true리턴
+    for (Node<T> *curNode = head->getNextNode(); curNode != nullptr; curNode = curNode->getNextNode()) {
+        if (*curNode->getItem() == key) { //찾았으면 삭제
             removeAfter(preNode);
-            return true;
+            return;
         }
         preNode = curNode;
     }
-    return false; //없으면 false
 }
 
 //private-----------------------------------------
@@ -68,7 +67,7 @@ bool MyLinkedList<T>::remove(const K &key) {
 template<typename T>
 void MyLinkedList<T>::addAfter(Node<T> *newNode, Node<T> *preNode) {
     newNode->setNextNode(preNode->getNextNode());
-    preNode->setNextNode(preNode);
+    preNode->setNextNode(newNode);
 }
 
 //인자 뒤 삭제

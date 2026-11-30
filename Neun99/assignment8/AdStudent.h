@@ -12,6 +12,7 @@ public:
     const MyString &getName() const;
     const MyString &getCourse() const;
     const MyString &getTel() const;
+    virtual const MyString &getKey() const = 0;
 
     //setter
     void setName(const MyString &name);
@@ -21,11 +22,14 @@ public:
     //기능
     virtual MyString toStringForPrint() const = 0;
     virtual MyString toStringForSave() const = 0;
-    virtual void modify() = 0;
+    virtual AdStudent *clone() const = 0;
+    virtual MyString getModifyMessage() const = 0;
+    virtual void modify(istream& in) = 0;
+
 
     //연산자 오버로딩
     //TODO: 안쓰는거 정리하기
-    virtual bool operator==(const MyString& key) const = 0;
+    bool operator==(const MyString& key) const;
     bool operator==(const AdStudent &std2) const;
     bool operator!=(const AdStudent &std2) const;
     bool operator<(const AdStudent &std2) const;

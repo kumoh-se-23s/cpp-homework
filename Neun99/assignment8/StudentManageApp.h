@@ -19,13 +19,15 @@ private:
     void savefile(const char* file);
 
     void printMenu();
+    void handleInput(int input, const char* file);
 
     void viewAll() const;
     void search();
     void insert();
     void modify();
     void remove();
+    void exit(const char* file);
 
-    AdStudent* createStudentWithFile(const MyString& type, ifstream& in);
-    AdStudent* createStudentWithInput(const MyString& type, istream& in);
+    AdStudent* createStudentWithFile(ifstream& in);
+    AdStudent* createStudentWithInput();
 };

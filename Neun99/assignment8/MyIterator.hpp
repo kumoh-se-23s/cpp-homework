@@ -2,14 +2,19 @@
 #include "MyIterator.h"
 
 template<typename T>
-MyIterator<T>::MyIterator(const Node<T>* head) {
+MyIterator<T>::MyIterator(Node<T>* head) {
     cursor = head;
+}
+
+template<typename T>
+const T &MyIterator<T>::get() {
+    return *cursor->getItem();
 }
 
 template<typename T>
 const T &MyIterator<T>::next(){
     cursor = cursor->getNextNode();
-    return cursor->getItem();
+    return *cursor->getItem();
 }
 
 template<typename T>

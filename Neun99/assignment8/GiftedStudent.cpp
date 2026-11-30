@@ -9,10 +9,14 @@ GiftedStudent::GiftedStudent(const MyString &key, const MyString &name, const My
     this->parentTel = parentTel;
 }
 
+const MyString &GiftedStudent::getKey() const {
+    return key;
+}
+
 MyString GiftedStudent::toStringForPrint() const {
     MyString result = "[Gifted] ";
     result += getName() + "(" + key + ") " + middleSchoolName + " " + getCourse() + " " + getTel() + " ";
-    result += parentName + "(" + parentTel + ")\n";
+    result += parentName + "(" + parentTel + ")";
     return result;
 }
 
@@ -23,18 +27,20 @@ MyString GiftedStudent::toStringForSave() const {
     return result;
 }
 
-void GiftedStudent::modify() {
-    cout << "Current: " << toStringForPrint() << endl;
-    cout << "Input Modified Info with School Course Tel ParentName ParentTel" << endl;
+AdStudent *GiftedStudent::clone() const {
+    AdStudent* newStudent = new GiftedStudent(key, getName(), middleSchoolName, getCourse(), getTel(), parentName, parentTel);
+    return newStudent;
+}
 
+MyString GiftedStudent::getModifyMessage() const {
+    MyString result = "Input Modified Info with School Course Tel ParentName ParentTel";
+    return result;
+}
+
+void GiftedStudent::modify(istream& in) {
     MyString newCourse, newTel;
-    cin >> middleSchoolName >> newCourse >> newTel >> parentName >> parentTel;
+    in >> middleSchoolName >> newCourse >> newTel >> parentName >> parentTel;
     setCourse(newCourse);
     setTel(newTel);
-
-    cout << "<UPDATE> " << toStringForPrint() << endl;
 }
 
-bool GiftedStudent::operator==(const MyString &key) const {
-    return this->key == key || getTel() == key;
-}

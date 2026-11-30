@@ -42,4 +42,6 @@ add_executable(practice_ground practice_ground/testzone.cpp)
 
 #add_executable(assignment6 assignment6/main.cpp assignment6/MyString.cpp)
 
-add_executable(assignment7 assignment7/main.cpp assignment7/Student.cpp assignment7/StudentNode.cpp assignment7/IdHashNode.cpp assignment7/GroupHashNode.cpp assignment7/IdHashMap.cpp assignment7/GroupHashMap.cpp assignment7/StudentMultiList.cpp assignment7/MyString.cpp assignment7/ManageCircleApp.cpp)
+#add_executable(assignment7 assignment7/main.cpp assignment7/Student.cpp assignment7/StudentNode.cpp assignment7/IdHashNode.cpp assignment7/GroupHashNode.cpp assignment7/IdHashMap.cpp assignment7/GroupHashMap.cpp assignment7/StudentMultiList.cpp assignment7/MyString.cpp assignment7/ManageCircleApp.cpp)
+
+add_executable(assignment8 assignment8/main.cpp assignment8/StudentManageApp.cpp assignment8/MyLinkedList.hpp assignment8/MyIterator.hpp assignment8/Node.hpp assignment8/AdStudent.cpp assignment8/EmployeeEduStudent.cpp assignment8/GiftedStudent.cpp assignment8/LifeLongStudent.cpp assignment8/ShortTermEduStudent.cpp assignment8/MyString.cpp)
