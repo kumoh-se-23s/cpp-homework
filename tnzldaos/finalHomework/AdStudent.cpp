@@ -35,24 +35,34 @@ int AdStudent::compareByName(const AdStudent& student) const
     return 0;
 }
 
-bool AdStudent::isSameCourse(const AdStudent& student) const
+int AdStudent::isSameCourse(const AdStudent& student) const
 {
-    if (course == student.course)
+    if (course < student.course)
     {
-        return true;
+        return 1;
     }
 
-    return false;
+    if (course > student.course)
+    {
+        return -1;
+    }
+
+    return 0;
 }
 
-bool AdStudent::isSameId(const AdStudent& student) const
+int AdStudent::isSameId(const AdStudent& student) const
 {
-    if (id == student.id)
+    if (id < student.id)
     {
-        return true;
+        return 1;
     }
 
-    return false;
+    if (id > student.id)
+    {
+        return -1;
+    }
+
+    return 0;
 }
 
 int AdStudent::compareByPhoneNumber(const AdStudent& student) const

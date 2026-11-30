@@ -18,8 +18,8 @@ public:
     string getPhoneNumber() const;
 
     int compareByName(const AdStudent& student) const;
-    bool isSameCourse(const AdStudent& student) const;
-    bool isSameId(const AdStudent& student) const;
+    int isSameCourse(const AdStudent& student) const;
+    int isSameId(const AdStudent& student) const;
     int compareByPhoneNumber(const AdStudent& student) const;
 
 

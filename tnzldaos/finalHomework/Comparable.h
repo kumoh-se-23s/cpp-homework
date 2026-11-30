@@ -13,8 +13,8 @@ public:
 
 protected: 
     virtual int compareByName(const T& object) = 0;
-    virtual bool isSameCourse(const T& object) = 0;
-    virtual bool isSameId(const T& object) = 0;
+    virtual int isSameCourse(const T& object) = 0;
+    virtual int isSameId(const T& object) = 0;
     virtual int compareByPhoneNumber(const T& object) = 0;
 };
 
