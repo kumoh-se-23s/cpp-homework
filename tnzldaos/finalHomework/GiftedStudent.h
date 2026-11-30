@@ -17,6 +17,8 @@ public:
     GiftedStudent(int id, string name, string course, string phoneNumber,
                   string middleSchoolName, string parentName, string parentPhoneNumber);
 
+    ~GiftedStudent() = default;
+
     string getMiddleSchoolName();
     string getParentName();
     string getParentPhoneNumber();
