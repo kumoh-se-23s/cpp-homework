@@ -6,7 +6,10 @@ class ShortTermEdu : public AdStudent {
     MyString department;
 
     static int LAST_STUDENT_ID;
+
     static constexpr int MAX_STUDENT_ID_SIZE = 5;
+
+    constexpr static int SHORT_TERM_EDU_COLUMN = 4;
 
 public:
 
@@ -18,9 +21,13 @@ public:
 
     ~ShortTermEdu() override = default;
 
-    const MyString& getStudentId() const;
+    const MyString& getStudentId() const override;
 
     const MyString& getDepartment() const;
+
+    bool operator==(const AdStudent &other) const override;
+
+    bool operator!=(const AdStudent &other) const override;
 
     bool operator==(const MyString &studentKey) const override;
 
@@ -29,6 +36,12 @@ public:
     MyString toFileString() const override;
 
     MyString toString() const override;
+
+    int getInsertFieldCount() override;
+
+    int getUpdateFieldCount() override;
+
+    MyString getUpdateMessage() override;
 
     void update(const MyArrayList<MyString> &input) override;
 };

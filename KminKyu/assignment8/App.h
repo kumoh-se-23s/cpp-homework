@@ -9,6 +9,7 @@ class App {
     MyStringFileIO fileIO;
 
 
+
 public:
     App();
     App(int argc, char* argv[]);
@@ -21,9 +22,11 @@ private:
     bool loadFromFile();
 
     //파일으로 학생 정보를 저장하는 메소드
-    void saveToFile();
+    bool saveToFile();
 
     void insert();
+
+    void insert(const MyString& studentType, const MyString& input, bool isFile);
 
     void search();
 
@@ -33,6 +36,6 @@ private:
 
 
     //학생 타입에 맞는 학생 객체 리턴
-    AdStudent *getStudent(const MyString& type);
+    AdStudent *getStudent(const MyString& studentType, const MyString& input, bool isFile);
 };
 

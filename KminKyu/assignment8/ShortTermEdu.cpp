@@ -1,6 +1,8 @@
 #include<iostream>
 #include "ShortTermEdu.h"
 
+#include "StudentFormatter.h"
+
 ShortTermEdu::ShortTermEdu(const MyArrayList<MyString> &input) : AdStudent(input.at(0), input.at(1), input.at(3)) {
     this->studentId = "S";
     MyString stringValue = MyString::integerToString(++LAST_STUDENT_ID);
@@ -29,19 +31,45 @@ const MyString& ShortTermEdu::getDepartment() const {
     return department;
 }
 
+bool ShortTermEdu::operator==(const AdStudent &other) const {
+    return this->studentId == other.getStudentId() && this->getStudentTel() == other.getStudentTel();
+}
+
+bool ShortTermEdu::operator!=(const AdStudent &other) const {
+    return !(*this == other);
+}
+
 bool ShortTermEdu::operator==(const MyString &studentKey) const {
     return (AdStudent::operator==(studentKey) || this->studentId == studentKey);
 }
 
 bool ShortTermEdu::operator!=(const MyString &studentKey) const {
-    return (AdStudent::operator!=(studentKey) || this->studentId != studentKey);
+    return !(*this == studentKey);
 }
 
 MyString ShortTermEdu::toFileString() const {
+    return StudentFormatter::toFileString(*this);
 }
 
 MyString ShortTermEdu::toString() const {
+    return StudentFormatter::toPrintString(*this);
+}
+
+int ShortTermEdu::getInsertFieldCount() {
+    return SHORT_TERM_EDU_COLUMN;
+}
+
+int ShortTermEdu::getUpdateFieldCount() {
+    return SHORT_TERM_EDU_COLUMN - 1;
+}
+
+MyString ShortTermEdu::getUpdateMessage() {
+    return MyString("Input Modified Info with Course Dept Tel");
 }
 
 void ShortTermEdu::update(const MyArrayList<MyString> &input) {
+    this->setCourse(input.at(0));
+    this->department = input.at(1);
+    this->setStudentTel(input.at(2));
 }
+

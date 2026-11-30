@@ -129,7 +129,7 @@ void MyArrayList<T>::resize() {
 
 template<typename T>
 std::ostream & operator<<(std::ostream& out, const MyArrayList<T> &arrayList) {
-    for (int index = 0; index < arrayList.size(); ++index) {
+    for (int index = 0; index < arrayList.getSize(); ++index) {
         out << arrayList.at(index);
     }
     return out;

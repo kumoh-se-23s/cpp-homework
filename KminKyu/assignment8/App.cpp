@@ -64,37 +64,16 @@ bool App::loadFromFile() {
     ifstream &in = fileIO.getIn();
     MyString skip;
 
-    int minYear = 0, maxYear = 0, studentCount = 0, groupCount = 0;
 
-    //기본 정보가 실패하면 버퍼클리어
-    if (!(in >> minYear >> maxYear)) {
-        if (!in.eof()) {
-            in.clear();
-        } else {
-            return false;
-        }
-    }
-    getline(in, skip);
+    controller = StudentController();
 
-    if (!(in >> studentCount >> groupCount)){
-        if (!in.eof()) {
-            in.clear();
-        } else {
-            return false;
-        }
-    }
-    getline(in, skip);
-
-    controller = StudentController(minYear, maxYear, studentCount, groupCount);
-
-    int studentId;
-    MyString studentGroup;
-    MyString studentName;
+    MyString studentType;
+    MyString userInput;
 
     while (!in.eof()) {
-        if (in >> studentId >> studentGroup) {
-            getline(in, studentName);
-            controller.insertStudent(studentId, studentGroup, studentName.trim());
+        if (in >> studentType) {
+            getline(in, userInput);
+            insert(studentType, userInput, true);
         } else {
             //파일이 종료된 상태가 아니면 버퍼 클리어
             if (!in.eof()) {
@@ -133,37 +112,68 @@ bool App::saveToFile() {
 
 void App::insert() {
     MyString studentType;
+    MyString userInput;
 
-    if (!(cin >> studentType)) {
+    cout << "Input: ";
+
+    if ((cin >> studentType)) {
+        getline(cin,userInput);
+        insert(studentType, userInput, false);
+    } else {
         if (!cin.eof()) {
             cin.clear();
-            MyString skip;
-            getline(cin, skip);
+            getline(cin, userInput);
             cout << "<ERROR> Invalid Input\n";
-        } else {
-            return;
         }
+    }
+}
+
+void App::insert(const MyString& studentType, const MyString& input, bool isFile) {
+    AdStudent* newStudent = getStudent(studentType, input, isFile);
+    if (newStudent == nullptr) {
+        cout << "<ERROR> Invalid Input\n";
+    } else if (!controller.insert(newStudent)) {
+
+    } else {
+        cout
     }
 
 }
 
-void App::remove() {
-    int studentId;
+void App::search() {
+    MyString studentCourse;
+    MyString clear;
+    cout << "Input Course : ";
+    if (!(cin >> studentCourse)) {
+        if (!cin.eof()) {
+            cin.clear();
+            getline(cin, clear);
+        }
+        return;
+    }
 
+    getline(cin, clear);
+    cout << controller.findByCourse(studentCourse);
+
+}
+
+void App::modify() {
+}
+
+void App::remove() {
+    MyString studentId;
+    MyString clear;
     if (!(cin >> studentId)) {
         if (!cin.eof()) {
             cin.clear();
-            MyString skip;
-            getline(cin, skip);
+            getline(cin, clear);
         }
-        return -1;
+        return;
     }
 
-    MyString clear;
     getline(cin, clear);
-    controller.deleteStudent(studentId);
-
-    return 1;
+    AdStudent removeStudent = controller.findByStudent(studentId);
+    cout << removeStudent << "will be deleted. OK? [Y/N]";
 }
 
 AdStudent *App::getStudent(const MyString &type) {

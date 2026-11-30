@@ -3,11 +3,14 @@
 //
 
 #include "Gifted.h"
+
+#include "StudentFormatter.h"
+
 Gifted::Gifted(const MyArrayList<MyString> &input) : AdStudent(input.at(1), input.at(3), input.at(4)){
     this->studentId = input.at(0);
     this->middleSchoolName = input.at(2);
     this->parentName = input.at(5);
-    this->parentPhoneNumber = input.at(6);
+    this->parentTel = input.at(6);
 }
 
 const MyString& Gifted::getStudentId() const {
@@ -22,8 +25,16 @@ const MyString& Gifted::getParentName() const {
     return parentName;
 }
 
-const MyString& Gifted::getParentPhoneNumber() const {
-    return parentPhoneNumber;
+const MyString& Gifted::getParentTel() const {
+    return parentTel;
+}
+
+bool Gifted::operator==(const AdStudent &other) const {
+    return this->studentId == other.getStudentId() && this->getStudentTel() == other.getStudentTel();
+}
+
+bool Gifted::operator!=(const AdStudent &other) const {
+    return !(*this == other);
 }
 
 bool Gifted::operator==(const MyString &studentKey) const {
@@ -31,14 +42,33 @@ bool Gifted::operator==(const MyString &studentKey) const {
 }
 
 bool Gifted::operator!=(const MyString &studentKey) const {
-    return (AdStudent::operator!=(studentKey) || this->studentId != studentKey);
+    return !(*this == studentKey);
 }
 
 MyString Gifted::toFileString() const {
+    return StudentFormatter::toFileString(*this);
 }
 
 MyString Gifted::toString() const {
+    return StudentFormatter::toPrintString(*this);
+}
+
+int Gifted::getInsertFieldCount() {
+    return GIFTED_COLUMN;
+}
+
+int Gifted::getUpdateFieldCount() {
+    return GIFTED_COLUMN - 2;
+}
+
+MyString Gifted::getUpdateMessage() {
+    return MyString("Input Modified Info with School Course Tel ParentName ParentTel\n");
 }
 
 void Gifted::update(const MyArrayList<MyString> &input) {
+    this->middleSchoolName = input.at(0);
+    this->setCourse(input.at(1));
+    this->setStudentTel(input.at(2));
+    this->parentName = input.at(3);
+    this->parentTel = input.at(4);
 }

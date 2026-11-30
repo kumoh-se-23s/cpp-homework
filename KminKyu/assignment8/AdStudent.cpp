@@ -5,13 +5,13 @@
 AdStudent & AdStudent::operator=(AdStudent &&other) noexcept {
     if (this == &other)
         return *this;
-    studentPhoneNumber = other.studentPhoneNumber;
+    studentTel = other.studentTel;
     std::swap(studentName, other.studentName);
     return *this;
 }
 
-const MyString& AdStudent::getStudentPhoneNumber() const {
-    return studentPhoneNumber;
+const MyString& AdStudent::getStudentTel() const {
+    return studentTel;
 }
 
 const MyString& AdStudent::getStudentName() const {
@@ -22,8 +22,8 @@ const MyString& AdStudent::getCourse() const {
     return course;
 }
 
-void AdStudent::setStudentPhoneNumber(const MyString &phoneNumber) {
-    this->studentPhoneNumber = phoneNumber;
+void AdStudent::setStudentTel(const MyString &tel) {
+    this->studentTel = tel;
 }
 
 void AdStudent::setStudentName(const MyString &studentName) {
@@ -45,9 +45,9 @@ int AdStudent::compareTo(const AdStudent &other) const {
         studentNameCompare = -1;
     }
 
-    if (this->studentPhoneNumber == other.studentPhoneNumber) {
+    if (this->studentTel == other.studentTel) {
         studentPhoneNumberCompare = 0;
-    } else if (this->studentPhoneNumber > other.studentPhoneNumber) {
+    } else if (this->studentTel > other.studentTel) {
         studentPhoneNumberCompare = 1;
     } else {
         studentPhoneNumberCompare = -1;
@@ -65,11 +65,11 @@ bool AdStudent::operator<(const AdStudent& other) const {
 }
 
 bool AdStudent::operator==(const AdStudent &other) const {
-    return compareTo(other) == 0;
+    return this->studentTel == other.getStudentTel();
 }
 
 bool AdStudent::operator!=(const AdStudent &other) const {
-    return compareTo(other) != 0;
+    return this->studentTel != other.getStudentTel();
 }
 
 bool AdStudent::operator>(const AdStudent &other) const {
@@ -85,11 +85,11 @@ bool AdStudent::operator>=(const AdStudent &other) const {
 }
 
 bool AdStudent::operator==(const MyString& studentKey) const {
-    return this->studentPhoneNumber !=  studentKey;
+    return this->studentTel == studentKey;
 }
 
 bool AdStudent::operator!=(const MyString& studentKey) const {
-    return this->studentPhoneNumber != studentKey;
+    return this->studentTel != studentKey;
 }
 
 std::ostream &operator<<(std::ostream &out, const AdStudent &student) {

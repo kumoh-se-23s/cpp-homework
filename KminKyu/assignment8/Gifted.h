@@ -5,7 +5,10 @@ class Gifted : public AdStudent {
     MyString studentId;
     MyString middleSchoolName;
     MyString parentName;
-    MyString parentPhoneNumber;
+    MyString parentTel;
+
+    constexpr static int GIFTED_COLUMN = 7;
+
 
 public:
 
@@ -13,13 +16,17 @@ public:
 
     ~Gifted() override = default;
 
-    const MyString& getStudentId() const;
+    const MyString& getStudentId() const override;
 
     const MyString& getMiddleSchoolName() const;
 
     const MyString& getParentName() const;
 
-    const MyString& getParentPhoneNumber() const;
+    const MyString& getParentTel() const;
+
+    bool operator==(const AdStudent &other) const override;
+
+    bool operator!=(const AdStudent &other) const override;
 
     bool operator==(const MyString &studentKey) const override;
 
@@ -29,8 +36,15 @@ public:
 
     MyString toString() const override;
 
+    int getInsertFieldCount() override;
+
+    int getUpdateFieldCount() override;
+
+    MyString getUpdateMessage() override;
+
     void update(const MyArrayList<MyString> &input) override;
 };
+
 
 
 

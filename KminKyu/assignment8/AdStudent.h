@@ -3,46 +3,52 @@
 #include "MyString.h"
 
 class AdStudent {
-    MyString studentPhoneNumber;
+    MyString studentTel;
     MyString studentName;
     MyString course;
 
 public:
-    AdStudent(const MyString& studentName, const MyString& course, const MyString& studentPhoneNumber)
+    AdStudent(const MyString& studentName, const MyString& course, const MyString& studentTel)
         : studentName(studentName),
         course(course),
-        studentPhoneNumber(studentPhoneNumber) {}
+        studentTel(studentTel) {}
 
     AdStudent(AdStudent &&other) noexcept
         : studentName(std::move(other.studentName)),
         course(std::move(other.course)),
-        studentPhoneNumber(std::move(other.studentPhoneNumber)) {}
+        studentTel(std::move(other.studentTel)) {}
 
     virtual ~AdStudent() = 0;
 
     AdStudent &operator=(AdStudent &&other) noexcept;
 
-    const MyString& getStudentPhoneNumber() const;
+    const MyString& getStudentTel() const;
 
     const MyString& getStudentName() const;
 
     const MyString& getCourse() const;
 
-    void setStudentPhoneNumber(const MyString& phoneNumber);
+    void setStudentTel(const MyString& tel);
 
     void setStudentName(const MyString& studentName);
 
     void setCourse(const MyString& course);
 
+    //AdStudent에서도 학번을 가져올 수 있도록 하는 메소드
+    virtual const MyString& getStudentId() const = 0;
+
     //정렬용 오버로딩
-    bool operator==(const AdStudent& other) const;
-    bool operator!=(const AdStudent& other)const;
     bool operator>(const AdStudent& other) const;
     bool operator<(const AdStudent& other) const;
     bool operator<=(const AdStudent& other) const;
     bool operator>=(const AdStudent& other) const;
 
+
     //student 키값 비교용 오버로딩
+    virtual bool operator==(const AdStudent& other) const;
+
+    virtual bool operator!=(const AdStudent& other)const;
+
     virtual bool operator==(const MyString& studentKey) const;
 
     virtual bool operator!=(const MyString& studentKey) const;
@@ -53,8 +59,19 @@ public:
     //콘솔 출력시 사용하는 메소드
     virtual MyString toString() const = 0;
 
+    //Insert 연산 시 필요한 필드의 개수를 가져오는 메소드
+    virtual int getInsertFieldCount() = 0;
+
+    //Modify 연산 시 필요한 필드의 개수를 가져오는 메소드
+    virtual int getUpdateFieldCount() = 0;
+
+    //Modify 연산 시 출력할 메시지를 가져오는 메소드
+    virtual MyString getUpdateMessage() = 0;
+
     //Modify 연산 시 사용하는 메소드 -> 이미 split 된 MyArrayList를 통해 업데이트
     virtual void update(const MyArrayList<MyString> &input) = 0;
+
+
 
 private:
     int compareTo(const AdStudent& other) const;
