@@ -6,6 +6,7 @@
 #define CPP_HOMEWORK_MYLINKEDLIST_H
 
 #include "AdStudent.h"
+#include "Comparator.h"
 using namespace std;
 
 template <typename T>
@@ -13,13 +14,13 @@ class MyLinkedList
 {
     struct Node
     {
-        Node* next = nullptr;
+        Node& next = nullptr;
 
-        T* object=nullptr;
+        T object=nullptr;
 
     public:
         Node() = default;
-        explicit Node(const T* object) : object(object) {}
+        explicit Node(T object) : object(object) {}
     };
 
     Node* head = nullptr;
@@ -32,8 +33,12 @@ public:
         head = newNode;
     }
 
-    void sortedInsert() {
+    void sortedInsert(Comparator<T> comparator, T object) {
+        Node newNode = new Node(object);
 
+        Node prevNode = head;
+
+        comparator
     }
 };
 

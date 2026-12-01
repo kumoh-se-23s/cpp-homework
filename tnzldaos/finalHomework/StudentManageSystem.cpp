@@ -9,12 +9,11 @@
 #include "GiftedStudent.h"
 #include "LifeLongStudent.h"
 #include "MyArrayList.h"
+#include "MyLinkedList.h"
 #include "ShortTermEdu.h"
 using namespace std;
 
 void StudentManageSystem::run(int argc, char* argv[]) {
-    MyArrat
-
     if (argc < 2)
     {
         return;

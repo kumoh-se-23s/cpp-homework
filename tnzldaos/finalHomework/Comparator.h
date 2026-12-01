@@ -13,12 +13,9 @@ class Comparator
 {
 public:
     Comparator() = default;
-    ~Comparator() = default;
+    virtual ~Comparator() = default;
 
-    int compareByName(const T& object1, const T& object2) const;
-    int compareSameCourse(const T& object1, const T& object2) const;
-    int compareSameId(const T& object1, const T& object2) const;
-    int compareByPhoneNumber(const T& object1, const T& object2) const;
+    virtual int compare(const T& object1, const T& object2) const = 0;
 };
 
 #endif //CPP_HOMEWORK_COMPARATOR_H
