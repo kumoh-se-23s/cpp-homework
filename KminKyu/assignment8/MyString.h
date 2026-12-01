@@ -105,9 +105,9 @@ public:
 
     MyString& trim();
 
-    MyArrayList<MyString> split(int splitSize, char delim = ' ');
+    MyArrayList<MyString> split(int splitSize, char delim = ' ') const;
 
-    MyArrayList<MyString> split(char delim = ' ');
+    MyArrayList<MyString> split(char delim = ' ') const;
 
 private:
 

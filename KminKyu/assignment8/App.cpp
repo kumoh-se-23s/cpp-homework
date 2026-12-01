@@ -21,6 +21,7 @@ void App::start() {
     char command = '\0';
     MyString clear;
     while (command != '6') {
+        cout << "\n[1]View all / [2] Search / [3] InsertNew/ [4]Modify / [5]Delete / [6] Exit : ";
         if (!(cin >> command)) {
             cin.clear();
             getline(cin, clear);
@@ -133,9 +134,10 @@ void App::insert(const MyString& studentType, const MyString& input, bool isFile
     if (newStudent == nullptr) {
         cout << "<ERROR> Invalid Input\n";
     } else if (!controller.insert(newStudent)) {
-
+        cout << "<ERROR>The Same ID or Phone Number already exists";
     } else {
-        cout
+        cout << "<INSERT> ";
+        cout << newStudent;
     }
 
 }
@@ -153,11 +155,44 @@ void App::search() {
     }
 
     getline(cin, clear);
-    cout << controller.findByCourse(studentCourse);
+    MyArrayList<AdStudent*> result = controller.findByCourse(studentCourse);
+
+    if (result.getSize() != 0) {
+        cout << result;
+    }
 
 }
 
 void App::modify() {
+    MyString studentId;
+    MyString clear;
+    if (!(cin >> studentId)) {
+        if (!cin.eof()) {
+            cin.clear();
+            getline(cin, clear);
+        }
+        return;
+    }
+
+    getline(cin, clear);
+
+    MyString input;
+
+    AdStudent *modifyStudent = getKeyStudent(studentId);
+
+    if (modifyStudent == nullptr) {
+        cout << "<ERROR> ID or Phone Number is invalid";
+    } else {
+        cout << "Current: " << modifyStudent;
+        cout << modifyStudent->getUpdateMessage();
+        getline(cin, input);
+        controller.update(modifyStudent, input);
+        cout << "<UPDATE> " << modifyStudent;
+    }
+}
+
+AdStudent *App::getKeyStudent(const MyString &studentKey) {
+    return controller.findByKey(studentKey);
 }
 
 void App::remove() {
@@ -172,10 +207,20 @@ void App::remove() {
     }
 
     getline(cin, clear);
-    AdStudent removeStudent = controller.findByStudent(studentId);
-    cout << removeStudent << "will be deleted. OK? [Y/N]";
+    AdStudent *removeStudent = getKeyStudent(studentId);
+    if (removeStudent == nullptr) {
+        cout << "<ERROR> ID or Phone Number is invalid";
+    } else {
+
+        cout << removeStudent << "will be deleted. OK? [Y/N]";
+        //TODO while로 대답 체크 필요
+        cout << "<DELETE> " << removeStudent;
+        
+        controller.remove(removeStudent);
+
+    }
 }
 
-AdStudent *App::getStudent(const MyString &type) {
-    if (type == "")
-}
+// AdStudent *App::getStudent(const MyString &type) {
+//     if (type == "")
+// }

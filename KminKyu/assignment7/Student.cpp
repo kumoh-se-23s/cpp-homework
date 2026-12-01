@@ -1,35 +1,7 @@
 #include <iostream>
-#include <utility>
 
 #include "Student.h"
 #include "OOldMyString.h"
-
-Student::Student(Student &&otherStudent) noexcept {
-    this->studentGroup = std::move(otherStudent.studentGroup);
-    this->studentName = std::move(otherStudent.studentName);
-    this->studentId = otherStudent.studentId;
-}
-
-Student::Student(const Student &otherStudent) {
-    this->studentGroup = otherStudent.studentGroup;
-    this->studentName = otherStudent.studentName;
-    this->studentId = otherStudent.studentId;
-}
-
-Student& Student::operator=(const Student &otherStudent) {
-    this->studentGroup = otherStudent.studentGroup;
-    this->studentName = otherStudent.studentName;
-    this->studentId = otherStudent.studentId;
-
-    return *this;
-}
-
-Student& Student::operator=(Student &&otherStudent) noexcept {
-    this->studentGroup = std::move(otherStudent.studentGroup);
-    this->studentName = std::move(otherStudent.studentName);
-    this->studentId = otherStudent.studentId;
-    return *this;
-}
 
 int Student::getStudentId() const {
     return studentId;

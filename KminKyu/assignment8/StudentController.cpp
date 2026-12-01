@@ -1,23 +1,65 @@
-
+#include "MyString.h"
 #include "StudentController.h"
 
-bool StudentController::insert(const AdStudent *adstudent) {
+StudentController::StudentController() {
+    this->studentList = SinglyLinkedList<AdStudent>();
 }
 
-const MyArrayList<AdStudent *> StudentController::findByCourse(const MyString &course) {
+
+StudentController::StudentController(StudentController &&other) noexcept {
+    this->studentList = std::move(other.studentList);
 }
 
-AdStudent * StudentController::findByKey(const MyString &studentKey) {
+StudentController & StudentController::operator=(StudentController &&other) noexcept {
+    if (this != &other) {
+        this->studentList = std::move(other.studentList);
+    }
+    return *this;
 }
 
-bool StudentController::update(AdStudent *updateStudent, const MyString &input) {
+bool StudentController::insert(AdStudent *adstudent) {
+    if (studentList.find(*adstudent) != nullptr) {
+        return false;
+    }
+
+    studentList.add(adstudent);
+    return true;
+
 }
 
-bool StudentController::remove(const MyString &studentKey) {
+const MyArrayList<AdStudent*> StudentController::findByCourse(const MyString &course) const {
+    
 }
 
-MyString StudentController::toFileString() {
+AdStudent *StudentController::findByKey(const MyString &studentKey) const {
 }
 
-std::ostream & operator<<(std::ostream &out, const StudentController &studentController) {
+bool StudentController::update(AdStudent *adStudent, const MyString &input) {
+    MyArrayList<MyString> splitString = input.split();
+
+    if (splitString.getSize() != adStudent->getUpdateFieldCount()) {
+        return false;
+    }
+
+    adStudent->update(splitString);
+
+    return 1;
+}
+
+void StudentController::remove(AdStudent* adStudent) {
+    studentList.remove(*adStudent);
+
+}
+
+MyString StudentController::toFileString() const {
+}
+
+void StudentController::print(std::ostream &out) const {
+    out << studentList;
+}
+
+
+std::ostream & operator<<(std::ostream &out, const StudentController& studentController) {
+    studentController.print(out);
+    return out;
 }

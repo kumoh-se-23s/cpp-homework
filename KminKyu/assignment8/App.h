@@ -34,6 +34,7 @@ private:
 
     void modify();
 
+    AdStudent *getKeyStudent(const MyString& studentKey);
 
     //학생 타입에 맞는 학생 객체 리턴
     AdStudent *getStudent(const MyString& studentType, const MyString& input, bool isFile);

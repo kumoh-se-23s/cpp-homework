@@ -26,14 +26,6 @@ public:
 
     ~Student() = default;
 
-    Student(Student &&otherStudent) noexcept;
-
-    Student(const Student &otherStudent);
-
-    Student &operator=(const Student &otherStudent);
-
-    Student &operator=(Student &&otherStudent) noexcept;
-
     bool operator ==(const Student &otherStudent) const;
 
     bool operator !=(const Student &otherStudent) const;

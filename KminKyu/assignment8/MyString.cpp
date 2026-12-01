@@ -396,7 +396,7 @@ MyString & MyString::trim() {
     return *this;
 }
 
-MyArrayList<MyString> MyString::split(int splitSize, char delim) {
+MyArrayList<MyString> MyString::split(int splitSize, char delim) const {
     MyArrayList<MyString> result = MyArrayList<MyString>(splitSize);
     MyString split = MyString();
     for (char *nowChar = charArray; nowChar < charArray + size; ++nowChar) {
@@ -411,7 +411,7 @@ MyArrayList<MyString> MyString::split(int splitSize, char delim) {
     return result;
 }
 
-MyArrayList<MyString> MyString::split(char delim) {
+MyArrayList<MyString> MyString::split(char delim) const {
     MyArrayList<MyString> result = MyArrayList<MyString>();
     MyString split = MyString();
     for (char *nowChar = charArray; nowChar < charArray + size; ++nowChar) {
