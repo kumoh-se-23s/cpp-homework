@@ -16,11 +16,11 @@ void StudentFile::load(const std::function<void(AdStudent *)> &consumer) const {
     }
 }
 
-void StudentFile::save(const List<AdStudent *> &students) const {
+void StudentFile::save(const List<AdStudent> &students) const {
     std::ofstream output(this->m_path);
     StudentWriter writer(output);
 
-    students.for_each([&writer](AdStudent *const &student) {
-        student->accept(writer);
+    students.for_each([&writer](const AdStudent &student) {
+        student.accept(writer);
     });
 }

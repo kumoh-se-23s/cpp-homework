@@ -13,7 +13,7 @@ class StudentFile {
 
         void load(const std::function<void(AdStudent *)> &consumer) const;
 
-        void save(const List<AdStudent *> &students) const;
+        void save(const List<AdStudent> &students) const;
 };
 
 #endif //STUDENTFILE_H
