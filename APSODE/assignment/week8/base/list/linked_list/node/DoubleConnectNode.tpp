@@ -3,18 +3,13 @@
 
 
 template<typename T>
-DoubleConnectNode<T>::DoubleConnectNode()
-    : AbstractNode<T, DoubleConnectNode>(), m_next_node(nullptr), m_prev_node(nullptr) {
+DoubleConnectNode<T>::DoubleConnectNode(T *item)
+    : AbstractNode<T>(item), m_next_node(nullptr), m_prev_node(nullptr) {
 }
 
 template<typename T>
-DoubleConnectNode<T>::DoubleConnectNode(const T &item)
-    : AbstractNode<T, DoubleConnectNode>(item), m_next_node(nullptr), m_prev_node(nullptr) {
-}
-
-template<typename T>
-DoubleConnectNode<T>::DoubleConnectNode(const T &item, DoubleConnectNode *next_node, DoubleConnectNode *prev_node)
-    : AbstractNode<T, DoubleConnectNode>(item), m_next_node(next_node), m_prev_node(prev_node) {
+DoubleConnectNode<T>::DoubleConnectNode(T *item, DoubleConnectNode *next_node, DoubleConnectNode *prev_node)
+    : AbstractNode<T>(item), m_next_node(next_node), m_prev_node(prev_node) {
 }
 
 template<typename T>

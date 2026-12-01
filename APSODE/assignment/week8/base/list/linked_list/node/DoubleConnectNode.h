@@ -3,18 +3,16 @@
 #include "AbstractNode.h"
 
 template<typename T>
-class DoubleConnectNode final : public AbstractNode<T, DoubleConnectNode<T> > {
+class DoubleConnectNode final : public AbstractNode<T> {
     DoubleConnectNode *m_next_node;
     DoubleConnectNode *m_prev_node;
 
     public:
-        DoubleConnectNode();
+        explicit DoubleConnectNode(T *item);
 
-        explicit DoubleConnectNode(const T &item);
+        DoubleConnectNode(T *item, DoubleConnectNode *next_node, DoubleConnectNode *prev_node);
 
-        DoubleConnectNode(const T &item, DoubleConnectNode *next_node, DoubleConnectNode *prev_node);
-
-        ~DoubleConnectNode() override = default;
+        ~DoubleConnectNode() = default;
 
 
         DoubleConnectNode* next() const;
