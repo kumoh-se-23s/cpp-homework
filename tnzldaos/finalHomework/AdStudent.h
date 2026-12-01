@@ -9,6 +9,8 @@ class AdStudent {
     string phoneNumber;
 
 public:
+    virtual ~AdStudent() = default;
+
     AdStudent(int id, string name, string course, string phoneNumber)
     : id(id), name(name), course(course),phoneNumber(phoneNumber) {}
 
