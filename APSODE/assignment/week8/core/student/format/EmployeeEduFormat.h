@@ -20,6 +20,8 @@ class EmployeeEduFormat final : public StudentFormat {
 
         static void write(std::ostream &output_stream, const EmployeeEdu &student);
 
+        static void display(std::ostream &output_stream, const EmployeeEdu &student);
+
     private:
         static EmployeeEdu* read(const MyString &uid, const MyString &name, std::istream &input_stream);
 };

@@ -25,6 +25,11 @@ void LifeLongFormat::write(std::ostream &output_stream, const LifeLong &student)
                   << student.course() << ' ' << student.tuition() << ' ' << student.phone_number();
 }
 
+void LifeLongFormat::display(std::ostream &output_stream, const LifeLong &student) {
+    output_stream << '[' << TAG << "] " << student.name() << '(' << student.uid() << ") "
+                  << student.course() << ' ' << student.tuition() << ' ' << student.phone_number();
+}
+
 LifeLong* LifeLongFormat::read(const MyString &uid, const MyString &name, std::istream &input_stream) {
     MyString course;
     int tuition = 0;

@@ -28,6 +28,11 @@ void ShortTermEduFormat::write(std::ostream &output_stream, const ShortTermEdu &
                   << student.course() << ' ' << student.host_depart() << ' ' << student.phone_number();
 }
 
+void ShortTermEduFormat::display(std::ostream &output_stream, const ShortTermEdu &student) {
+    output_stream << '[' << TAG << "] " << student.name() << '(' << student.uid() << ") "
+                  << student.course() << ' ' << student.host_depart() << ' ' << student.phone_number();
+}
+
 ShortTermEdu* ShortTermEduFormat::read(const MyString &uid, const MyString &name, std::istream &input_stream) {
     MyString course;
     MyString host_depart;

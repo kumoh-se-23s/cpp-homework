@@ -26,6 +26,12 @@ void GiftedFormat::write(std::ostream &output_stream, const Gifted &student) {
                   << student.parent_name() << ' ' << student.parent_phone_number();
 }
 
+void GiftedFormat::display(std::ostream &output_stream, const Gifted &student) {
+    output_stream << '[' << TAG << "] " << student.name() << '(' << student.uid() << ") "
+                  << student.middle_school() << ' ' << student.course() << ' ' << student.phone_number() << ' '
+                  << student.parent_name() << '(' << student.parent_phone_number() << ')';
+}
+
 Gifted* GiftedFormat::read(const MyString &uid, const MyString &name, std::istream &input_stream) {
     MyString middle_school;
     MyString course;

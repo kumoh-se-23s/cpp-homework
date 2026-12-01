@@ -20,6 +20,8 @@ class ShortTermEduFormat final : public StudentFormat {
 
         static void write(std::ostream &output_stream, const ShortTermEdu &student);
 
+        static void display(std::ostream &output_stream, const ShortTermEdu &student);
+
     private:
         static ShortTermEdu* read(const MyString &uid, const MyString &name, std::istream &input_stream);
 };

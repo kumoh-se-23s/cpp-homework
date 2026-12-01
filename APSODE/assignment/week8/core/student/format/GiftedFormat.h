@@ -20,6 +20,8 @@ class GiftedFormat final : public StudentFormat {
 
         static void write(std::ostream &output_stream, const Gifted &student);
 
+        static void display(std::ostream &output_stream, const Gifted &student);
+
     private:
         static Gifted* read(const MyString &uid, const MyString &name, std::istream &input_stream);
 };

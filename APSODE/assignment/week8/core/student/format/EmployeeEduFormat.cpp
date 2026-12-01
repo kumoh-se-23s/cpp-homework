@@ -29,6 +29,12 @@ void EmployeeEduFormat::write(std::ostream &output_stream, const EmployeeEdu &st
                   << student.phone_number();
 }
 
+void EmployeeEduFormat::display(std::ostream &output_stream, const EmployeeEdu &student) {
+    output_stream << '[' << TAG << "] " << student.name() << '(' << student.uid() << ") "
+                  << student.company() << ' ' << student.position() << ' ' << student.course() << ' '
+                  << student.phone_number();
+}
+
 EmployeeEdu* EmployeeEduFormat::read(const MyString &uid, const MyString &name, std::istream &input_stream) {
     MyString company;
     MyString position;

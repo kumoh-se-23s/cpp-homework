@@ -20,6 +20,8 @@ class LifeLongFormat final : public StudentFormat {
 
         static void write(std::ostream &output_stream, const LifeLong &student);
 
+        static void display(std::ostream &output_stream, const LifeLong &student);
+
     private:
         static LifeLong* read(const MyString &uid, const MyString &name, std::istream &input_stream);
 };
