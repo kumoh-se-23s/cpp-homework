@@ -26,7 +26,7 @@ void OwningLinkedList<E>::add(E *element) {
 
 template<typename E>
 void OwningLinkedList<E>::add_first(E *element) {
-    this->require_adoptable(element);
+    this->require_acquirable(element);
     DoubleConnectNode<E> *new_node = this->create_node(element);
 
     if (this->m_head == nullptr) {
@@ -41,7 +41,7 @@ void OwningLinkedList<E>::add_first(E *element) {
 
 template<typename E>
 void OwningLinkedList<E>::add_last(E *element) {
-    this->require_adoptable(element);
+    this->require_acquirable(element);
     DoubleConnectNode<E> *new_node = this->create_node(element);
 
     if (this->m_head == nullptr) {
@@ -55,7 +55,7 @@ void OwningLinkedList<E>::add_last(E *element) {
 
 template<typename E>
 void OwningLinkedList<E>::insert(int index, E *element) {
-    this->require_adoptable(element);
+    this->require_acquirable(element);
 
     if (index < 0 || index > this->m_size) {
         delete element;
@@ -102,7 +102,7 @@ void OwningLinkedList<E>::set(int index, E *element) {
         return;
     }
 
-    this->require_adoptable(element);
+    this->require_acquirable(element);
     target_node->set(element);
 }
 
@@ -223,7 +223,7 @@ bool OwningLinkedList<E>::owns(const E *element) const {
 }
 
 template<typename E>
-void OwningLinkedList<E>::require_adoptable(const E *element) const {
+void OwningLinkedList<E>::require_acquirable(const E *element) const {
     require_non_null(element);
 
     if (this->owns(element)) {
@@ -243,6 +243,7 @@ DoubleConnectNode<E>* OwningLinkedList<E>::create_node(E *element) {
     try {
         return new DoubleConnectNode<E>(element);
     } catch (...) {
+        // 자연스럽게 써버리긴 했는데... 예외처리를 배웠으니깐 사용해도 되겠지..?
         delete element;
         throw;
     }

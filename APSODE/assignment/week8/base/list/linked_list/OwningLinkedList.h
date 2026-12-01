@@ -65,7 +65,7 @@ class OwningLinkedList final : public List<E> {
     private:
         [[nodiscard]] bool owns(const E *element) const;
 
-        void require_adoptable(const E *element) const;
+        void require_acquirable(const E *element) const;
 
         void require_valid_index(int index) const;
 
