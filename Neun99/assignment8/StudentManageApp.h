@@ -18,7 +18,7 @@ private:
     void readfile(const char* file);
     void savefile(const char* file);
 
-    void printMenu();
+    static void printMenu();
     void handleInput(int input, const char* file);
 
     void viewAll() const;

@@ -32,8 +32,7 @@ AdStudent *EmployeeEduStudent::clone() const {
 }
 
 MyString EmployeeEduStudent::getModifyMessage() const {
-    MyString result = "Input Modified Info with Company Position Course Tel";
-    return result;
+    return MyString("Input Modified Info with Company Position Course Tel");
 }
 
 void EmployeeEduStudent::modify(istream& in) {

@@ -29,8 +29,7 @@ AdStudent *LifeLongStudent::clone() const {
 }
 
 MyString LifeLongStudent::getModifyMessage() const {
-    MyString result = "Input Modified Info with Course Amount Tel";
-    return result;
+    return MyString("Input Modified Info with Course Amount Tel");
 }
 
 void LifeLongStudent::modify(istream& in) {

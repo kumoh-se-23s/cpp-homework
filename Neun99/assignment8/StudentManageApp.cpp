@@ -3,7 +3,6 @@
 #include "LifeLongStudent.h"
 #include "EmployeeEduStudent.h"
 #include "ShortTermEduStudent.h"
-#include "MyIterator.hpp"
 
 void StudentManageApp::run(const char* file) {
     isRunning = true;
@@ -110,7 +109,7 @@ void StudentManageApp::insert() {
     if (newStudent == nullptr) { //잘못된 입력 -> 에러
         cout << "<ERROR> Invalid Input." << endl;
     } else { //학생 만들어졌으면 중복검사 해보고 삽입
-        if (list.findByKey(newStudent->getKey()) == nullptr) { //중복키 없으면 삽입 //TODO
+        if (list.findByKey(newStudent->getKey()) == nullptr) { //중복키 없으면 삽입
             list.addAsc(newStudent);
             cout << "<INSERT> " << newStudent->toStringForPrint() << endl;
         } else { //중복키 -> 에러, 만든 학생 delete

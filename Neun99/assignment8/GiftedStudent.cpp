@@ -33,8 +33,7 @@ AdStudent *GiftedStudent::clone() const {
 }
 
 MyString GiftedStudent::getModifyMessage() const {
-    MyString result = "Input Modified Info with School Course Tel ParentName ParentTel";
-    return result;
+    return MyString("Input Modified Info with School Course Tel ParentName ParentTel");
 }
 
 void GiftedStudent::modify(istream& in) {

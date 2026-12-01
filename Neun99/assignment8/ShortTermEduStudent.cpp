@@ -30,8 +30,7 @@ AdStudent *ShortTermEduStudent::clone() const {
 }
 
 MyString ShortTermEduStudent::getModifyMessage() const {
-    MyString result = "Input Modified Info with Course Dept Tel";
-    return result;
+    return MyString("Input Modified Info with Course Dept Tel");
 }
 
 void ShortTermEduStudent::modify(istream& in) {
