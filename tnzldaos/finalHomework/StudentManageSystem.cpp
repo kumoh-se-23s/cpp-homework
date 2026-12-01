@@ -43,15 +43,25 @@ AdStudent* StudentManageSystem::parse(string line) {
     }
 
     if (parts->get(0) == "Gifted") {
-        return new GiftedStudent(stoi(parts->get(0)), parts->get(1), parts->get(2), parts->get(3),
-                                 parts->get(4), parts->get(5), parts->get(6));
+        return new GiftedStudent(
+            stoi(parts->get(0)), parts->get(1), parts->get(2), parts->get(3),
+            parts->get(4), parts->get(5), parts->get(6)
+        );
     } else if (parts->get(0) == "LifeLong") {
-        return new LifeLongStudent(stoi(parts->get(0)), parts->get(1), parts->get(2), parts->get(3),
-                                 stoi(parts->get(4)));
+        return new LifeLongStudent(
+            stoi(parts->get(0)), parts->get(1), parts->get(2), parts->get(3),
+            stoi(parts->get(4))
+        );
     } else if (parts->get(0) == "EmployeeEdu") {
-        return new EmployeeEdu(stoi(parts->get(0)), parts->get(1), parts->get(2), parts->get(3),parts->get(4),parts->get(5));
+        return new EmployeeEdu(
+            stoi(parts->get(0)), parts->get(1), parts->get(2), parts->get(3),
+            parts->get(4), parts->get(5)
+        );
     } else if (parts->get(0) == "ShortTermEdu") {
-        return new ShortTermEdu(stoi(parts->get(0)), parts->get(1), parts->get(2), parts->get(3), parts->get(4));
+        return new ShortTermEdu(
+            stoi(parts->get(0)), parts->get(1), parts->get(2), parts->get(3),
+            parts->get(4)
+        );
     } else {
         //예외처리
     }
