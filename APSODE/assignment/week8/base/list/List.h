@@ -20,6 +20,8 @@ class List {
 
         virtual void insert(int index, E *element) = 0;
 
+        virtual void insert(E *element, const std::function<int(const E &left, const E &right)> &comparator) = 0;
+
         virtual const E& peek(int index) const = 0;
 
         virtual void set(int index, E *element) = 0;

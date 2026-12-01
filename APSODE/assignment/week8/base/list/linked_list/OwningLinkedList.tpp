@@ -80,6 +80,29 @@ void OwningLinkedList<E>::insert(int index, E *element) {
 }
 
 template<typename E>
+void OwningLinkedList<E>::insert(E *element, const std::function<int(const E &left, const E &right)> &comparator) {
+    this->require_acquirable(element);
+
+    DoubleConnectNode<E> *new_node = this->create_node(element);
+
+    if (this->m_head == nullptr) {
+        this->link_first_node(new_node);
+        ++this->m_size;
+
+    } else {
+        DoubleConnectNode<E> *insert_after = this->find_insert_after(*element, comparator);
+        if (insert_after == nullptr) {
+            link_before(this->m_head, new_node);
+            this->m_head = new_node;
+        } else {
+            link_before(insert_after->next(), new_node);
+        }
+    }
+
+    ++this->m_size;
+}
+
+template<typename E>
 const E& OwningLinkedList<E>::peek(int index) const {
     this->require_valid_index(index);
 
@@ -288,6 +311,21 @@ DoubleConnectNode<E>* OwningLinkedList<E>::unlink(int index) {
     --this->m_size;
 
     return removed_node;
+}
+
+template<typename E>
+DoubleConnectNode<E>* OwningLinkedList<E>::find_insert_after(const E &element, const std::function<int(const E &left, const E &right)> &comparator) const {
+    DoubleConnectNode<E> *current_node = this->m_head->prev();
+
+    for (int visit_count = 0; visit_count < this->m_size; ++visit_count) {
+        if (comparator(element, current_node->get()) >= 0) {
+            return current_node;
+        }
+
+        current_node = current_node->prev();
+    }
+
+    return nullptr;
 }
 
 template<typename E>

@@ -31,6 +31,8 @@ class OwningLinkedList final : public List<E> {
 
         void insert(int index, E *element) override;
 
+        void insert(E *element, const std::function<int(const E &left, const E &right)> &comparator) override;
+
         const E& peek(int index) const override;
 
         void set(int index, E *element) override;
@@ -74,6 +76,8 @@ class OwningLinkedList final : public List<E> {
         DoubleConnectNode<E>* node_at(int index) const;
 
         DoubleConnectNode<E>* unlink(int index);
+
+        DoubleConnectNode<E>* find_insert_after(const E &element, const std::function<int(const E &left, const E &right)> &comparator) const;
 
         void link_first_node(DoubleConnectNode<E> *new_node);
 
