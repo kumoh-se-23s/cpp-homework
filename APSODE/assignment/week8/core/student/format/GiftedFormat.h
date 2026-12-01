@@ -8,6 +8,8 @@ class GiftedFormat final : public StudentFormat {
     public:
         static constexpr const char *TAG = "Gifted";
 
+        static constexpr const char *MODIFY_GUIDE = "School Course Tel ParentName ParentTel";
+
 
         [[nodiscard]] const char* tag() const override;
 

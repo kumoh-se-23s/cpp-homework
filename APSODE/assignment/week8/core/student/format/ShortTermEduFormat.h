@@ -8,6 +8,8 @@ class ShortTermEduFormat final : public StudentFormat {
     public:
         static constexpr const char *TAG = "ShortTermEdu";
 
+        static constexpr const char *MODIFY_GUIDE = "Course Dept Tel";
+
 
         [[nodiscard]] const char* tag() const override;
 

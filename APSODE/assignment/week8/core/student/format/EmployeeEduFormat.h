@@ -8,6 +8,8 @@ class EmployeeEduFormat final : public StudentFormat {
     public:
         static constexpr const char *TAG = "EmployeeEdu";
 
+        static constexpr const char *MODIFY_GUIDE = "Company Position Course Tel";
+
 
         [[nodiscard]] const char* tag() const override;
 

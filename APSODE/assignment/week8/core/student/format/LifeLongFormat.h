@@ -8,6 +8,8 @@ class LifeLongFormat final : public StudentFormat {
     public:
         static constexpr const char *TAG = "LifeLong";
 
+        static constexpr const char *MODIFY_GUIDE = "Course Amount Tel";
+
 
         [[nodiscard]] const char* tag() const override;
 

@@ -1,14 +1,16 @@
 #ifndef STUDENTMODIFIER_H
 #define STUDENTMODIFIER_H
 #include <istream>
+#include <ostream>
 #include "../AdStudent.h"
 
 class StudentModifier final : public StudentVisitor {
     std::istream &m_input_stream;
+    std::ostream &m_output_stream;
     AdStudent *m_modified;
 
     public:
-        explicit StudentModifier(std::istream &input_stream);
+        StudentModifier(std::istream &input_stream, std::ostream &output_stream);
 
 
         void visit(const Gifted &student) override;
@@ -21,6 +23,9 @@ class StudentModifier final : public StudentVisitor {
 
 
         [[nodiscard]] AdStudent* modified() const;
+
+    private:
+        void guide(const char *fields) const;
 };
 
 #endif //STUDENTMODIFIER_H
