@@ -182,7 +182,6 @@ public:
     }
     ~TrackedStudent() override { --aliveCount; }
     const MyString& getID() const override { return id; }
-    void input() override {}
     void modify() override {}
     MyString toString() const override { return id; }
     MyString toFileFormatString() const override { return id; }

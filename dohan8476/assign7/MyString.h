@@ -81,7 +81,7 @@ class MyString {
         int findHelper(const char subStr[], int subLen, int pos) const;
         bool compareHelper(const char srcStr[], int strLen) const;
         MyString plusHelper(const char srcStr[], int strLen) const;
-        MyString& replaceHelper(int pos, int len, int strlen, const char srcStr[]);
+        MyString& replaceHelper(int pos, int len, int strLen, const char srcStr[]);
         MyString& assignHelper(const char srcStr[], int strLen);
         int calcCapacity(int targetSize) const;
 };

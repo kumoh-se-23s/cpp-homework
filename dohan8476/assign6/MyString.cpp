@@ -408,14 +408,14 @@ MyString &MyString::erase(int pos, int len) {
     return replaceHelper(pos, len, 0, "");
 }
 
-MyString &MyString::replaceHelper(int pos, int len, int strlen, const char srcStr[]) {
+MyString &MyString::replaceHelper(int pos, int len, int strLen, const char srcStr[]) {
     pos = pos < 0 ? 0 : pos > size ? size : pos;
 
     if (len < 0 || pos + len > size) {
         len = size - pos;
     }
 
-    int newSize = size + strlen - len;
+    int newSize = size + strLen - len;
     //need resize
     if (newSize >= capacity) {
         capacity = calcCapacity(newSize);
@@ -424,11 +424,11 @@ MyString &MyString::replaceHelper(int pos, int len, int strlen, const char srcSt
         for (int i = 0; i < pos; i++) {
             temp[i] = this->str[i];
         }
-        for (int i = 0; i < strlen; i++) {
+        for (int i = 0; i < strLen; i++) {
             temp[pos + i] = srcStr[i];
         }
         for (int i = pos + len; i < size; i++) {
-            temp[i - len + strlen] = this->str[i];
+            temp[i - len + strLen] = this->str[i];
         }
         delete[] str;
         str = temp;
@@ -437,29 +437,29 @@ MyString &MyString::replaceHelper(int pos, int len, int strlen, const char srcSt
         char * temp = nullptr;
         // srcStr이 str[0~size]을 가리키는 경우
         if (str <= srcStr && srcStr <= str + size) {
-            temp = new char[strlen];
+            temp = new char[strLen];
 
-            for (int i = 0; i < strlen; i++) {
+            for (int i = 0; i < strLen; i++) {
                 temp[i] = srcStr[i];
             }
 
             srcStr = temp;
         }
 
-        if (len < strlen) {
-            int shift = strlen - len;
+        if (len < strLen) {
+            int shift = strLen - len;
             for (int i = size - 1; i >= pos + len; i--) {
                 this->str[i + shift] = this->str[i];
             }
         }
-        else if (len > strlen) {
-            int shift = len - strlen;
+        else if (len > strLen) {
+            int shift = len - strLen;
             for (int i = pos + len; i < size; i++) {
                 this->str[i - shift] = this->str[i];
             }
         }
 
-        for (int i = 0; i < strlen; i++) {
+        for (int i = 0; i < strLen; i++) {
             str[pos + i] = srcStr[i];
         }
 

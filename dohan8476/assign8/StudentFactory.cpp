@@ -47,7 +47,6 @@ AdStudent* StudentFactory::createFromStream(const MyString& type, std::istream& 
 }
 
 AdStudent* StudentFactory::createFromConsole(const MyString& type, std::istream& is) {
-    createFromStream(type, is);
     //employ랑 short만 id 안받고 나머진 같음
     if (type == "EmployeeEdu") {
         MyString stuName, company, pos, course, phoneNum;
@@ -59,5 +58,5 @@ AdStudent* StudentFactory::createFromConsole(const MyString& type, std::istream&
         is >> stuName >> course >> dept >> phoneNum;
         return new ShortTermEduStudent(stuName, course, dept, phoneNum);
     }
-    return nullptr;
+    return createFromStream(type, is);;
 }

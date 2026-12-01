@@ -1,5 +1,8 @@
 #include "AdStudent.h"
 
+AdStudent::AdStudent(const MyString &studentName, const MyString &course, const MyString &phoneNumber)
+    :studentName(studentName), course(course), phoneNumber(phoneNumber) {}
+
 AdStudent::~AdStudent() = default;
 
 bool AdStudent::operator<(const AdStudent &other) const {
