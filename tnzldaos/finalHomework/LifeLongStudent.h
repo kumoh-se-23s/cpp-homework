@@ -18,6 +18,8 @@ public:
     ~LifeLongStudent() = default;
 
     int getPaidCourseFee();
+
+    void printInfo() const override;
 };
 
 

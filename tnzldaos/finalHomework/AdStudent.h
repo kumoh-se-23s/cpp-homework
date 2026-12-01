@@ -19,5 +19,5 @@ public:
     string getCourse() const;
     string getPhoneNumber() const;
 
-    virtual void printInfo() = 0;
+    virtual void printInfo() const = 0;
 };

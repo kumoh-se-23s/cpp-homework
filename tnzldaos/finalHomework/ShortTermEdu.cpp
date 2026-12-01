@@ -2,6 +2,7 @@
 // Created by 김지환 on 11/24/26.
 //
 
+#include <iostream>
 #include "ShortTermEdu.h"
 
 ShortTermEdu::ShortTermEdu(int id, string name, string course, string phoneNumber, string programDepartment) : AdStudent(id, name, course, phoneNumber) {
@@ -10,4 +11,11 @@ ShortTermEdu::ShortTermEdu(int id, string name, string course, string phoneNumbe
 
 string ShortTermEdu::getProgramDepartment() {
     return programDepartment;
+}
+
+void ShortTermEdu::printInfo() const
+{
+    cout << "[ShortTermEdu] " << getName() << "(" << getId() << ") "
+         << getCourse() << " " << programDepartment << " "
+         << getPhoneNumber();
 }

@@ -22,6 +22,8 @@ public:
     string getMiddleSchoolName();
     string getParentName();
     string getParentPhoneNumber();
+
+    void printInfo() const override;
 };
 
 

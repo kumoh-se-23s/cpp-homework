@@ -18,6 +18,8 @@ public:
 
     string getCompanyName();
     string getPosition();
+
+    void printInfo() const override;
 };
 
 

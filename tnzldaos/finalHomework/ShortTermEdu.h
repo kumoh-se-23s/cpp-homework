@@ -16,6 +16,8 @@ public:
     ~ShortTermEdu() = default;
 
     string getProgramDepartment();
+
+    void printInfo() const override;
 };
 
 

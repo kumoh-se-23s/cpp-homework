@@ -9,7 +9,6 @@
 #include "GiftedStudent.h"
 #include "LifeLongStudent.h"
 #include "MyArrayList.h"
-#include "MyLinkedList.h"
 #include "ShortTermEdu.h"
 using namespace std;
 

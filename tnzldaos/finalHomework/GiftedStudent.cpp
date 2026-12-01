@@ -2,6 +2,7 @@
 // Created by 김지환 on 11/24/26.
 //
 
+#include <iostream>
 #include "GiftedStudent.h"
 
 GiftedStudent::GiftedStudent(int id, string name, string course, string phoneNumber,
@@ -24,4 +25,11 @@ string GiftedStudent::getParentName() {
 
 string GiftedStudent::getParentPhoneNumber() {
     return parentPhoneNumber;
+}
+
+void GiftedStudent::printInfo() const
+{
+    cout << "[Gifted] " << getName() << "(" << getId() << ") "
+         << middleSchoolName << " " << getCourse() << " " << getPhoneNumber() << " "
+         << parentName << "(" << parentPhoneNumber << ")";
 }
