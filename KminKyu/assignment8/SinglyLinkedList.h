@@ -31,7 +31,7 @@ public:
 
     SingleNode<T> *add(SingleNode<T> *node);
 
-    SingleNode<T> *add(const T& item);
+    SingleNode<T> *add(T *item);
 
     const SingleNode<T> *find(const T& item) const;
 
@@ -41,7 +41,6 @@ public:
 
     void clear();
 
-    MyString toString() const;
 private:
 
     SingleNode<T> *addFirst(SingleNode<T> *node);
@@ -57,9 +56,6 @@ private:
 
 template <typename T>
 std::ostream& operator<<(std::ostream& out, const SinglyLinkedList<T>& singlyLinkedList);
-
-template <typename T>
-std::ofstream& operator<<(std::ofstream& out, const SinglyLinkedList<T>& singlyLinkedList);
 
 #include "SinglyLinkedList.tpp"
 #endif // SINGLYLINKEDLIST_H

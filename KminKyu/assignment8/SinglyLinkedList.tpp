@@ -119,13 +119,13 @@ SingleNode<T> *SinglyLinkedList<T>::add(SingleNode<T> *node) {
 }
 
 template<typename T>
-SingleNode<T> *SinglyLinkedList<T>::add(const T& item) {
+SingleNode<T> *SinglyLinkedList<T>::add(T *item) {
     SingleNode<T> *node = new SingleNode<T>(item);
     return addNode(node);
 }
 
 template<typename T>
-const SingleNode<T> *SinglyLinkedList<T>::find(const T& item) const {
+const SingleNode<T> *SinglyLinkedList<T>::find(const T &item) const {
     if (size == 0) {
         return nullptr;
     }
@@ -209,31 +209,7 @@ void SinglyLinkedList<T>::clear() {
 }
 
 template<typename T>
-MyString SinglyLinkedList<T>::toString() const {
-    MyString result = MyString();
-    SingleNode<T> *now = head;
-
-    while (now != nullptr) {
-        result += now->toString();
-        result += "\n";
-        now = now->getNext();
-    }
-    return result;
-}
-template<typename T>
 std::ostream & operator<<(std::ostream &out, const SinglyLinkedList<T> &singlyLinkedList) {
-    SingleNode<T> *now = singlyLinkedList.getHead();
-
-    while (now != nullptr) {
-        out << now->getItem();
-        now = now->getNext();
-    }
-    return out;
-}
-
-
-template<typename T>
-std::ofstream & operator<<(std::ofstream &out, const SinglyLinkedList<T> &singlyLinkedList) {
     SingleNode<T> *now = singlyLinkedList.getHead();
 
     while (now != nullptr) {
