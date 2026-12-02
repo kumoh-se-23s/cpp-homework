@@ -1,7 +1,3 @@
-//
-// Created by 김지환 on 11/24/26.
-//
-
 #ifndef CPP_HOMEWORK_GIFTEDSTUDENT_H
 #define CPP_HOMEWORK_GIFTEDSTUDENT_H
 #include "AdStudent.h"
@@ -24,12 +20,18 @@ public:
     string getMiddleSchoolName();
     string getParentName();
     string getParentPhoneNumber();
+    void setMiddleSchoolName(const string& middleSchoolName);
+    void setParentName(const string& parentName);
+    void setParentPhoneNumber(const string& parentPhoneNumber);
 
     bool operator==(const string& input) const override;
     bool operator>(const AdStudent& adStudent) const override;
     bool operator<(const AdStudent& adStudent) const override;
+    void modify(MyArrayList<string>& parts) override;
+    string getType() const override;
+    void printType() const override;
     void printInfo() const override;
 };
 
 
-#endif //CPP_HOMEWORK_GIFTEDSTUDENT_H
+#endif

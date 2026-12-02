@@ -1,7 +1,3 @@
-//
-// Created by 김지환 on 11/24/26.
-//
-
 #include <iostream>
 #include "GiftedStudent.h"
 
@@ -29,6 +25,18 @@ string GiftedStudent::getParentName() {
 
 string GiftedStudent::getParentPhoneNumber() {
     return parentPhoneNumber;
+}
+
+void GiftedStudent::setMiddleSchoolName(const string& middleSchoolName) {
+    this->middleSchoolName = middleSchoolName;
+}
+
+void GiftedStudent::setParentName(const string& parentName) {
+    this->parentName = parentName;
+}
+
+void GiftedStudent::setParentPhoneNumber(const string& parentPhoneNumber) {
+    this->parentPhoneNumber = parentPhoneNumber;
 }
 
 bool GiftedStudent::operator==(const string& input) const
@@ -71,6 +79,25 @@ bool GiftedStudent::operator<(const AdStudent& adStudent) const
     }
 
     return false;
+}
+
+void GiftedStudent::modify(MyArrayList<string>& parts)
+{
+    setMiddleSchoolName(parts.get(0));
+    setCourse(parts.get(1));
+    setPhoneNumber(parts.get(2));
+    setParentName(parts.get(3));
+    setParentPhoneNumber(parts.get(4));
+}
+
+string GiftedStudent::getType() const
+{
+    return "Gifted";
+}
+
+void GiftedStudent::printType() const
+{
+    cout << "[Gifted]";
 }
 
 void GiftedStudent::printInfo() const

@@ -1,7 +1,3 @@
-//
-// Created by 김지환 on 11/24/26.
-//
-
 #ifndef CPP_HOMEWORK_LIFELONGSTUDENT_H
 #define CPP_HOMEWORK_LIFELONGSTUDENT_H
 #include <string>
@@ -20,12 +16,16 @@ public:
 
     string getId() const override;
     string getPaidCourseFee();
+    void setPaidCourseFee(const string& paidCourseFee);
 
     bool operator==(const string& input) const override;
     bool operator>(const AdStudent& adStudent) const override;
     bool operator<(const AdStudent& adStudent) const override;
+    void modify(MyArrayList<string>& parts) override;
+    string getType() const override;
+    void printType() const override;
     void printInfo() const override;
 };
 
 
-#endif //CPP_HOMEWORK_LIFELONGSTUDENT_H
+#endif

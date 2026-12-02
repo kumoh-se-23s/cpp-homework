@@ -1,7 +1,3 @@
-//
-// Created by 김지환 on 11/24/26.
-//
-
 #include <iostream>
 #include "ShortTermEdu.h"
 
@@ -15,6 +11,10 @@ string ShortTermEdu::getId() const {
 
 string ShortTermEdu::getProgramDepartment() {
     return programDepartment;
+}
+
+void ShortTermEdu::setProgramDepartment(const string& programDepartment) {
+    this->programDepartment = programDepartment;
 }
 
 bool ShortTermEdu::operator==(const string& input) const
@@ -57,6 +57,23 @@ bool ShortTermEdu::operator<(const AdStudent& adStudent) const
     }
 
     return false;
+}
+
+void ShortTermEdu::modify(MyArrayList<string>& parts)
+{
+    setCourse(parts.get(0));
+    setProgramDepartment(parts.get(1));
+    setPhoneNumber(parts.get(2));
+}
+
+string ShortTermEdu::getType() const
+{
+    return "ShortTermEdu";
+}
+
+void ShortTermEdu::printType() const
+{
+    cout << "[ShortTermEdu]";
 }
 
 void ShortTermEdu::printInfo() const

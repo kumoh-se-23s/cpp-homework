@@ -1,7 +1,3 @@
-//
-// Created by 김지환 on 11/24/26.
-//
-
 #include "StudentManageSystem.h"
 #include <fstream>
 #include <iostream>
@@ -142,8 +138,26 @@ AdStudent* StudentManageSystem::parse(string line) {
             parts.get(4)
         );
     } else {
-        //예외처리
     }
+}
+
+MyArrayList<string>* StudentManageSystem::split(string line)
+{
+    MyArrayList<string>* parts = new MyArrayList<string>();
+
+    int index{0};
+    int prevSpaceIndex{0};
+    int nextSpaceIndex = line.find(' ', prevSpaceIndex);
+
+    while (prevSpaceIndex != nextSpaceIndex) {
+        parts->append(line.substr(prevSpaceIndex, nextSpaceIndex - prevSpaceIndex));
+        prevSpaceIndex = nextSpaceIndex + 1;
+        nextSpaceIndex = line.find(' ', nextSpaceIndex + 1);
+    }
+
+    parts->append(line.substr(prevSpaceIndex));
+
+    return parts;
 }
 
 void StudentManageSystem::viewAll(MyLinkedList<AdStudent>& students)
@@ -171,9 +185,42 @@ void StudentManageSystem::insertStudent(MyLinkedList<AdStudent>& students, AdStu
     students.sortedInsert(inputStudent);
 }
 
-void StudentManageSystem::modifyStudent(MyLinkedList<AdStudent>& students)
+void StudentManageSystem::modifyStudent(MyLinkedList<AdStudent>& students, const string& inputStudent)
 {
+    AdStudent* findStudent = students.find(inputStudent);
 
+    if (findStudent != nullptr)
+    {
+        cout << "Current: ";
+        findStudent->printInfo();
+        cout << '\n';
+
+        string type = findStudent->getType();
+        if (type == "LifeLong")
+        {
+            cout << "Input Modified Info with Course Amount Tel\n";
+            string line;
+            getline(cin, line);
+            MyArrayList<string>* parts = split(line);
+
+            
+        }
+        else if (type == "ShortTermEdu")
+        {
+            cout << "Input Modified Info with Course Dept Tel\n";
+        }
+        else if (type == "EmployeeEdu")
+        {
+            cout << "Input Modified Info with Company Position Course Tel\n";
+        }
+        else if (type == "Gifted")
+        {
+            cout << "Input Modified Info with School Course Tel ParentName ParentTel\n";
+        }
+
+    }
+
+    cout << "<ERROR> ID or Phone Number is invalid\n";
 }
 
 void StudentManageSystem::deleteStudent(MyLinkedList<AdStudent>& students, const string& input)

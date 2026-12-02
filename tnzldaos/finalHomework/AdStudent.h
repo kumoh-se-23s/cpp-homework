@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include "MyArrayList.h"
 using namespace std;
 
 class AdStudent {
@@ -17,10 +18,16 @@ public:
     string getName() const;
     string getCourse() const;
     string getPhoneNumber() const;
+    void setCourse(const string& course);
+    void setPhoneNumber(const string& phoneNumber);
+    virtual string getType() const = 0;
 
     virtual bool operator==(const string& input) const = 0;
     virtual bool operator> (const AdStudent& adStudent) const = 0;
     virtual bool operator<(const AdStudent& adStudent) const = 0;
 
+    virtual void modify(MyArrayList<string>& parts) = 0;
+
+    virtual void printType() const = 0;
     virtual void printInfo() const = 0;
 };

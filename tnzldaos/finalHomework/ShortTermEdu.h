@@ -1,7 +1,3 @@
-//
-// Created by 김지환 on 11/24/26.
-//
-
 #ifndef CPP_HOMEWORK_SHORTTERMEDU_H
 #define CPP_HOMEWORK_SHORTTERMEDU_H
 #include "AdStudent.h"
@@ -18,12 +14,16 @@ public:
 
     string getId() const override;
     string getProgramDepartment();
+    void setProgramDepartment(const string& programDepartment);
 
     bool operator==(const string& input) const override;
     bool operator>(const AdStudent& adStudent) const override;
     bool operator<(const AdStudent& adStudent) const override;
+    void modify(MyArrayList<string>& parts) override;
+    string getType() const override;
+    void printType() const override;
     void printInfo() const override;
 };
 
 
-#endif //CPP_HOMEWORK_SHORTTERMEDU_H
+#endif

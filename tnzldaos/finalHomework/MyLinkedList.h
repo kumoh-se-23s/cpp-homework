@@ -1,7 +1,3 @@
-//
-// Created by 김지환 on 11/29/26.
-//
-
 #ifndef CPP_HOMEWORK_MYLINKEDLIST_H
 #define CPP_HOMEWORK_MYLINKEDLIST_H
 
@@ -134,4 +130,4 @@ public:
     }
 };
 
-#endif //CPP_HOMEWORK_MYLINKEDLIST_H
+#endif

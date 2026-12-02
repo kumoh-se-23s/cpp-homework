@@ -1,7 +1,3 @@
-//
-// Created by 김지환 on 11/24/26.
-//
-
 #include <iostream>
 #include "EmployeeEdu.h"
 
@@ -20,6 +16,14 @@ string EmployeeEdu::getCompanyName() {
 
 string EmployeeEdu::getPosition() {
     return position;
+}
+
+void EmployeeEdu::setCompanyName(const string& companyName) {
+    this->companyName = companyName;
+}
+
+void EmployeeEdu::setPosition(const string& position) {
+    this->position = position;
 }
 
 bool EmployeeEdu::operator==(const string& input) const
@@ -62,6 +66,24 @@ bool EmployeeEdu::operator<(const AdStudent& adStudent) const
     }
 
     return false;
+}
+
+void EmployeeEdu::modify(MyArrayList<string>& parts)
+{
+    setCompanyName(parts.get(0));
+    setPosition(parts.get(1));
+    setCourse(parts.get(2));
+    setPhoneNumber(parts.get(3));
+}
+
+string EmployeeEdu::getType() const
+{
+    return "EmployeeEdu";
+}
+
+void EmployeeEdu::printType() const
+{
+    cout << "[EmployeeEdu]";
 }
 
 void EmployeeEdu::printInfo() const

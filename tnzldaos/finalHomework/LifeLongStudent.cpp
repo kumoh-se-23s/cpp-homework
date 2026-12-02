@@ -1,7 +1,3 @@
-//
-// Created by 김지환 on 11/24/26.
-//
-
 #include <iostream>
 #include "LifeLongStudent.h"
 
@@ -15,6 +11,10 @@ string LifeLongStudent::getId() const {
 
 string LifeLongStudent::getPaidCourseFee() {
     return paidCourseFee;
+}
+
+void LifeLongStudent::setPaidCourseFee(const string& paidCourseFee) {
+    this->paidCourseFee = paidCourseFee;
 }
 
 bool LifeLongStudent::operator==(const string& input) const
@@ -57,6 +57,23 @@ bool LifeLongStudent::operator<(const AdStudent& adStudent) const
     }
 
     return false;
+}
+
+void LifeLongStudent::modify(MyArrayList<string>& parts)
+{
+    setCourse(parts.get(0));
+    setPaidCourseFee(parts.get(1));
+    setPhoneNumber(parts.get(2));
+}
+
+string LifeLongStudent::getType() const
+{
+    return "LifeLong";
+}
+
+void LifeLongStudent::printType() const
+{
+    cout << "[LifeLong]";
 }
 
 void LifeLongStudent::printInfo() const
