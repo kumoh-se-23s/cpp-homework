@@ -49,9 +49,14 @@ void StudentManageSystem::run(int argc, char* argv[]) {
         }
 
         case '4':
-            cout << "Input ID or Phone Number(XXX-XXXX-XXXX): ";
-            modifyStudent(students);
-            break;
+            {
+                cout << "Input ID or Phone Number(XXX-XXXX-XXXX): ";
+                string inputInfo;
+                cin >> inputInfo;
+
+                modifyStudent(students, inputInfo);
+                break;
+            }
 
         case '5':
         {
