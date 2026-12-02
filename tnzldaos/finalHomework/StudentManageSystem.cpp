@@ -99,6 +99,45 @@ AdStudent* StudentManageSystem::parse(string line) {
     }
 }
 
+void StudentManageSystem::viewAll(MyLinkedList<AdStudent>& students)
+{
+    for (AdStudent* student : students)
+    {
+        student->printInfo();
+        cout << '\n';
+    }
+}
+
+void StudentManageSystem::searchStudent(MyLinkedList<AdStudent>& students, const string& inputCourse)
+{
+    for (AdStudent* student : students)
+    {
+        if (student->getCourse() == inputCourse)
+        {
+            student->printInfo();
+        }
+    }
+}
+
+void StudentManageSystem::insertStudent(MyLinkedList<AdStudent>& students, AdStudent* inputStudent)
+{
+    students.sortedInsert(inputStudent);
+}
+
+void StudentManageSystem::modifyStudent(MyLinkedList<AdStudent>& students)
+{
+
+}
+
+void StudentManageSystem::deleteStudent(MyLinkedList<AdStudent>& students, const string& input)
+{
+
+}
+
+void StudentManageSystem::exitProgram(MyLinkedList<AdStudent>& students, const string& fileName)
+{
+}
+
 /*
 [1] View all 과정유형별 출력 양식 (한 줄에 1명씩 공백 구분 출력)
 

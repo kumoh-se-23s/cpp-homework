@@ -31,14 +31,19 @@ string GiftedStudent::getParentPhoneNumber() {
     return parentPhoneNumber;
 }
 
+bool GiftedStudent::operator==(const string& input) const
+{
+    return id == input || getPhoneNumber() == input;
+}
+
 bool GiftedStudent::operator>(const AdStudent& adStudent) const
 {
-    if (id > adStudent.getId())
+    if (getName() > adStudent.getName())
     {
         return true;
     }
 
-    if (id == adStudent.getId())
+    if (getName() == adStudent.getName())
     {
         if (getPhoneNumber() > adStudent.getPhoneNumber())
         {
@@ -51,12 +56,12 @@ bool GiftedStudent::operator>(const AdStudent& adStudent) const
 
 bool GiftedStudent::operator<(const AdStudent& adStudent) const
 {
-    if (id < adStudent.getId())
+    if (getName() < adStudent.getName())
     {
         return true;
     }
 
-    if (id == adStudent.getId())
+    if (getName() == adStudent.getName())
     {
         if (getPhoneNumber() < adStudent.getPhoneNumber())
         {

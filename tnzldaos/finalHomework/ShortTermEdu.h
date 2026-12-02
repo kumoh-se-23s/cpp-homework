@@ -19,6 +19,7 @@ public:
     string getId() const override;
     string getProgramDepartment();
 
+    bool operator==(const string& input) const override;
     bool operator>(const AdStudent& adStudent) const override;
     bool operator<(const AdStudent& adStudent) const override;
     void printInfo() const override;

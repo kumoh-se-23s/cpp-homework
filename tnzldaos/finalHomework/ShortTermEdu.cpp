@@ -17,14 +17,19 @@ string ShortTermEdu::getProgramDepartment() {
     return programDepartment;
 }
 
+bool ShortTermEdu::operator==(const string& input) const
+{
+    return id == input || getPhoneNumber() == input;
+}
+
 bool ShortTermEdu::operator>(const AdStudent& adStudent) const
 {
-    if (id > adStudent.getId())
+    if (getName() > adStudent.getName())
     {
         return true;
     }
 
-    if (id == adStudent.getId())
+    if (getName() == adStudent.getName())
     {
         if (getPhoneNumber() > adStudent.getPhoneNumber())
         {
@@ -37,12 +42,12 @@ bool ShortTermEdu::operator>(const AdStudent& adStudent) const
 
 bool ShortTermEdu::operator<(const AdStudent& adStudent) const
 {
-    if (id < adStudent.getId())
+    if (getName() < adStudent.getName())
     {
         return true;
     }
 
-    if (id == adStudent.getId())
+    if (getName() == adStudent.getName())
     {
         if (getPhoneNumber() < adStudent.getPhoneNumber())
         {

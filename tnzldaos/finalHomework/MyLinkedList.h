@@ -8,7 +8,7 @@
 #include "AdStudent.h"
 using namespace std;
 
-template <typename T>
+template <typename T> requires derived_from<T, AdStudent>
 class MyLinkedList
 {
     struct Node
@@ -70,7 +70,7 @@ public:
 
         while (currentNode != nullptr)
         {
-            if (currentNode->object == input)
+            if (currentNode->object->getCourse() == input)
             {
                 return currentNode->object;
             }
@@ -79,6 +79,24 @@ public:
         }
 
         return nullptr;
+    }
+
+    void deleteNode(const string& input) {
+        Node* prevNode = head;
+        Node* currentNode = head;
+
+        while (currentNode != nullptr)
+        {
+            if (currentNode->object == input)
+            {
+                prevNode->next = currentNode->next;
+                delete currentNode->object;
+                delete currentNode;
+            }
+
+            prevNode = currentNode;
+            currentNode = currentNode->next;
+        }
     }
 
     class Iterator

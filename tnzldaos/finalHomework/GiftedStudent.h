@@ -25,6 +25,7 @@ public:
     string getParentName();
     string getParentPhoneNumber();
 
+    bool operator==(const string& input) const override;
     bool operator>(const AdStudent& adStudent) const override;
     bool operator<(const AdStudent& adStudent) const override;
     void printInfo() const override;

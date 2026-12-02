@@ -21,6 +21,7 @@ public:
     string getCompanyName();
     string getPosition();
 
+    bool operator==(const string& input) const override;
     bool operator>(const AdStudent& adStudent) const override;
     bool operator<(const AdStudent& adStudent) const override;
     void printInfo() const override;

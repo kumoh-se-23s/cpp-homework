@@ -17,14 +17,19 @@ string LifeLongStudent::getPaidCourseFee() {
     return paidCourseFee;
 }
 
+bool LifeLongStudent::operator==(const string& input) const
+{
+    return id == input || getPhoneNumber() == input;
+}
+
 bool LifeLongStudent::operator>(const AdStudent& adStudent) const
 {
-    if (id > adStudent.getId())
+    if (getName() > adStudent.getName())
     {
         return true;
     }
 
-    if (id == adStudent.getId())
+    if (getName() == adStudent.getName())
     {
         if (getPhoneNumber() > adStudent.getPhoneNumber())
         {
@@ -37,12 +42,12 @@ bool LifeLongStudent::operator>(const AdStudent& adStudent) const
 
 bool LifeLongStudent::operator<(const AdStudent& adStudent) const
 {
-    if (id < adStudent.getId())
+    if (getName() < adStudent.getName())
     {
         return true;
     }
 
-    if (id == adStudent.getId())
+    if (getName() == adStudent.getName())
     {
         if (getPhoneNumber() < adStudent.getPhoneNumber())
         {

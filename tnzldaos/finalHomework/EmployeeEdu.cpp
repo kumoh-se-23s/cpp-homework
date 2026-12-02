@@ -22,14 +22,19 @@ string EmployeeEdu::getPosition() {
     return position;
 }
 
+bool EmployeeEdu::operator==(const string& input) const
+{
+    return id == input || getPhoneNumber() == input;
+}
+
 bool EmployeeEdu::operator>(const AdStudent& adStudent) const
 {
-    if (id > adStudent.getId())
+    if (getName() > adStudent.getName())
     {
         return true;
     }
 
-    if (id == adStudent.getId())
+    if (getName() == adStudent.getName())
     {
         if (getPhoneNumber() > adStudent.getPhoneNumber())
         {
@@ -42,12 +47,12 @@ bool EmployeeEdu::operator>(const AdStudent& adStudent) const
 
 bool EmployeeEdu::operator<(const AdStudent& adStudent) const
 {
-    if (id < adStudent.getId())
+    if (getName() < adStudent.getName())
     {
         return true;
     }
 
-    if (id == adStudent.getId())
+    if (getName() == adStudent.getName())
     {
         if (getPhoneNumber() < adStudent.getPhoneNumber())
         {

@@ -14,13 +14,3 @@ string AdStudent::getPhoneNumber() const
 {
     return phoneNumber;
 }
-
-bool AdStudent::operator==(const string& input) const
-{
-    if (course == input)
-    {
-        return true;
-    }
-
-    return false;
-}

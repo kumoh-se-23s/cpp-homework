@@ -18,7 +18,7 @@ public:
     string getCourse() const;
     string getPhoneNumber() const;
 
-    bool operator==(const string& input) const;
+    virtual bool operator==(const string& input) const = 0;
     virtual bool operator> (const AdStudent& adStudent) const = 0;
     virtual bool operator<(const AdStudent& adStudent) const = 0;
 
