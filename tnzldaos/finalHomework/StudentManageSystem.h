@@ -5,6 +5,7 @@
 #ifndef CPP_HOMEWORK_STUDENTMANAGESYSTEM_H
 #define CPP_HOMEWORK_STUDENTMANAGESYSTEM_H
 #include "AdStudent.h"
+#include "MyLinkedList.h"
 using namespace std;
 
 class StudentManageSystem
@@ -14,6 +15,7 @@ public:
     ~StudentManageSystem() = default;
 
     void run(int argc, char *argv[]);
+    void initializeProgram(int argc, char *argv[], MyLinkedList<AdStudent>& students);
     AdStudent* parse(string line);
 };
 

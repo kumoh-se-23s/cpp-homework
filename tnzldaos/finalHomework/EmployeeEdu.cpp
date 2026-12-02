@@ -5,9 +5,13 @@
 #include <iostream>
 #include "EmployeeEdu.h"
 
-EmployeeEdu::EmployeeEdu(int id,string name,string course,string phoneNumber, string companyName, string position) : AdStudent(id,name,course,phoneNumber){
+EmployeeEdu::EmployeeEdu(string id,string name,string course,string phoneNumber, string companyName, string position) : AdStudent(name,course,phoneNumber), id(id){
     this->companyName = companyName;
     this->position = position;
+}
+
+string EmployeeEdu::getId() const {
+    return id;
 }
 
 string EmployeeEdu::getCompanyName() {
@@ -16,6 +20,43 @@ string EmployeeEdu::getCompanyName() {
 
 string EmployeeEdu::getPosition() {
     return position;
+}
+
+bool EmployeeEdu::operator>(const AdStudent& adStudent) const
+{
+    if (id > adStudent.getId())
+    {
+        return true;
+    }
+
+    if (id == adStudent.getId())
+    {
+        if (getPhoneNumber() > adStudent.getPhoneNumber())
+        {
+            return true;
+        }
+        return false;
+    }
+    return false;
+}
+
+bool EmployeeEdu::operator<(const AdStudent& adStudent) const
+{
+    if (id < adStudent.getId())
+    {
+        return true;
+    }
+
+    if (id == adStudent.getId())
+    {
+        if (getPhoneNumber() < adStudent.getPhoneNumber())
+        {
+            return true;
+        }
+        return false;
+    }
+
+    return false;
 }
 
 void EmployeeEdu::printInfo() const

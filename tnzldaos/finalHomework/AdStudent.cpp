@@ -1,10 +1,5 @@
 #include "AdStudent.h"
 
-int AdStudent::getId() const
-{
-    return id;
-}
-
 string AdStudent::getName() const
 {
     return name;
@@ -18,4 +13,14 @@ string AdStudent::getCourse() const
 string AdStudent::getPhoneNumber() const
 {
     return phoneNumber;
+}
+
+bool AdStudent::operator==(const string& input) const
+{
+    if (course == input)
+    {
+        return true;
+    }
+
+    return false;
 }

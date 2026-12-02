@@ -8,17 +8,21 @@
 
 
 class EmployeeEdu : public AdStudent {
+    string id;
     string companyName;
     string position;
 
 public:
-    EmployeeEdu(int id,string name,string course,string phoneNumber, string companyName, string position);
+    EmployeeEdu(string id,string name,string course,string phoneNumber, string companyName, string position);
 
     ~EmployeeEdu() = default;
 
+    string getId() const override;
     string getCompanyName();
     string getPosition();
 
+    bool operator>(const AdStudent& adStudent) const override;
+    bool operator<(const AdStudent& adStudent) const override;
     void printInfo() const override;
 };
 

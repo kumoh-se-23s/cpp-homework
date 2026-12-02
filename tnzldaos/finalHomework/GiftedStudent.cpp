@@ -5,13 +5,17 @@
 #include <iostream>
 #include "GiftedStudent.h"
 
-GiftedStudent::GiftedStudent(int id, string name, string course, string phoneNumber,
+GiftedStudent::GiftedStudent(string id, string name, string course, string phoneNumber,
                              string middleSchoolName, string parentName, string parentPhoneNumber)
-    : AdStudent(id, name, course, phoneNumber)
+    : AdStudent(name, course, phoneNumber), id(id)
 {
     this->middleSchoolName = middleSchoolName;
     this->parentName = parentName;
     this->parentPhoneNumber = parentPhoneNumber;
+}
+
+string GiftedStudent::getId() const {
+    return id;
 }
 
 
@@ -25,6 +29,43 @@ string GiftedStudent::getParentName() {
 
 string GiftedStudent::getParentPhoneNumber() {
     return parentPhoneNumber;
+}
+
+bool GiftedStudent::operator>(const AdStudent& adStudent) const
+{
+    if (id > adStudent.getId())
+    {
+        return true;
+    }
+
+    if (id == adStudent.getId())
+    {
+        if (getPhoneNumber() > adStudent.getPhoneNumber())
+        {
+            return true;
+        }
+        return false;
+    }
+    return false;
+}
+
+bool GiftedStudent::operator<(const AdStudent& adStudent) const
+{
+    if (id < adStudent.getId())
+    {
+        return true;
+    }
+
+    if (id == adStudent.getId())
+    {
+        if (getPhoneNumber() < adStudent.getPhoneNumber())
+        {
+            return true;
+        }
+        return false;
+    }
+
+    return false;
 }
 
 void GiftedStudent::printInfo() const

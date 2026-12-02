@@ -8,15 +8,19 @@
 
 
 class ShortTermEdu : public AdStudent {
+    string id;
     string programDepartment;
 
 public:
-    ShortTermEdu(int id, string name, string course, string phoneNumber,string programDepartment);
+    ShortTermEdu(string id, string name, string course, string phoneNumber,string programDepartment);
 
     ~ShortTermEdu() = default;
 
+    string getId() const override;
     string getProgramDepartment();
 
+    bool operator>(const AdStudent& adStudent) const override;
+    bool operator<(const AdStudent& adStudent) const override;
     void printInfo() const override;
 };
 

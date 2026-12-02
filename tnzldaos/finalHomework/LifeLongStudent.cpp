@@ -5,12 +5,53 @@
 #include <iostream>
 #include "LifeLongStudent.h"
 
-LifeLongStudent::LifeLongStudent(int id, string name, string course, string phoneNumber,int paidCourseFee) : AdStudent(id, name, course, phoneNumber) {
+LifeLongStudent::LifeLongStudent(string id, string name, string course, string phoneNumber, string paidCourseFee) : AdStudent(name, course, phoneNumber), id(id) {
     this->paidCourseFee = paidCourseFee;
 }
 
-int LifeLongStudent::getPaidCourseFee() {
+string LifeLongStudent::getId() const {
+    return id;
+}
+
+string LifeLongStudent::getPaidCourseFee() {
     return paidCourseFee;
+}
+
+bool LifeLongStudent::operator>(const AdStudent& adStudent) const
+{
+    if (id > adStudent.getId())
+    {
+        return true;
+    }
+
+    if (id == adStudent.getId())
+    {
+        if (getPhoneNumber() > adStudent.getPhoneNumber())
+        {
+            return true;
+        }
+        return false;
+    }
+    return false;
+}
+
+bool LifeLongStudent::operator<(const AdStudent& adStudent) const
+{
+    if (id < adStudent.getId())
+    {
+        return true;
+    }
+
+    if (id == adStudent.getId())
+    {
+        if (getPhoneNumber() < adStudent.getPhoneNumber())
+        {
+            return true;
+        }
+        return false;
+    }
+
+    return false;
 }
 
 void LifeLongStudent::printInfo() const

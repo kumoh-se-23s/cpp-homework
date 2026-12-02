@@ -6,7 +6,6 @@
 #define CPP_HOMEWORK_MYLINKEDLIST_H
 
 #include "AdStudent.h"
-#include "Comparator.h"
 using namespace std;
 
 template <typename T>
@@ -14,31 +13,72 @@ class MyLinkedList
 {
     struct Node
     {
-        Node& next = nullptr;
+        Node* next = nullptr;
 
-        T object=nullptr;
+        T* object;
 
     public:
         Node() = default;
-        explicit Node(T object) : object(object) {}
+        explicit Node(T* object) : object(object) {}
     };
 
     Node* head = nullptr;
 
 public:
     MyLinkedList() = default;
+    ~MyLinkedList()
+    {
+        Node* prevNode = head;
+        Node* nextNode = head;
+
+        while (nextNode != nullptr)
+        {
+            nextNode = prevNode->next;
+
+            delete prevNode->object;
+            delete prevNode;
+        }
+    }
 
     explicit MyLinkedList(const T* object) {
         Node newNode = new Node(object);
         head = newNode;
     }
 
-    void sortedInsert(Comparator<T> comparator, T object) {
-        Node newNode = new Node(object);
+    void sortedInsert(T* object) {
+        Node* newNode = new Node(object);
 
-        Node prevNode = head;
+        Node* prevNode = head;
+        Node* currentNode = head;
 
-        comparator
+        while (currentNode != nullptr)
+        {
+            if (currentNode->object > object)
+            {
+                newNode->next = currentNode;
+                prevNode->next = newNode;
+                return;
+            }
+
+            prevNode = currentNode;
+            currentNode = currentNode->next;
+        }
+    }
+
+    T* find(const string& input) {
+        Node* currentNode = head;
+
+        while (currentNode != nullptr)
+        {
+            if (currentNode->object == input)
+            {
+                return currentNode->object;
+            }
+
+            currentNode = currentNode->next;
+        }
+
+        return nullptr;
     }
 };
 

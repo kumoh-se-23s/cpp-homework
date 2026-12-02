@@ -3,7 +3,6 @@
 using namespace std;
 
 class AdStudent {
-    int id;
     string name;
     string course;
     string phoneNumber;
@@ -11,13 +10,17 @@ class AdStudent {
 public:
     virtual ~AdStudent() = default;
 
-    AdStudent(int id, string name, string course, string phoneNumber)
-    : id(id), name(name), course(course),phoneNumber(phoneNumber) {}
+    AdStudent(string name, string course, string phoneNumber)
+    : name(name), course(course), phoneNumber(phoneNumber) {}
 
-    int getId() const;
+    virtual string getId() const = 0;
     string getName() const;
     string getCourse() const;
     string getPhoneNumber() const;
+
+    bool operator==(const string& input) const;
+    virtual bool operator> (const AdStudent& adStudent) const = 0;
+    virtual bool operator<(const AdStudent& adStudent) const = 0;
 
     virtual void printInfo() const = 0;
 };

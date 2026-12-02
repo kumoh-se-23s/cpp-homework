@@ -10,15 +10,19 @@
 using namespace std;
 
 class LifeLongStudent : public AdStudent {
-    int paidCourseFee;
+    string id;
+    string paidCourseFee;
 
 public:
-    LifeLongStudent(int id, string name, string course, string phoneNumber,int paidCourseFee);
+    LifeLongStudent(string id, string name, string course, string phoneNumber, string paidCourseFee);
 
     ~LifeLongStudent() = default;
 
-    int getPaidCourseFee();
+    string getId() const override;
+    string getPaidCourseFee();
 
+    bool operator>(const AdStudent& adStudent) const override;
+    bool operator<(const AdStudent& adStudent) const override;
     void printInfo() const override;
 };
 

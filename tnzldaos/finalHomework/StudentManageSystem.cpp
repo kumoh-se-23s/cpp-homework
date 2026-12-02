@@ -4,15 +4,46 @@
 
 #include "StudentManageSystem.h"
 #include <fstream>
+#include <iostream>
 
 #include "EmployeeEdu.h"
 #include "GiftedStudent.h"
 #include "LifeLongStudent.h"
 #include "MyArrayList.h"
+#include "MyLinkedList.h"
 #include "ShortTermEdu.h"
+
 using namespace std;
 
 void StudentManageSystem::run(int argc, char* argv[]) {
+    MyLinkedList<AdStudent> students;
+    initializeProgram(argc, argv, students);
+
+    char inputMenu;
+    cout << "[1] View all / [2] Search / [3] Insert New / [4] Modify / [5] Delete / [6] Exit : ";
+    while (cin >> inputMenu)
+    {
+        switch (inputMenu)
+        {
+        case '1':
+
+        case '2':
+
+        case '3':
+
+        case '4':
+
+        case '5':
+
+        case '6':
+
+        }
+    }
+
+}
+
+void StudentManageSystem::initializeProgram(int argc, char* argv[], MyLinkedList<AdStudent>& students)
+{
     if (argc < 2)
     {
         return;
@@ -26,7 +57,7 @@ void StudentManageSystem::run(int argc, char* argv[]) {
 
     string line;
     while (getline(file, line)) {
-
+        students.sortedInsert(parse(line));
     }
 }
 
@@ -45,22 +76,22 @@ AdStudent* StudentManageSystem::parse(string line) {
 
     if (parts.get(0) == "Gifted") {
         return new GiftedStudent(
-            stoi(parts.get(0)), parts.get(1), parts.get(2), parts.get(3),
+            parts.get(0), parts.get(1), parts.get(2), parts.get(3),
             parts.get(4), parts.get(5), parts.get(6)
         );
     } else if (parts.get(0) == "LifeLong") {
         return new LifeLongStudent(
-            stoi(parts.get(0)), parts.get(1), parts.get(2), parts.get(3),
-            stoi(parts.get(4))
+            parts.get(0), parts.get(1), parts.get(2), parts.get(3),
+            parts.get(4)
         );
     } else if (parts.get(0) == "EmployeeEdu") {
         return new EmployeeEdu(
-            stoi(parts.get(0)), parts.get(1), parts.get(2), parts.get(3),
+            parts.get(0), parts.get(1), parts.get(2), parts.get(3),
             parts.get(4), parts.get(5)
         );
     } else if (parts.get(0) == "ShortTermEdu") {
         return new ShortTermEdu(
-            stoi(parts.get(0)), parts.get(1), parts.get(2), parts.get(3),
+            parts.get(0), parts.get(1), parts.get(2), parts.get(3),
             parts.get(4)
         );
     } else {
