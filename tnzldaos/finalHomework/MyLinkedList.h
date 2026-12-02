@@ -99,22 +99,18 @@ public:
             return currentNode->object;
         }
 
-        bool operator!=(Iterator iterator) const
+        bool operator!=(const Iterator& iterator) const
         {
-            if (currentNode != iterator.currentNode)
-            {
-                return true;
-            }
-            return false;
+            return currentNode != iterator.currentNode;
         }
     };
 
-    Iterator begin()
+    Iterator begin() const
     {
         return Iterator(head);
     }
 
-    Iterator end()
+    Iterator end() const
     {
         return Iterator(nullptr);
     }
