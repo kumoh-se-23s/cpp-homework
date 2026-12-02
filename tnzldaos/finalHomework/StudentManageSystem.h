@@ -14,7 +14,7 @@ class StudentManageSystem
     void searchStudent(MyLinkedList<AdStudent>& students, const string& inputCourse);
     void insertStudent(MyLinkedList<AdStudent>& students, AdStudent* inputStudent);
     void modifyStudent(MyLinkedList<AdStudent>& students);
-    void deleteStudent(MyLinkedList<AdStudent>& students);
+    void deleteStudent(MyLinkedList<AdStudent>& students, const string& input);
     void exitProgram(MyLinkedList<AdStudent>& students, const string& fileName);
 
 public:
