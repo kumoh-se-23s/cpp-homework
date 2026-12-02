@@ -23,16 +23,16 @@ public:
     bool insert(AdStudent *adStudent);
 
     //course search를 위한 메소드
-    const MyArrayList<AdStudent *> findByCourse(const MyString& course) const;
+    MyArrayList<AdStudent*> findByCourse(const MyString& course) const;
 
-    //modify용 조회 메소드, 존재하지 않으면 nullptr을 리턴하여 처리
+    //key 조회 메소드
     AdStudent* findByKey(const MyString& studentKey) const;
 
     //학생의 값을 input으로 수정하는 메소드 -> 입력이 잘못됐을시 false 반환
-    bool update(AdStudent *adStudent, const MyString& input);
+    bool update(AdStudent* adStudent, const MyString& input);
 
     //학생 객체를 삭제하는 연산을 수행하는 메소드
-    void remove(AdStudent *adStudent);
+    void remove(AdStudent* adStudent);
 
     //파일 출력용 메소드
     MyString toFileString() const;

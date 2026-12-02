@@ -75,13 +75,13 @@ SingleNode<T> * SinglyLinkedList<T>::addFirst(SingleNode<T> *node) {
 
 template<typename T>
 SingleNode<T> * SinglyLinkedList<T>::addNode(SingleNode<T> *node) {
-    if (this->size == 0 || node->getItem() < head->getItem()) {
+    if (this->size == 0 || *node->getItem() < *head->getItem()) {
         return this->addFirst(node);
     }
 
     SingleNode<T> *now = head;
 
-    while (now->getNext() != nullptr && now->getNext()->getItem() <= node->getItem()) {
+    while (now->getNext() != nullptr && *now->getNext()->getItem() <= *node->getItem()) {
         now = now->getNext();
     }
 
@@ -119,7 +119,7 @@ SingleNode<T> *SinglyLinkedList<T>::add(SingleNode<T> *node) {
 }
 
 template<typename T>
-SingleNode<T> *SinglyLinkedList<T>::add(T *item) {
+SingleNode<T> *SinglyLinkedList<T>::add(T* item) {
     SingleNode<T> *node = new SingleNode<T>(item);
     return addNode(node);
 }
@@ -130,35 +130,34 @@ const SingleNode<T> *SinglyLinkedList<T>::find(const T &item) const {
         return nullptr;
     }
     SingleNode<T> *now = head;
-    while (now->getNext() != nullptr && now->getItem() < item) {
+    while (now != nullptr) {
+        if (*now->getItem() == item) {
+            return now;
+        }
         now = now->getNext();
     }
-    if (now->getItem() == item) {
-        return now;
-    } else {
-        return nullptr;
-    }
+
+    return nullptr;
 }
 
 template<typename T>
-SingleNode<T> * SinglyLinkedList<T>::find(const T &item) {
+SingleNode<T>* SinglyLinkedList<T>::find(const T &item) {
     if (size == 0) {
         return nullptr;
     }
     SingleNode<T> *now = head;
-    while (now->getNext() != nullptr && now->getItem() < item) {
+    while (now != nullptr) {
+        if (*now->getItem() == item) {
+            return now;
+        }
         now = now->getNext();
     }
-    if (now->getItem() == item) {
-        return now;
-    } else {
         return nullptr;
-    }
 }
 
 template<typename T>
 bool SinglyLinkedList<T>::removeFirst(const T& item) {
-    if (head->getItem() != item) {
+    if (*head->getItem() != item) {
         return false;
     }
     SingleNode<T> *node = head;
@@ -172,17 +171,17 @@ template<typename T>
 bool SinglyLinkedList<T>::remove(const T& item) {
     if (size == 0) {
         return false;
-    } else if (size == 1 || head->getItem() >= item) {
+    } else if (size == 1 || *head->getItem() >= item) {
         return removeFirst(item);
     }
 
     SingleNode<T> *deleteNode = head->getNext();
     SingleNode<T> *prev = head;
-    while (deleteNode->getNext() != nullptr && deleteNode->getItem() < item) {
+    while (deleteNode->getNext() != nullptr && *deleteNode->getItem() < item) {
         prev = deleteNode;
         deleteNode = deleteNode->getNext();
     }
-    if (deleteNode == nullptr || deleteNode->getItem() != item) {
+    if (deleteNode == nullptr || *deleteNode->getItem() != item) {
         return false;
     }
     prev->setNext(deleteNode->getNext());
@@ -213,7 +212,8 @@ std::ostream & operator<<(std::ostream &out, const SinglyLinkedList<T> &singlyLi
     SingleNode<T> *now = singlyLinkedList.getHead();
 
     while (now != nullptr) {
-        out << now->getItem();
+        out << *now->getItem();
+        out << "\n";
         now = now->getNext();
     }
     return out;

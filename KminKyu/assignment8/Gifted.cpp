@@ -1,16 +1,28 @@
-//
-// Created by lhetl on 26. 11. 26..
-//
-
 #include "Gifted.h"
 
 #include "StudentFormatter.h"
 
-Gifted::Gifted(const MyArrayList<MyString> &input) : AdStudent(input.at(1), input.at(3), input.at(4)){
+Gifted::Gifted(const MyArrayList<MyString> &input) : AdStudent(input.at(1), input.at(3), input.at(4)) {
+    if (input.getSize() != GIFTED_COLUMN) {
+        std::cout << "error";
+        throw std::logic_error("Many or Missing Column");
+    }
+
     this->studentId = input.at(0);
     this->middleSchoolName = input.at(2);
     this->parentName = input.at(5);
     this->parentTel = input.at(6);
+}
+
+Gifted::Gifted(const MyString &studentId, const MyArrayList<MyString> &input) : AdStudent(input.at(0), input.at(2), input.at(3)) {
+    if (input.getSize() != GIFTED_COLUMN - 1) {
+        throw std::logic_error("Many or Missing Column");
+    }
+
+    this->studentId = studentId;
+    this->middleSchoolName = input.at(1);
+    this->parentName = input.at(4);
+    this->parentTel = input.at(5);
 }
 
 const MyString& Gifted::getStudentId() const {
@@ -27,22 +39,6 @@ const MyString& Gifted::getParentName() const {
 
 const MyString& Gifted::getParentTel() const {
     return parentTel;
-}
-
-bool Gifted::operator==(const AdStudent &other) const {
-    return this->studentId == other.getStudentId() && this->getStudentTel() == other.getStudentTel();
-}
-
-bool Gifted::operator!=(const AdStudent &other) const {
-    return !(*this == other);
-}
-
-bool Gifted::operator==(const MyString &studentKey) const {
-    return (AdStudent::operator==(studentKey) || this->studentId == studentKey);
-}
-
-bool Gifted::operator!=(const MyString &studentKey) const {
-    return !(*this == studentKey);
 }
 
 MyString Gifted::toFileString() const {

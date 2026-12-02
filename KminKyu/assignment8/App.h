@@ -15,28 +15,31 @@ public:
     App(int argc, char* argv[]);
 
     void start();
-    void run(char command);
+    int run(const MyString& command);
 
 private:
     //파일에서 학생 정보를 불러오는 메소드
     bool loadFromFile();
 
     //파일으로 학생 정보를 저장하는 메소드
-    bool saveToFile();
+    void saveToFile();
 
     void insert();
 
-    void insert(const MyString& studentType, const MyString& input, bool isFile);
+    void insert(const MyString& studentType, const MyString& input);
 
-    void search();
+    void insert(const MyString& studentType, const MyString& input, const MyString& studentId);
+
+    void search() const;
 
     void remove();
 
     void modify();
 
-    AdStudent *getKeyStudent(const MyString& studentKey);
+    //학생 타입에 맞는 학생 객체 리턴 - 콘솔 입력용
+    AdStudent *getStudent(const MyString& studentType, const MyString& input);
 
-    //학생 타입에 맞는 학생 객체 리턴
-    AdStudent *getStudent(const MyString& studentType, const MyString& input, bool isFile);
+    //학생 타입에 맞는 학생 객체 리턴 - 파일 입력용
+    AdStudent *getStudent(const MyString& studentType, const MyString& input, const MyString& studentId);
 };
 

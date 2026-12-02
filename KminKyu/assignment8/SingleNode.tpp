@@ -4,11 +4,11 @@ template<typename T>
 class SingleNode;
 
 template<typename T>
-SingleNode<T>::SingleNode(T *item, SingleNode *nextNode)
+SingleNode<T>::SingleNode(T* item, SingleNode *nextNode)
     : item(item), nextNode(nextNode) {}
 
 template<typename T>
-SingleNode<T>::SingleNode(T *item)
+SingleNode<T>::SingleNode(T* item)
     : item(item), nextNode(nullptr) {}
 
 template<typename T>
@@ -40,24 +40,18 @@ SingleNode<T>& SingleNode<T>::operator=(SingleNode &&other) noexcept {
 }
 
 template<typename T>
-SingleNode<T> * SingleNode<T>::getNext() const {
+SingleNode<T>* SingleNode<T>::getNext() const {
     return nextNode;
 }
 
 template<typename T>
-const T &SingleNode<T>::getItem() const {
-    return *item;
+const T* SingleNode<T>::getItem() const {
+    return item;
 }
 
 template<typename T>
-T &SingleNode<T>::getItem() {
-    return *item;
-}
-
-template<typename T>
-void SingleNode<T>::setItem(T *item) {
-    delete this->item;
-    this->item = item;
+T* SingleNode<T>::getItem() {
+    return item;
 }
 
 template<typename T>

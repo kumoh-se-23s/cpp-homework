@@ -4,8 +4,21 @@
 
 
 LifeLong::LifeLong(const MyArrayList<MyString> &input) : AdStudent(input.at(1), input.at(2), input.at(4)) {
+    if (input.getSize() != LIFE_LONG_COLUMN) {
+        throw std::logic_error("Many or Missing Column");
+    }
+
     this->studentId = input.at(0);
     this->tutionFee = stoi(input.at(3),0, 10);
+}
+
+LifeLong::LifeLong(const MyString &studentId, const MyArrayList<MyString> &input) : AdStudent(input.at(0), input.at(1), input.at(3)) {
+    if (input.getSize() != LIFE_LONG_COLUMN - 1) {
+        throw std::logic_error("Many or Missing Column");
+    }
+
+    this->studentId = studentId;
+    this->tutionFee = stoi(input.at(2),0, 10);
 }
 
 const MyString& LifeLong::getStudentId() const {
@@ -14,22 +27,6 @@ const MyString& LifeLong::getStudentId() const {
 
 int LifeLong::getTutionFee() const {
     return tutionFee;
-}
-
-bool LifeLong::operator==(const AdStudent &other) const {
-    return this->studentId == other.getStudentId() && this->getStudentTel() == other.getStudentTel();
-}
-
-bool LifeLong::operator!=(const AdStudent &other) const {
-    return !(*this == other);
-}
-
-bool LifeLong::operator==(const MyString &studentKey) const {
-    return (AdStudent::operator==(studentKey) || this->studentId == studentKey);
-}
-
-bool LifeLong::operator!=(const MyString &studentKey) const {
-    return !(*this == studentKey);
 }
 
 MyString LifeLong::toFileString() const {

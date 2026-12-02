@@ -82,11 +82,20 @@ MyArrayList<T> & MyArrayList<T>::operator=(MyArrayList &&other) noexcept {
 }
 
 template<typename T>
-const T& MyArrayList<T>::at(int pos) const {
+T MyArrayList<T>::at(int pos) {
     if (0 <= pos && pos < size) {
         return items[pos];
     } else {
         return T();
+    }
+}
+
+template<typename T>
+const T& MyArrayList<T>::at(int pos) const {
+    if (0 <= pos && pos < size) {
+        return items[pos];
+    } else {
+        throw std::out_of_range("index ouf of range");
     }
 }
 
@@ -131,6 +140,7 @@ template<typename T>
 std::ostream & operator<<(std::ostream& out, const MyArrayList<T> &arrayList) {
     for (int index = 0; index < arrayList.getSize(); ++index) {
         out << arrayList.at(index);
+        out << "\n";
     }
     return out;
 }

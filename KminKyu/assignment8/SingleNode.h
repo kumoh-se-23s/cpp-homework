@@ -3,21 +3,20 @@
 
 #include <iostream>
 #include <utility>
-#include "Node.h"
 
 
 template <typename T>
 class SingleNode {
-    T *item;
+    T *item = nullptr;
 
     SingleNode *nextNode = nullptr;
 
 public:
     SingleNode() = default;
 
-    SingleNode(T *item, SingleNode *nextNode);
+    SingleNode(T* item, SingleNode *nextNode);
 
-    SingleNode(T *item);
+    SingleNode(T* item);
 
     SingleNode(const SingleNode &other) = delete;
 
@@ -29,13 +28,11 @@ public:
 
     SingleNode &operator=(SingleNode &&other) noexcept;
 
-    const T& getItem() const;
+    const T* getItem() const;
 
-    T& getItem();
+    T* getItem();
 
-    SingleNode *getNext() const;
-
-    void setItem(T *item);
+    SingleNode* getNext() const;
 
     void setNext(SingleNode *next);
 

@@ -415,13 +415,16 @@ MyArrayList<MyString> MyString::split(char delim) const {
     MyArrayList<MyString> result = MyArrayList<MyString>();
     MyString split = MyString();
     for (char *nowChar = charArray; nowChar < charArray + size; ++nowChar) {
-        if (*nowChar == delim && split.size > 0) {
+        if (*nowChar == delim && !split.isEmpty()) {
             MyString copy = split;
             result.append(copy);
             split.clear();
         } else {
             split.append(*nowChar);
         }
+    }
+    if (!split.isEmpty()) {
+        result.append(split);
     }
     return result;
 }

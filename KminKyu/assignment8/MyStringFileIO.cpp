@@ -68,3 +68,11 @@ void MyStringFileIO::writeLine(const MyString &line) {
 bool MyStringFileIO::isPath() const {
     return filePath != nullptr && filePath[0] != '\0';
 }
+
+const char* MyStringFileIO::getFilePath() const {
+    if (this->filePath != nullptr) {
+        return filePath;
+    } else {
+        return "<Empty Path>";
+    }
+}

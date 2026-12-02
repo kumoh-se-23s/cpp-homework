@@ -10,7 +10,6 @@ MyString StudentFormatter::toPrintString(const AdStudent &adStudent) {
     result += adStudent.getCourse();
     result += " ";
     result += adStudent.getStudentTel();
-    result += "\n";
 
     return result;
 }
@@ -44,7 +43,6 @@ MyString StudentFormatter::toPrintString(const EmployeeEdu &employeeEdu) {
     result += employeeEdu.getCourse();
     result += " ";
     result += employeeEdu.getStudentTel();
-    result += "\n";
 
     return result;
 }
@@ -82,7 +80,6 @@ MyString StudentFormatter::toPrintString(const ShortTermEdu &shortTermEdu) {
     result += shortTermEdu.getDepartment();
     result += " ";
     result += shortTermEdu.getStudentTel();
-    result += "\n";
 
     return result;
 }
@@ -118,7 +115,6 @@ MyString StudentFormatter::toPrintString(const LifeLong &lifeLong) {
     result += MyString::integerToString(lifeLong.getTutionFee());
     result += " ";
     result += lifeLong.getStudentTel();
-    result += "\n";
 
     return result;
 
@@ -158,7 +154,7 @@ MyString StudentFormatter::toPrintString(const Gifted &gifted) {
     result += gifted.getParentName();
     result += "(";
     result += gifted.getParentTel();
-    result += ")\n";
+    result += ")";
 
     return result;
 

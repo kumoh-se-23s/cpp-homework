@@ -14,6 +14,8 @@ public:
 
     Gifted(const MyArrayList<MyString>& input);
 
+    Gifted(const MyString &studentId, const MyArrayList<MyString> &input);
+
     ~Gifted() override = default;
 
     const MyString& getStudentId() const override;
@@ -23,14 +25,6 @@ public:
     const MyString& getParentName() const;
 
     const MyString& getParentTel() const;
-
-    bool operator==(const AdStudent &other) const override;
-
-    bool operator!=(const AdStudent &other) const override;
-
-    bool operator==(const MyString &studentKey) const override;
-
-    bool operator!=(const MyString &studentKey) const override;
 
     MyString toFileString() const override;
 

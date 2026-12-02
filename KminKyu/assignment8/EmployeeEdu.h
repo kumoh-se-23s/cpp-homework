@@ -15,10 +15,8 @@ class EmployeeEdu : public AdStudent {
 
 public:
 
-    //콘솔 입력용 생성자
     EmployeeEdu(const MyArrayList<MyString>& input);
 
-    //파일 입력용 생성자
     EmployeeEdu(const MyString &studentId, const MyArrayList<MyString> &input);
 
     ~EmployeeEdu() override = default;
@@ -33,14 +31,6 @@ public:
 
     MyString toString() const override;
 
-    bool operator==(const AdStudent &other) const override;
-
-    bool operator!=(const AdStudent &other) const override;
-
-    bool operator==(const MyString &studentKey) const override;
-
-    bool operator!=(const MyString &studentKey) const override;
-
     int getInsertFieldCount() override;
 
     int getUpdateFieldCount() override;
@@ -51,7 +41,5 @@ public:
 
 
 };
-
-int EmployeeEdu::LAST_STUDENT_ID = 0;
 
 

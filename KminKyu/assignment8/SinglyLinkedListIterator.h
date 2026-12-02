@@ -1,7 +1,3 @@
-//
-// Created by lhetl on 2026-12-02.
-//
-
 #ifndef CPP_HOMEWORK_GIT_SINGLYLINKEDLISTITERATOR_H
 #define CPP_HOMEWORK_GIT_SINGLYLINKEDLISTITERATOR_H
 #include "SingleNode.h"
@@ -14,16 +10,15 @@ public:
 
     SinglyLinkedListIterator(SingleNode<T> *node = nullptr) : cur(node) {}
 
-    T &operator*() const;
+    T* peekItem() const;
 
-    T *operator->() const;
+    SinglyLinkedListIterator& getNext();
 
-    SinglyLinkedListIterator &operator++();
+    bool hasNext() const;
 
-    bool operator==(const SinglyLinkedListIterator &o) const;
-
-    bool operator!=(const SinglyLinkedListIterator &o) const;
 };
+
+
 
 
 #include "SinglyLinkedListIterator.tpp"

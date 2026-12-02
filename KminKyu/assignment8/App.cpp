@@ -3,6 +3,10 @@
 #include <fstream>
 
 #include "AdStudent.h"
+#include "EmployeeEdu.h"
+#include "Gifted.h"
+#include "LifeLong.h"
+#include "ShortTermEdu.h"
 
 using namespace std;
 
@@ -12,47 +16,53 @@ App::App(int argc, char* argv[]) : fileIO(argc > 1 ? argv[1] : nullptr) {
     if (!loadFromFile()) {
         fileIO.closeRead();
     }
-    cout << "*********************************************\n"
-            "--------- AdStudent List ---------\n";
+    cout << "--------- AdStudent List ---------\n";
     cout << controller;
 }
 
 void App::start() {
-    char command = '\0';
+
     MyString clear;
-    while (command != '6') {
-        cout << "\n[1]View all / [2] Search / [3] InsertNew/ [4]Modify / [5]Delete / [6] Exit : ";
-        if (!(cin >> command)) {
-            cin.clear();
-            getline(cin, clear);
-        } else {
-            run(command);
+    int result = 1;
+    while (result != 0) {
+        cout << "\n[1] View all / [2] Search / [3] Insert New / [4] Modify / [5] Delete / [6] Exit : ";
+        MyString command;
+        if (!getline(cin, command)) {
+            break;
+        }
+        result = run(command.trim());
+        if (result == -1) {
+            cout << "<ERROR> Invalid Input\n";
         }
     }
     saveToFile();
+
 }
 
-void App::run(char command) {
-    switch (command) {
+int App::run(const MyString& command) {
+    if (command.length() != 1) {
+        return -1;
+    }
+    switch (command.at(0)) {
         case '1':
             cout << this->controller;
-            break;
+            return 1;
         case '2':
             search();
-            break;
+            return 1;
         case '3':
             insert();
-            break;
+            return 1;
         case '4':
             modify();
-            break;
+            return 1;
         case '5':
             remove();
-            break;
+            return 1;
         case '6':
-            return;
+            return 0;
         default:
-            cout << "<ERROR> Invalid Input\n";
+            return -1;
     }
 }
 
@@ -68,13 +78,13 @@ bool App::loadFromFile() {
 
     controller = StudentController();
 
-    MyString studentType;
+    MyString studentType, studentId;
     MyString userInput;
 
     while (!in.eof()) {
-        if (in >> studentType) {
+        if (in >> studentType >> studentId) {
             getline(in, userInput);
-            insert(studentType, userInput, true);
+            insert(studentType, userInput.trim(), studentId);
         } else {
             //파일이 종료된 상태가 아니면 버퍼 클리어
             if (!in.eof()) {
@@ -88,26 +98,28 @@ bool App::loadFromFile() {
     return true;
 }
 
-bool App::saveToFile() {
-    char command = '\0';
+void App::saveToFile() {
+    MyString command;
     MyString clear;
-    while (command != 'W' && command != 'C' && command != 'w' && command != 'c') {
-        if (!(cin >> command)) {
-            cin.clear();
-            getline(cin, clear);
-        } else {
-            if (command != 'W' && command != 'C' && command != 'w' && command != 'c') {
-                cout << "<ERROR> Invalid Input\n";
-            }
-        }
+
+    cout << "W/w to save changes to ";
+    cout << fileIO.getFilePath();
+    cout << " C/c otherwise: ";
+
+    if (!getline(cin, command)) {
+        command = "C";
     }
-    if (!fileIO.openWrite()) {
-        return false;
+    if (command.length() == 1 && (command.at(0) == 'W' || command.at(0) == 'w')) {
+        cout << "--------- Save changes and Exit ---------";
+        if (fileIO.openWrite()) {
+            fileIO.getOut() << controller;
+        }
+
+    } else {
+        cout << "--------- Exit without Saving ---------";
     }
 
-    fileIO.getOut() << controller;
     fileIO.closeWrite();
-    return true;
 }
 
 
@@ -119,7 +131,9 @@ void App::insert() {
 
     if ((cin >> studentType)) {
         getline(cin,userInput);
-        insert(studentType, userInput, false);
+
+        insert(studentType, userInput.trim());
+
     } else {
         if (!cin.eof()) {
             cin.clear();
@@ -129,98 +143,158 @@ void App::insert() {
     }
 }
 
-void App::insert(const MyString& studentType, const MyString& input, bool isFile) {
-    AdStudent* newStudent = getStudent(studentType, input, isFile);
+void App::insert(const MyString &studentType, const MyString &input) {
+    AdStudent* newStudent;
+    try {
+        newStudent = getStudent(studentType, input);
+    } catch (const std::logic_error) {
+        cout << "<ERROR> Invalid Input\n";
+        return;
+    }
     if (newStudent == nullptr) {
         cout << "<ERROR> Invalid Input\n";
     } else if (!controller.insert(newStudent)) {
-        cout << "<ERROR>The Same ID or Phone Number already exists";
+        cout << "<ERROR> The same ID already exists.\n";
+        delete newStudent;
     } else {
         cout << "<INSERT> ";
-        cout << newStudent;
+        cout << *newStudent << "\n";
     }
 
 }
 
-void App::search() {
-    MyString studentCourse;
-    MyString clear;
-    cout << "Input Course : ";
-    if (!(cin >> studentCourse)) {
-        if (!cin.eof()) {
-            cin.clear();
-            getline(cin, clear);
-        }
+void App::insert(const MyString& studentType, const MyString& input, const MyString& studentId) {
+    AdStudent* newStudent;
+
+    //파일을 통한 입력의 경우 별도의 출력 없이 처리
+
+    try {
+        newStudent = getStudent(studentType, input, studentId);
+    } catch (const std::logic_error) {
         return;
     }
 
-    getline(cin, clear);
+    if (newStudent != nullptr && !controller.insert(newStudent)) {
+        delete newStudent;
+    }
+
+}
+
+
+void App::search() const {
+    MyString studentCourse;
+
+    cout << "Input Course : ";
+
+    if (!getline(cin, studentCourse)) {
+        return;
+    }
+
     MyArrayList<AdStudent*> result = controller.findByCourse(studentCourse);
 
-    if (result.getSize() != 0) {
-        cout << result;
+    for (int index = 0; index < result.getSize(); ++index) {
+        cout << *result.at(index) << "\n";
     }
 
 }
 
 void App::modify() {
     MyString studentId;
-    MyString clear;
-    if (!(cin >> studentId)) {
-        if (!cin.eof()) {
-            cin.clear();
-            getline(cin, clear);
-        }
+
+    cout << "Input ID or Phone Number(XXX-XXXX-XXXX): ";
+
+    if (!getline(cin, studentId)) {
         return;
     }
 
-    getline(cin, clear);
-
-    MyString input;
-
-    AdStudent *modifyStudent = getKeyStudent(studentId);
+    AdStudent* modifyStudent = controller.findByKey(studentId.trim());
 
     if (modifyStudent == nullptr) {
-        cout << "<ERROR> ID or Phone Number is invalid";
+        cout << "<ERROR> ID or Phone Number is invalid\n";
     } else {
-        cout << "Current: " << modifyStudent;
+
+        MyString input;
+
+        cout << "Current: " << *modifyStudent << "\n";
         cout << modifyStudent->getUpdateMessage();
+
         getline(cin, input);
         controller.update(modifyStudent, input);
-        cout << "<UPDATE> " << modifyStudent;
+        cout << "<UPDATE> " << *modifyStudent << "\n";
     }
-}
-
-AdStudent *App::getKeyStudent(const MyString &studentKey) {
-    return controller.findByKey(studentKey);
 }
 
 void App::remove() {
     MyString studentId;
-    MyString clear;
-    if (!(cin >> studentId)) {
-        if (!cin.eof()) {
-            cin.clear();
-            getline(cin, clear);
-        }
+
+    cout << "Input ID or Phone Number(XXX-XXXX-XXXX): ";
+    if (!getline(cin, studentId)) {
         return;
     }
 
-    getline(cin, clear);
-    AdStudent *removeStudent = getKeyStudent(studentId);
-    if (removeStudent == nullptr) {
-        cout << "<ERROR> ID or Phone Number is invalid";
-    } else {
+    AdStudent* removeStudent = controller.findByKey(studentId);
 
-        cout << removeStudent << "will be deleted. OK? [Y/N]";
-        //TODO while로 대답 체크 필요
-        cout << "<DELETE> " << removeStudent;
+    if (removeStudent == nullptr) {
+        cout << "<ERROR> ID or Phone Number is invalid\n";
+        return;
+    }
+    cout << *removeStudent << "will be deleted. OK? [Y/N] ";
+
+    MyString answer;
+    if (!(getline(cin, answer))) {
+        answer = "";
+    }
+
+    if (answer == "Y" || answer == "y") {
+        cout << "<DELETE> " << *removeStudent << "\n";
         
         controller.remove(removeStudent);
-
     }
+
 }
 
-// AdStudent *App::getStudent(const MyString &type) {
-//     if (type == "")
-// }
+AdStudent * App::getStudent(const MyString &studentType, const MyString &input) {
+    AdStudent *result;
+    MyArrayList<MyString> inputs = input.split();
+
+    if (studentType == "EmployeeEdu") {
+        result = new EmployeeEdu(inputs);
+
+    } else if (studentType == "Gifted") {
+        result = new Gifted(inputs);
+
+    } else if (studentType == "LifeLong") {
+        result = new LifeLong(inputs);
+
+    } else if (studentType == "ShortTermEdu") {
+        result = new ShortTermEdu(inputs);
+
+    } else {
+        return nullptr;
+    }
+
+    return result;
+
+}
+
+AdStudent *App::getStudent(const MyString& studentType, const MyString& input, const MyString& studentId) {
+    AdStudent *result;
+    MyArrayList<MyString> inputs = input.split();
+    if (studentType == "EmployeeEdu") {
+        result = new EmployeeEdu(studentId, inputs);
+
+    } else if (studentType == "Gifted") {
+        result = new Gifted(studentId, inputs);
+
+    } else if (studentType == "LifeLong") {
+        result = new LifeLong(studentId, inputs);
+
+    } else if (studentType == "ShortTermEdu") {
+        result = new ShortTermEdu(studentId, inputs);
+
+    } else {
+        return nullptr;
+    }
+
+    return result;
+}

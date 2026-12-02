@@ -2,12 +2,19 @@
 
 #include "StudentFormatter.h"
 
+int EmployeeEdu::LAST_STUDENT_ID = 0;
+
 EmployeeEdu::EmployeeEdu(const MyArrayList<MyString> &input) : AdStudent(input.at(0), input.at(3), input.at(4)) {
+    if (input.getSize() != EMPLOYEE_EDU_COLUMN) {
+        std::cout << "error";
+        throw std::logic_error("Many or Missing Column");
+    }
+
     this->studentId = "E";
 
     MyString stringValue = MyString::integerToString(++LAST_STUDENT_ID);
 
-    for (int i = stringValue.length(); i <= MAX_STUDENT_ID_SIZE; ++i) {
+    for (int i = stringValue.length(); i < MAX_STUDENT_ID_SIZE; ++i) {
         studentId.append("0");
     }
 
@@ -18,6 +25,10 @@ EmployeeEdu::EmployeeEdu(const MyArrayList<MyString> &input) : AdStudent(input.a
 }
 
 EmployeeEdu::EmployeeEdu(const MyString &studentId, const MyArrayList<MyString> &input) : AdStudent(input.at(0), input.at(3), input.at(4)) {
+    if (input.getSize() != EMPLOYEE_EDU_COLUMN) {
+        throw std::logic_error("Many or Missing Column");
+    }
+
     this->studentId = studentId;
     int studentIdValue = stoi(studentId, 1, 10);
     LAST_STUDENT_ID = std::max(studentIdValue, LAST_STUDENT_ID);
@@ -45,22 +56,6 @@ MyString EmployeeEdu::toFileString() const {
 
 MyString EmployeeEdu::toString() const {
     return StudentFormatter::toPrintString(*this);
-}
-
-bool EmployeeEdu::operator==(const AdStudent &other) const {
-    return this->studentId == other.getStudentId() && this->getStudentTel() == other.getStudentTel();
-}
-
-bool EmployeeEdu::operator!=(const AdStudent &other) const {
-    return !(*this == other);
-}
-
-bool EmployeeEdu::operator==(const MyString &studentKey) const {
-    return (AdStudent::operator==(studentKey) || this->studentId == studentKey);
-}
-
-bool EmployeeEdu::operator!=(const MyString &studentKey) const {
-    return !(*this == studentKey);
 }
 
 int EmployeeEdu::getInsertFieldCount() {

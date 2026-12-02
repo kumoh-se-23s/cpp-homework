@@ -18,7 +18,7 @@ public:
         course(std::move(other.course)),
         studentTel(std::move(other.studentTel)) {}
 
-    virtual ~AdStudent() = 0;
+    virtual ~AdStudent() = default;
 
     AdStudent &operator=(AdStudent &&other) noexcept;
 
@@ -45,13 +45,13 @@ public:
 
 
     //student 키값 비교용 오버로딩
-    virtual bool operator==(const AdStudent& other) const;
+    bool operator==(const AdStudent& other) const;
 
-    virtual bool operator!=(const AdStudent& other)const;
+    bool operator!=(const AdStudent& other)const;
 
-    virtual bool operator==(const MyString& studentKey) const;
+    bool operator==(const MyString& studentKey) const;
 
-    virtual bool operator!=(const MyString& studentKey) const;
+    bool operator!=(const MyString& studentKey) const;
 
     //파일 출력시 사용하는 메소드
     virtual MyString toFileString() const = 0;

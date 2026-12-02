@@ -29,8 +29,9 @@ public:
 
     MyArrayList & operator=(MyArrayList &&other) noexcept;
 
-    const T& at(int pos) const;
+    T at(int pos);
 
+    const T& at(int pos) const;
     int getSize() const;
 
     int getCapacity() const;

@@ -34,5 +34,7 @@ public:
     void writeLine(const MyString &line);
 
     bool isPath() const;
+
+    const char* getFilePath() const;
 };
 

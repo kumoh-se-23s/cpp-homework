@@ -31,7 +31,7 @@ public:
 
     SingleNode<T> *add(SingleNode<T> *node);
 
-    SingleNode<T> *add(T *item);
+    SingleNode<T> *add(T* item);
 
     const SingleNode<T> *find(const T& item) const;
 

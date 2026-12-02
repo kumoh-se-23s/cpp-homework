@@ -12,19 +12,13 @@ public:
 
     LifeLong(const MyArrayList<MyString>& input);
 
+    LifeLong(const MyString &studentId, const MyArrayList<MyString> &input);
+
     ~LifeLong() override = default;
 
     const MyString& getStudentId() const override;
 
     int getTutionFee() const;
-
-    bool operator==(const AdStudent &other) const override;
-
-    bool operator!=(const AdStudent &other) const override;
-
-    bool operator==(const MyString &studentKey) const override;
-
-    bool operator!=(const MyString &studentKey) const override;
 
     MyString toFileString() const override;
 
