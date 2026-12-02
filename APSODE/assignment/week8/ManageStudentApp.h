@@ -6,6 +6,8 @@
 #include "core/student/AdStudent.h"
 
 class ManageStudentApp {
+    static constexpr auto MENU = "[1] View all / [2] Search / [3] Insert New / [4] Modify / [5] Delete / [6] Exit : ";
+    static constexpr auto KEY_PROMPT = "Input ID or Phone Number(XXX-XXXX-XXXX): ";
     const char *m_file_path;
     bool m_is_running;
     OwningLinkedList<AdStudent> m_students;
@@ -37,7 +39,7 @@ class ManageStudentApp {
 
         void load();
 
-        bool view_all() const;
+        void view_all() const;
 
         bool search() const;
 

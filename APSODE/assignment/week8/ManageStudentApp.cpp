@@ -8,11 +8,6 @@
 #include "core/student/io/StudentReader.h"
 #include "core/student/format/StudentModifier.h"
 
-namespace {
-    const char *BORDER = "*********************************************";
-    const char *MENU = "[1] View all / [2] Search / [3] Insert New / [4] Modify / [5] Delete / [6] Exit : ";
-    const char *KEY_PROMPT = "Input ID or Phone Number(XXX-XXXX-XXXX): ";
-}
 
 ManageStudentApp::ManageStudentApp(const char *file_path)
     : m_file_path(file_path), m_is_running(true) {
@@ -21,7 +16,6 @@ ManageStudentApp::ManageStudentApp(const char *file_path)
 bool ManageStudentApp::run() {
     this->load();
 
-    std::cout << BORDER << '\n';
     std::cout << "--------- AdStudent List ---------\n";
     this->view_all();
 
@@ -32,7 +26,7 @@ bool ManageStudentApp::run() {
 
         switch (resolve_command(command)) {
             case '1':
-                is_success = this->view_all();
+                this->view_all();
                 break;
             case '2':
                 is_success = this->search();
@@ -58,8 +52,6 @@ bool ManageStudentApp::run() {
             break;
         }
     }
-
-    std::cout << BORDER << '\n';
 
     return true;
 }
@@ -114,13 +106,11 @@ void ManageStudentApp::load() {
     });
 }
 
-bool ManageStudentApp::view_all() const {
+void ManageStudentApp::view_all() const {
     this->m_students.for_each([](const AdStudent &student) {
         print_student(student);
         std::cout << '\n';
     });
-
-    return true;
 }
 
 bool ManageStudentApp::search() const {
