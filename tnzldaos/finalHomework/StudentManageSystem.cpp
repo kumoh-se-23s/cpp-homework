@@ -18,26 +18,73 @@ using namespace std;
 void StudentManageSystem::run(int argc, char* argv[]) {
     MyLinkedList<AdStudent> students;
     initializeProgram(argc, argv, students);
+    string fileName = (argc >= 2) ? argv[1] : "";
+    const string menuPrompt = "[1] View all / [2] Search / [3] Insert New / [4] Modify / [5] Delete / [6] Exit : ";
 
     char inputMenu;
-    cout << "[1] View all / [2] Search / [3] Insert New / [4] Modify / [5] Delete / [6] Exit : ";
+    cout << menuPrompt;
     while (cin >> inputMenu)
     {
         switch (inputMenu)
         {
         case '1':
+            viewAll(students);
+            break;
 
         case '2':
+        {
+            string inputCourse;
+
+            cout << "Input Course : ";
+            cin >> inputCourse;
+
+            searchStudent(students, inputCourse);
+            break;
+        }
 
         case '3':
+        {
+            string inputLine;
+            cout << "Input: ";
+            getline(cin, inputLine);
+
+            insertStudent(students, parse(inputLine));
+            break;
+        }
 
         case '4':
+            cout << "Input ID or Phone Number(XXX-XXXX-XXXX): ";
+            modifyStudent(students);
+            break;
 
         case '5':
+        {
+            string input;
+            cout << "Input ID or Phone Number(XXX-XXXX-XXXX): ";
+            cin >> input;
+            deleteStudent(students, input);
+            break;
+        }
 
         case '6':
-
+        {
+            char saveChoice;
+            cout << "W/w to save changes to " << fileName << ", C/c otherwise: ";
+            cin >> saveChoice;
+            if (saveChoice == 'W' || saveChoice == 'w')
+            {
+                exitProgram(students, fileName);
+                cout << "--------- Save changes and Exit ---------\n";
+            }
+            else
+            {
+                cout << "--------- Exit without Saving ---------\n";
+            }
+            return;
         }
+        }
+
+        cout << menuPrompt;
     }
 
 }

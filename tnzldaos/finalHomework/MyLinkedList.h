@@ -87,7 +87,7 @@ public:
 
         while (currentNode != nullptr)
         {
-            if (currentNode->object == input)
+            if (*(currentNode->object) == input)
             {
                 prevNode->next = currentNode->next;
                 delete currentNode->object;
