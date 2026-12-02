@@ -46,8 +46,7 @@ void StudentManageApp::savefile(const char *file) {
     ofstream outstream;
     outstream.open(file);
 
-    MyIterator<AdStudent> iterator = list.getIterator();
-    while (iterator.hasNext()) {
+    for (MyIterator<AdStudent> iterator = list.getIterator(); iterator.hasNext();) {
         outstream << iterator.next().toStringForSave() << endl;
     }
 
@@ -91,7 +90,7 @@ void StudentManageApp::viewAll() const {
     }
 }
 
-void StudentManageApp::search() {
+void StudentManageApp::search() const{
     cout << "Input Course : ";
     MyString targetCourse;
     cin >> targetCourse;
@@ -214,6 +213,7 @@ AdStudent *StudentManageApp::createStudentWithInput() {
         cin >> key >> name >> middleSchoolName >> course >> tel >> parentName >> parentTel;
         return new GiftedStudent(key, name, middleSchoolName, course, tel, parentName, parentTel);
     }
+
     if (type == LIFELONG) {
         MyString key, name, course, tel;
         int bill;

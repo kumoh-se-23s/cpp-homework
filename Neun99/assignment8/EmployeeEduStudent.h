@@ -3,13 +3,16 @@
 
 class EmployeeEduStudent : public AdStudent {
 public:
-    static int keyValue;
+    static int keyValue; //E 뒤 키값
 
+    //생성자
     EmployeeEduStudent(const MyString& key, const MyString& name, const MyString& companyName,
         const MyString& position, const MyString& course, const MyString& tel);
 
+    //getter
     const MyString &getKey() const override;
 
+    //기능
     MyString toStringForPrint() const override;
     MyString toStringForSave() const override;
     AdStudent *clone() const override;

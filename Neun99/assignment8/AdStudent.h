@@ -28,7 +28,6 @@ public:
 
 
     //연산자 오버로딩
-    //TODO: 안쓰는거 정리하기
     bool operator==(const MyString& key) const;
     bool operator==(const AdStudent &std2) const;
     bool operator!=(const AdStudent &std2) const;

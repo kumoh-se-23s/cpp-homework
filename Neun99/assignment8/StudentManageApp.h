@@ -22,7 +22,7 @@ private:
     void handleInput(int input, const char* file);
 
     void viewAll() const;
-    void search();
+    void search() const;
     void insert();
     void modify();
     void remove();

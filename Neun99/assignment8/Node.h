@@ -13,7 +13,6 @@ public:
     //setter
     void setItem(T* item);
     void setNextNode(Node* nextNode);
-
 private:
     T* item;
     Node* nextNode;
