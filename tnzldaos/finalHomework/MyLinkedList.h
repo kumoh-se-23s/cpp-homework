@@ -80,6 +80,44 @@ public:
 
         return nullptr;
     }
+
+    class Iterator
+    {
+        Node* currentNode = nullptr;
+
+    public:
+        explicit Iterator(Node* currentNode) : currentNode(currentNode) {}
+
+        Iterator& operator++()
+        {
+            currentNode = currentNode->next;
+            return *this;
+        }
+
+        T* operator*() const
+        {
+            return currentNode->object;
+        }
+
+        bool operator!=(Iterator iterator) const
+        {
+            if (currentNode != iterator.currentNode)
+            {
+                return true;
+            }
+            return false;
+        }
+    };
+
+    Iterator begin()
+    {
+        return Iterator(head);
+    }
+
+    Iterator end()
+    {
+        return Iterator(nullptr);
+    }
 };
 
 #endif //CPP_HOMEWORK_MYLINKEDLIST_H
