@@ -199,11 +199,6 @@ void StudentManageSystem::modifyStudent(MyLinkedList<AdStudent>& students, const
         if (type == "LifeLong")
         {
             cout << "Input Modified Info with Course Amount Tel\n";
-            string line;
-            getline(cin, line);
-            MyArrayList<string>* parts = split(line);
-
-            
         }
         else if (type == "ShortTermEdu")
         {
@@ -218,6 +213,10 @@ void StudentManageSystem::modifyStudent(MyLinkedList<AdStudent>& students, const
             cout << "Input Modified Info with School Course Tel ParentName ParentTel\n";
         }
 
+        string line;
+        getline(cin, line);
+        MyArrayList<string>* parts = split(line);
+        findStudent->modify(*(parts));
     }
 
     cout << "<ERROR> ID or Phone Number is invalid\n";
