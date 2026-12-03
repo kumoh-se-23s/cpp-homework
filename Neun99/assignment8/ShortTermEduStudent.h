@@ -3,7 +3,6 @@
 
 class ShortTermEduStudent : public AdStudent {
 public:
-    static int keyValue; //S 뒤 키값
 
     //생성자
     ShortTermEduStudent(const MyString& key, const MyString& name, const MyString& course, const MyString& department, const MyString& tel);
@@ -17,7 +16,12 @@ public:
     AdStudent* clone() const override;
     MyString getModifyMessage() const override;
     void modify(istream& in) override;
+
+    static MyString getNextKey();
+    static void updateKey(const MyString& key);
 private:
+    static int keyValue; //S 뒤 키값
+
     MyString key;
     MyString department;
 };

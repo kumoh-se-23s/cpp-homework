@@ -28,14 +28,10 @@ void StudentManageApp::readfile(const char* file) {
         list.addAsc(newStudent);
 
         if (newStudent->getKey().at(0) == 'S') { //S 키값 갱신
-            int num = stoi(newStudent->getKey(), 1);
-            if (ShortTermEduStudent::keyValue < num)
-                ShortTermEduStudent::keyValue = num;
+            ShortTermEduStudent::updateKey(newStudent->getKey());
 
         } else if (newStudent->getKey().at(0) == 'E') { //E 키값 갱신
-            int num = stoi(newStudent->getKey(), 1);
-            if (EmployeeEduStudent::keyValue < num)
-                EmployeeEduStudent::keyValue = num;
+            EmployeeEduStudent::updateKey(newStudent->getKey());
         }
     }
 
@@ -222,20 +218,16 @@ AdStudent *StudentManageApp::createStudentWithInput() {
     }
 
     if (type == EMPLOYEE_EDU) {
+        MyString key = EmployeeEduStudent::getNextKey();
         MyString name, companyName, position, course, tel;
         cin >> name >> companyName >> position >> course >> tel;
-        MyString key = MyString(6);
-        key += "E";
-        key += itos(++EmployeeEduStudent::keyValue).padding(5, '0');
         return new EmployeeEduStudent(key, name, companyName, position, course, tel);
     }
 
     if (type == SHORT_TERM_EDU) {
+        MyString key = ShortTermEduStudent::getNextKey();
         MyString name, course, department, tel;
         cin >> name >> course >> department >> tel;
-        MyString key = MyString(6);
-        key += "S";
-        key += itos(++ShortTermEduStudent::keyValue).padding(5, '0');
         return new ShortTermEduStudent(key, name, course, department, tel);
     }
 

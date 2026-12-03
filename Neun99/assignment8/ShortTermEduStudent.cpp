@@ -39,3 +39,16 @@ void ShortTermEduStudent::modify(istream& in) {
     setCourse(newCourse);
     setTel(newTel);
 }
+
+MyString ShortTermEduStudent::getNextKey() {
+    MyString key = MyString(6);
+    key += "E";
+    key += itos(++keyValue).padding(5, '0');
+    return key;
+}
+
+void ShortTermEduStudent::updateKey(const MyString &key) {
+    int num = stoi(key, 1);
+    if (keyValue < num)
+        keyValue = num;
+}

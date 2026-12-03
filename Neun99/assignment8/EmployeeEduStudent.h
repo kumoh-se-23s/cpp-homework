@@ -3,8 +3,6 @@
 
 class EmployeeEduStudent : public AdStudent {
 public:
-    static int keyValue; //E 뒤 키값
-
     //생성자
     EmployeeEduStudent(const MyString& key, const MyString& name, const MyString& companyName,
         const MyString& position, const MyString& course, const MyString& tel);
@@ -18,7 +16,12 @@ public:
     AdStudent* clone() const override;
     MyString getModifyMessage() const override;
     void modify(istream& in) override;
+
+    static MyString getNextKey();
+    static void updateKey(const MyString& key);
 private:
+    static int keyValue; //E 뒤 키값
+
     MyString key;
     MyString companyName;
     MyString position;

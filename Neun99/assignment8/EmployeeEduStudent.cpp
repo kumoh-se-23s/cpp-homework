@@ -41,3 +41,16 @@ void EmployeeEduStudent::modify(istream& in) {
     setCourse(newCourse);
     setTel(newTel);
 }
+
+MyString EmployeeEduStudent::getNextKey() {
+    MyString key = MyString(6);
+    key += "E";
+    key += itos(++keyValue).padding(5, '0');
+    return key;
+}
+
+void EmployeeEduStudent::updateKey(const MyString &key) {
+    int num = stoi(key, 1);
+    if (keyValue < num)
+        keyValue = num;
+}
