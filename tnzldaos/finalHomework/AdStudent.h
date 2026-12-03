@@ -27,6 +27,7 @@ public:
     virtual bool operator<(const AdStudent& adStudent) const = 0;
 
     virtual void modify(MyArrayList<string>& parts) = 0;
+    virtual AdStudent* clone() const = 0;
 
     virtual void printType() const = 0;
     virtual void printInfo() const = 0;

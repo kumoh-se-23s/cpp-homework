@@ -66,6 +66,11 @@ void LifeLongStudent::modify(MyArrayList<string>& parts)
     setPhoneNumber(parts.get(2));
 }
 
+LifeLongStudent* LifeLongStudent::clone() const
+{
+    return new LifeLongStudent(*this);
+}
+
 void LifeLongStudent::printModifyPrompt() const
 {
     cout << "Input Modified Info with Course Amount Tel\n";

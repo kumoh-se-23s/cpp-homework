@@ -66,6 +66,11 @@ void ShortTermEdu::modify(MyArrayList<string>& parts)
     setPhoneNumber(parts.get(2));
 }
 
+ShortTermEdu* ShortTermEdu::clone() const
+{
+    return new ShortTermEdu(*this);
+}
+
 void ShortTermEdu::printModifyPrompt() const
 {
     cout << "Input Modified Info with Course Dept Tel\n";

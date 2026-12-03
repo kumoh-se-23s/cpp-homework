@@ -193,9 +193,11 @@ void StudentManageSystem::modifyStudent(MyLinkedList<AdStudent>& students, const
         findStudent->printModifyPrompt();
 
         string line;
-        getline(cin, line);
+        getline(cin >> ws, line);
         MyArrayList<string>* parts = split(line);
-        findStudent->modify(*(parts));
+        findStudent->modify(*parts);
+
+
     }
 
     cout << "<ERROR> ID or Phone Number is invalid\n";

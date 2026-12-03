@@ -90,6 +90,11 @@ void GiftedStudent::modify(MyArrayList<string>& parts)
     setParentPhoneNumber(parts.get(4));
 }
 
+GiftedStudent* GiftedStudent::clone() const
+{
+    return new GiftedStudent(*this);
+}
+
 void GiftedStudent::printModifyPrompt() const
 {
     cout << "Input Modified Info with School Course Tel ParentName ParentTel\n";

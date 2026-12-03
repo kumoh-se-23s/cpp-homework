@@ -29,6 +29,7 @@ public:
     bool operator>(const AdStudent& adStudent) const override;
     bool operator<(const AdStudent& adStudent) const override;
     void modify(MyArrayList<string>& parts) override;
+    GiftedStudent* clone() const override;
     void printModifyPrompt() const override;
     void printType() const override;
     void printInfo() const override;

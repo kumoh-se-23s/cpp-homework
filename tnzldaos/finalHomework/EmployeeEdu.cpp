@@ -76,6 +76,11 @@ void EmployeeEdu::modify(MyArrayList<string>& parts)
     setPhoneNumber(parts.get(3));
 }
 
+EmployeeEdu* EmployeeEdu::clone() const
+{
+    return new EmployeeEdu(*this);
+}
+
 void EmployeeEdu::printModifyPrompt() const
 {
     cout << "Input Modified Info with Company Position Course Tel\n";
