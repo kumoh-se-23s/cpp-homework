@@ -24,9 +24,6 @@ public:
     void setCompanyName(const string& companyName);
     void setPosition(const string& position);
 
-    bool operator==(const string& input) const override;
-    bool operator>(const AdStudent& adStudent) const override;
-    bool operator<(const AdStudent& adStudent) const override;
     void modify(MyArrayList<string>& parts) override;
     EmployeeEdu* clone() const override;
     void printModifyPrompt() const override;

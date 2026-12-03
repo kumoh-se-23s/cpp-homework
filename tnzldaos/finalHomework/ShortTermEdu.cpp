@@ -7,22 +7,10 @@ int ShortTermEdu::lastId = 0;
 
 string ShortTermEdu::generateId()
 {
-    int tempNum = lastId;
-    int tempNumPosition = 0;
-    while (tempNum > 9)
-    {
-        tempNum = tempNum / 10;
-        tempNumPosition++;
-    }
+    lastId++;
+    string number = to_string(lastId);
 
-    string resultId = "S";
-    for (int i = 0 ; i < 4 - tempNumPosition ; i++)
-    {
-        resultId = resultId + "0";
-    }
-    resultId = resultId + to_string(lastId + 1);
-    lastId = lastId + 1;
-    return resultId;
+    return "S" + string(5 - number.size(), '0') + number;
 }
 
 ShortTermEdu::ShortTermEdu(string id, string name, string course, string phoneNumber, string programDepartment) : AdStudent(name, course, phoneNumber) {
@@ -48,48 +36,6 @@ string ShortTermEdu::getProgramDepartment() {
 
 void ShortTermEdu::setProgramDepartment(const string& programDepartment) {
     this->programDepartment = programDepartment;
-}
-
-bool ShortTermEdu::operator==(const string& input) const
-{
-    return id == input || getPhoneNumber() == input;
-}
-
-bool ShortTermEdu::operator>(const AdStudent& adStudent) const
-{
-    if (getName() > adStudent.getName())
-    {
-        return true;
-    }
-
-    if (getName() == adStudent.getName())
-    {
-        if (getPhoneNumber() > adStudent.getPhoneNumber())
-        {
-            return true;
-        }
-        return false;
-    }
-    return false;
-}
-
-bool ShortTermEdu::operator<(const AdStudent& adStudent) const
-{
-    if (getName() < adStudent.getName())
-    {
-        return true;
-    }
-
-    if (getName() == adStudent.getName())
-    {
-        if (getPhoneNumber() < adStudent.getPhoneNumber())
-        {
-            return true;
-        }
-        return false;
-    }
-
-    return false;
 }
 
 void ShortTermEdu::modify(MyArrayList<string>& parts)

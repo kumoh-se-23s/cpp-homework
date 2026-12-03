@@ -17,48 +17,6 @@ void LifeLongStudent::setPaidCourseFee(const string& paidCourseFee) {
     this->paidCourseFee = paidCourseFee;
 }
 
-bool LifeLongStudent::operator==(const string& input) const
-{
-    return id == input || getPhoneNumber() == input;
-}
-
-bool LifeLongStudent::operator>(const AdStudent& adStudent) const
-{
-    if (getName() > adStudent.getName())
-    {
-        return true;
-    }
-
-    if (getName() == adStudent.getName())
-    {
-        if (getPhoneNumber() > adStudent.getPhoneNumber())
-        {
-            return true;
-        }
-        return false;
-    }
-    return false;
-}
-
-bool LifeLongStudent::operator<(const AdStudent& adStudent) const
-{
-    if (getName() < adStudent.getName())
-    {
-        return true;
-    }
-
-    if (getName() == adStudent.getName())
-    {
-        if (getPhoneNumber() < adStudent.getPhoneNumber())
-        {
-            return true;
-        }
-        return false;
-    }
-
-    return false;
-}
-
 void LifeLongStudent::modify(MyArrayList<string>& parts)
 {
     setCourse(parts.get(0));

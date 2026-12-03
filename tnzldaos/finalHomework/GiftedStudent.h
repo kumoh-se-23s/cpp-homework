@@ -25,9 +25,6 @@ public:
     void setParentName(const string& parentName);
     void setParentPhoneNumber(const string& parentPhoneNumber);
 
-    bool operator==(const string& input) const override;
-    bool operator>(const AdStudent& adStudent) const override;
-    bool operator<(const AdStudent& adStudent) const override;
     void modify(MyArrayList<string>& parts) override;
     GiftedStudent* clone() const override;
     void printModifyPrompt() const override;

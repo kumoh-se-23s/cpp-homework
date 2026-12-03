@@ -39,48 +39,6 @@ void GiftedStudent::setParentPhoneNumber(const string& parentPhoneNumber) {
     this->parentPhoneNumber = parentPhoneNumber;
 }
 
-bool GiftedStudent::operator==(const string& input) const
-{
-    return id == input || getPhoneNumber() == input;
-}
-
-bool GiftedStudent::operator>(const AdStudent& adStudent) const
-{
-    if (getName() > adStudent.getName())
-    {
-        return true;
-    }
-
-    if (getName() == adStudent.getName())
-    {
-        if (getPhoneNumber() > adStudent.getPhoneNumber())
-        {
-            return true;
-        }
-        return false;
-    }
-    return false;
-}
-
-bool GiftedStudent::operator<(const AdStudent& adStudent) const
-{
-    if (getName() < adStudent.getName())
-    {
-        return true;
-    }
-
-    if (getName() == adStudent.getName())
-    {
-        if (getPhoneNumber() < adStudent.getPhoneNumber())
-        {
-            return true;
-        }
-        return false;
-    }
-
-    return false;
-}
-
 void GiftedStudent::modify(MyArrayList<string>& parts)
 {
     setMiddleSchoolName(parts.get(0));

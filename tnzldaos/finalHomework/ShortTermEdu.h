@@ -21,9 +21,6 @@ public:
     string getProgramDepartment();
     void setProgramDepartment(const string& programDepartment);
 
-    bool operator==(const string& input) const override;
-    bool operator>(const AdStudent& adStudent) const override;
-    bool operator<(const AdStudent& adStudent) const override;
     void modify(MyArrayList<string>& parts) override;
     ShortTermEdu* clone() const override;
     void printModifyPrompt() const override;

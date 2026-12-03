@@ -22,9 +22,9 @@ public:
     void setPhoneNumber(const string& phoneNumber);
     virtual void printModifyPrompt() const = 0;
 
-    virtual bool operator==(const string& input) const = 0;
-    virtual bool operator> (const AdStudent& adStudent) const = 0;
-    virtual bool operator<(const AdStudent& adStudent) const = 0;
+    bool operator==(const string& input) const;
+    bool operator>(const AdStudent& adStudent) const;
+    bool operator<(const AdStudent& adStudent) const;
 
     virtual void modify(MyArrayList<string>& parts) = 0;
     virtual AdStudent* clone() const = 0;

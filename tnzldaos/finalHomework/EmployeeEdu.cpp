@@ -5,22 +5,10 @@ int EmployeeEdu::lastId = 0;
 
 string EmployeeEdu::generateId()
 {
-    int tempNum = lastId;
-    int tempNumPosition = 0;
-    while (tempNum > 9)
-    {
-        tempNum = tempNum / 10;
-        tempNumPosition++;
-    }
+    lastId++;
+    string number = to_string(lastId);
 
-    string resultId = "E";
-    for (int i = 0 ; i < 4 - tempNumPosition ; i++)
-    {
-        resultId = resultId + "0";
-    }
-    resultId = resultId + to_string(lastId + 1);
-    lastId = lastId + 1;
-    return resultId;
+    return "E" + string(5 - number.size(), '0') + number;
 }
 
 EmployeeEdu::EmployeeEdu(string id, string name, string course, string phoneNumber, string companyName,
@@ -64,48 +52,6 @@ void EmployeeEdu::setCompanyName(const string& companyName)
 void EmployeeEdu::setPosition(const string& position)
 {
     this->position = position;
-}
-
-bool EmployeeEdu::operator==(const string& input) const
-{
-    return id == input || getPhoneNumber() == input;
-}
-
-bool EmployeeEdu::operator>(const AdStudent& adStudent) const
-{
-    if (getName() > adStudent.getName())
-    {
-        return true;
-    }
-
-    if (getName() == adStudent.getName())
-    {
-        if (getPhoneNumber() > adStudent.getPhoneNumber())
-        {
-            return true;
-        }
-        return false;
-    }
-    return false;
-}
-
-bool EmployeeEdu::operator<(const AdStudent& adStudent) const
-{
-    if (getName() < adStudent.getName())
-    {
-        return true;
-    }
-
-    if (getName() == adStudent.getName())
-    {
-        if (getPhoneNumber() < adStudent.getPhoneNumber())
-        {
-            return true;
-        }
-        return false;
-    }
-
-    return false;
 }
 
 void EmployeeEdu::modify(MyArrayList<string>& parts)

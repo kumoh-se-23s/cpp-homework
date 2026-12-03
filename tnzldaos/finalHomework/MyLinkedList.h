@@ -1,10 +1,10 @@
 #ifndef CPP_HOMEWORK_MYLINKEDLIST_H
 #define CPP_HOMEWORK_MYLINKEDLIST_H
 
-#include "AdStudent.h"
+#include <string>
 using namespace std;
 
-template <typename T> requires derived_from<T, AdStudent>
+template <typename T>
 class MyLinkedList
 {
     struct Node
@@ -22,131 +22,35 @@ class MyLinkedList
 
 public:
     MyLinkedList() = default;
-    ~MyLinkedList()
-    {
-        Node* prevNode = head;
-        Node* currentNode = head;
+    ~MyLinkedList();
 
-        while (currentNode != nullptr)
-        {
-            prevNode = currentNode;
-            currentNode = currentNode->next;
+    explicit MyLinkedList(const T* object);
 
-            delete prevNode->object;
-            delete prevNode;
-        }
-    }
+    void sortedInsert(T* object);
 
-    explicit MyLinkedList(const T* object) {
-        Node newNode = new Node(object);
-        head = newNode;
-    }
+    T* find(const string& input);
 
-    void sortedInsert(T* object) {
-        Node* newNode = new Node(object);
-
-        Node* prevNode = head;
-        Node* currentNode = head;
-
-        if (head == nullptr || *head->object > *object)
-        {
-            newNode->next = head;
-            head = newNode;
-            return;
-        }
-
-        while (currentNode != nullptr)
-        {
-            if (*currentNode->object > *object)
-            {
-                newNode->next = currentNode;
-                prevNode->next = newNode;
-                return;
-            }
-
-            prevNode = currentNode;
-            currentNode = currentNode->next;
-        }
-
-        prevNode->next = newNode;
-    }
-
-    T* find(const string& input) {
-        Node* currentNode = head;
-
-        while (currentNode != nullptr)
-        {
-            if (*currentNode->object == input)
-            {
-                return currentNode->object;
-            }
-
-            currentNode = currentNode->next;
-        }
-
-        return nullptr;
-    }
-
-    void deleteNode(const string& input) {
-        Node* prevNode = head;
-        Node* currentNode = head;
-
-        if (*head->object == input)
-        {
-            head = head->next;
-            delete currentNode->object;
-            delete currentNode;
-            return;
-        }
-
-        while (currentNode != nullptr)
-        {
-            if (*currentNode->object == input)
-            {
-                prevNode->next = currentNode->next;
-                delete currentNode->object;
-                delete currentNode;
-                return;
-            }
-
-            prevNode = currentNode;
-            currentNode = currentNode->next;
-        }
-    }
+    void deleteNode(const string& input);
 
     class Iterator
     {
         Node* currentNode = nullptr;
 
     public:
-        explicit Iterator(Node* currentNode) : currentNode(currentNode) {}
+        explicit Iterator(Node* currentNode);
 
-        Iterator& operator++()
-        {
-            currentNode = currentNode->next;
-            return *this;
-        }
+        Iterator& operator++();
 
-        T* operator*() const
-        {
-            return currentNode->object;
-        }
+        T* operator*() const;
 
-        bool operator!=(const Iterator& iterator) const
-        {
-            return currentNode != iterator.currentNode;
-        }
+        bool operator!=(const Iterator& iterator) const;
     };
 
-    Iterator begin() const
-    {
-        return Iterator(head);
-    }
+    Iterator begin() const;
 
-    Iterator end() const
-    {
-        return Iterator(nullptr);
-    }
+    Iterator end() const;
 };
+
+#include "MyLinkedList.tpp"
 
 #endif
