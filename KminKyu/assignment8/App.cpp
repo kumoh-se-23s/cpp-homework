@@ -13,9 +13,12 @@ using namespace std;
 App::App() : controller(), fileIO(nullptr) {}
 
 App::App(int argc, char* argv[]) : fileIO(argc > 1 ? argv[1] : nullptr) {
+
+    //파일에 적힌 학생 정보 입력
     if (!loadFromFile()) {
         fileIO.closeRead();
     }
+
     cout << "--------- AdStudent List ---------\n";
     cout << controller;
 }
@@ -66,6 +69,7 @@ int App::run(const MyString& command) {
 }
 
 bool App::loadFromFile() {
+    //파일을 열 수 없는 경우
     if (!fileIO.openRead()) {
         controller = StudentController();
         return false;
@@ -99,7 +103,8 @@ bool App::loadFromFile() {
 
 void App::saveToFile() {
     MyString command;
-    if (fileIO.getFilePath() == nullptr) {
+    //파일 경로가 존재하지 않는 경우 저장 X
+    if (!fileIO.isPath()) {
         return;
     }
     cout << "W/w to save changes to ";
@@ -124,7 +129,7 @@ void App::saveToFile() {
     fileIO.closeWrite();
 }
 
-
+//콘솔용 학생 정보 입력
 void App::insert() {
     MyString studentType;
     MyString userInput;
@@ -145,14 +150,16 @@ void App::insert() {
     }
 }
 
+//콘솔용 insert 메소드
 void App::insert(const MyString &studentType, const MyString &input) {
     AdStudent* newStudent;
     try {
         newStudent = getStudent(studentType, input);
-    } catch (const std::logic_error&) {
+    } catch (const std::logic_error&) {   //필드 개수가 맞지않아 logic error가 발생한 경우
         cout << "<ERROR> Invalid Input\n";
         return;
     }
+
     if (newStudent == nullptr) {
         cout << "<ERROR> Invalid Input\n";
     } else if (!controller.insert(newStudent)) {
@@ -165,6 +172,7 @@ void App::insert(const MyString &studentType, const MyString &input) {
 
 }
 
+//파일용 insert 메소드
 void App::insert(const MyString& studentType, const MyString& input, const MyString& studentId) {
     AdStudent* newStudent;
 
@@ -222,11 +230,15 @@ void App::modify() {
     cout << modifyStudent->getUpdateMessage();
 
     getline(cin, input);
+
     MyArrayList<MyString> inputs = input.split();
+
     if (inputs.getSize() != modifyStudent->getUpdateFieldCount()) {
         cout << "<ERROR> Invalid Input\n";
         return;
     }
+
+    //학생 정보를 업데이트 한 결과 반환 (중복 번호인 경우 기존 객체 수정 없이 반환, 수정된 경우 수정된 객체 반환)
     AdStudent* result = controller.update(modifyStudent, inputs);
 
     if (result == modifyStudent) {
@@ -266,6 +278,7 @@ void App::remove() {
 
 }
 
+//콘솔 입력용 학생 객체 생성
 AdStudent *App::getStudent(const MyString &studentType, const MyString &input) {
     AdStudent *result;
     MyArrayList<MyString> inputs = input.split();
@@ -290,6 +303,7 @@ AdStudent *App::getStudent(const MyString &studentType, const MyString &input) {
 
 }
 
+//파일 입력용 학생 객체 생성
 AdStudent *App::getStudent(const MyString& studentType, const MyString& input, const MyString& studentId) {
     AdStudent *result;
     MyArrayList<MyString> inputs = input.split();

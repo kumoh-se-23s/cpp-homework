@@ -28,7 +28,7 @@ public:
     //key 조회 메소드
     AdStudent* findByKey(const MyString& studentKey) const;
 
-    //학생의 값을 input으로 수정하는 메소드 -> 입력이 잘못됐을시 false 반환
+    //학생의 값을 input으로 수정하는 메소드 -> 이미 존재하는 Key인 경우 변경 없이 기존 객체 그대로 반환
     AdStudent* update(AdStudent* adStudent, const MyArrayList<MyString>& inputs);
 
     //학생 객체를 삭제하는 연산을 수행하는 메소드
@@ -41,7 +41,7 @@ public:
     void print(std::ostream& out) const;
 };
 
-//콘솔 출력용 메소드
+
 std::ostream& operator<<(std::ostream& out, const StudentController& studentController);
 
 

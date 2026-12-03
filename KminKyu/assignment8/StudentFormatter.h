@@ -9,7 +9,7 @@
 class StudentFormatter {
 public:
 
-    //각 메소드 별 파일출력, 콘솔 출력 구현 (비지터 패턴 사용)
+    //각 메소드 별 파일출력, 콘솔 출력 구현
 
     static MyString toPrintString(const AdStudent& adStudent);
     static MyString toFileString(const AdStudent& adStudent);

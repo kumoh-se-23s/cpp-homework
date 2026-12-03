@@ -29,8 +29,10 @@ public:
 
     int getSize() const;
 
+    //노드 삽입 (단일 노드가 아닌경우 포함)
     SingleNode<T> *add(SingleNode<T> *node);
 
+    //T 단건 삽입
     SingleNode<T> *add(T* item);
 
     const SingleNode<T> *find(const T& item) const;
@@ -42,14 +44,16 @@ public:
     void clear();
 
 private:
-
+    //head 앞에 삽입하는 경우
     SingleNode<T> *addFirst(SingleNode<T> *node);
 
-    //정렬되지 않은 여러개의 노드가 들어오는것을 가정
+    //정렬되지 않은 여러개의 노드가 들어오는것을 가정 -> 정렬하며 삽입
     SingleNode<T> *addAll(SingleNode<T> *node);
 
+    //단건 노드 삽입
     SingleNode<T> *addNode(SingleNode<T> *node);
 
+    //head 삭제
     bool removeFirst(const T& item);
 
 };
