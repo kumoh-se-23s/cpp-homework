@@ -4,11 +4,14 @@
 
 
 class ShortTermEdu : public AdStudent {
+    static int lastId;
+
     string id;
     string programDepartment;
 
 public:
     ShortTermEdu(string id, string name, string course, string phoneNumber,string programDepartment);
+    ShortTermEdu(string name, string course, string phoneNumber,string programDepartment);
 
     ~ShortTermEdu() = default;
 

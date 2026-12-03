@@ -75,7 +75,7 @@ public:
 
         while (currentNode != nullptr)
         {
-            if (currentNode->object->getCourse() == input)
+            if (*currentNode->object == input)
             {
                 return currentNode->object;
             }

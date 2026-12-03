@@ -1,7 +1,20 @@
 #include <iostream>
 #include "ShortTermEdu.h"
 
-ShortTermEdu::ShortTermEdu(string id, string name, string course, string phoneNumber, string programDepartment) : AdStudent(name, course, phoneNumber), id(id) {
+#include "EmployeeEdu.h"
+
+int ShortTermEdu::lastId = 0;
+
+ShortTermEdu::ShortTermEdu(string id, string name, string course, string phoneNumber, string programDepartment) : AdStudent(name, course, phoneNumber) {
+    this->id = id;
+    this->programDepartment = programDepartment;
+
+    lastId = lastId > stoi(id) ? stoi(id) : lastId;
+}
+
+ShortTermEdu::ShortTermEdu(string name, string course, string phoneNumber,string programDepartment): AdStudent(name, course, phoneNumber)
+{
+    this->id = this->id = to_string(lastId + 1);;
     this->programDepartment = programDepartment;
 }
 

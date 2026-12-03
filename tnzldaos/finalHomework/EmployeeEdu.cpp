@@ -1,28 +1,48 @@
 #include <iostream>
 #include "EmployeeEdu.h"
 
-EmployeeEdu::EmployeeEdu(string id,string name,string course,string phoneNumber, string companyName, string position) : AdStudent(name,course,phoneNumber), id(id){
+int EmployeeEdu::lastId = 0;
+
+EmployeeEdu::EmployeeEdu(string id, string name, string course, string phoneNumber, string companyName,
+                         string position) : AdStudent(name, course, phoneNumber)
+{
+    this->id = id;
+    this->companyName = companyName;
+    this->position = position;
+
+    lastId = lastId > stoi(id) ? stoi(id) : lastId;
+}
+
+EmployeeEdu::EmployeeEdu(string name, string course, string phoneNumber, string companyName,
+                         string position) : AdStudent(name, course, phoneNumber)
+{
+    this->id = to_string(lastId + 1);
     this->companyName = companyName;
     this->position = position;
 }
 
-string EmployeeEdu::getId() const {
+string EmployeeEdu::getId() const
+{
     return id;
 }
 
-string EmployeeEdu::getCompanyName() {
+string EmployeeEdu::getCompanyName()
+{
     return companyName;
 }
 
-string EmployeeEdu::getPosition() {
+string EmployeeEdu::getPosition()
+{
     return position;
 }
 
-void EmployeeEdu::setCompanyName(const string& companyName) {
+void EmployeeEdu::setCompanyName(const string& companyName)
+{
     this->companyName = companyName;
 }
 
-void EmployeeEdu::setPosition(const string& position) {
+void EmployeeEdu::setPosition(const string& position)
+{
     this->position = position;
 }
 
@@ -94,6 +114,6 @@ void EmployeeEdu::printType() const
 void EmployeeEdu::printInfo() const
 {
     cout << "[EmployeeEdu] " << getName() << "(" << getId() << ") "
-         << companyName << " " << position << " "
-         << getCourse() << " " << getPhoneNumber();
+        << companyName << " " << position << " "
+        << getCourse() << " " << getPhoneNumber();
 }

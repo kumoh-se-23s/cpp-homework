@@ -199,14 +199,16 @@ void StudentManageSystem::searchStudent(MyLinkedList<AdStudent>& students, const
 
 void StudentManageSystem::insertStudent(MyLinkedList<AdStudent>& students, AdStudent* inputStudent)
 {
-    if (students.find(inputStudent->getPhoneNumber()) != nullptr)
+    if (students.find(inputStudent->getId()) == nullptr)
     {
         students.sortedInsert(inputStudent);
+        cout << "<INSERT> ";
         inputStudent->printInfo();
         cout << endl;
+        return;
     }
 
-    cout << "<ERROR> The same ID already exists.";
+    cout << "<ERROR> The same ID already exists." << endl;
 }
 
 void StudentManageSystem::modifyStudent(MyLinkedList<AdStudent>& students, const string& inputStudent)

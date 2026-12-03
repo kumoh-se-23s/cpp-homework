@@ -4,12 +4,15 @@
 
 
 class EmployeeEdu : public AdStudent {
+    static int lastId;
+
     string id;
     string companyName;
     string position;
 
 public:
     EmployeeEdu(string id,string name,string course,string phoneNumber, string companyName, string position);
+    EmployeeEdu(string name,string course,string phoneNumber, string companyName, string position);
 
     ~EmployeeEdu() = default;
 
