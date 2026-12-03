@@ -11,7 +11,8 @@
 
 using namespace std;
 
-void StudentManageSystem::run(int argc, char* argv[]) {
+void StudentManageSystem::run(int argc, char* argv[])
+{
     MyLinkedList<AdStudent> students;
     initializeProgram(argc, argv, students);
     string fileName = (argc >= 2) ? argv[1] : "";
@@ -28,25 +29,25 @@ void StudentManageSystem::run(int argc, char* argv[]) {
             break;
 
         case '2':
-        {
-            string inputCourse;
+            {
+                string inputCourse;
 
-            cout << "Input Course : ";
-            cin >> inputCourse;
+                cout << "Input Course : ";
+                cin >> inputCourse;
 
-            searchStudent(students, inputCourse);
-            break;
-        }
+                searchStudent(students, inputCourse);
+                break;
+            }
 
         case '3':
-        {
-            string inputLine;
-            cout << "Input: ";
-            getline(cin >> ws, inputLine);
+            {
+                string inputLine;
+                cout << "Input: ";
+                getline(cin >> ws, inputLine);
 
-            insertStudent(students, parse(inputLine));
-            break;
-        }
+                insertStudent(students, parse(inputLine));
+                break;
+            }
 
         case '4':
             {
@@ -59,35 +60,34 @@ void StudentManageSystem::run(int argc, char* argv[]) {
             }
 
         case '5':
-        {
-            string input;
-            cout << "Input ID or Phone Number(XXX-XXXX-XXXX): ";
-            cin >> input;
-            deleteStudent(students, input);
-            break;
-        }
+            {
+                string input;
+                cout << "Input ID or Phone Number(XXX-XXXX-XXXX): ";
+                cin >> input;
+                deleteStudent(students, input);
+                break;
+            }
 
         case '6':
-        {
-            char saveChoice;
-            cout << "W/w to save changes to " << fileName << ", C/c otherwise: ";
-            cin >> saveChoice;
-            if (saveChoice == 'W' || saveChoice == 'w')
             {
-                exitProgram(students, fileName);
-                cout << "--------- Save changes and Exit ---------\n";
+                char saveChoice;
+                cout << "W/w to save changes to " << fileName << ", C/c otherwise: ";
+                cin >> saveChoice;
+                if (saveChoice == 'W' || saveChoice == 'w')
+                {
+                    exitProgram(students, fileName);
+                    cout << "--------- Save changes and Exit ---------\n";
+                }
+                else
+                {
+                    cout << "--------- Exit without Saving ---------\n";
+                }
+                return;
             }
-            else
-            {
-                cout << "--------- Exit without Saving ---------\n";
-            }
-            return;
-        }
         }
 
         cout << menuPrompt;
     }
-
 }
 
 void StudentManageSystem::initializeProgram(int argc, char* argv[], MyLinkedList<AdStudent>& students)
@@ -104,37 +104,52 @@ void StudentManageSystem::initializeProgram(int argc, char* argv[], MyLinkedList
     }
 
     string line;
-    while (getline(file, line)) {
+    while (getline(file, line))
+    {
         students.sortedInsert(parse(line));
     }
 }
 
-AdStudent* StudentManageSystem::parse(string line) {
+AdStudent* StudentManageSystem::parse(string line)
+{
     MyArrayList<string>* parts = split(line);
+    AdStudent* student = nullptr;
 
-    if (parts->get(0) == "Gifted") {
-        return new GiftedStudent(
-            parts->get(0), parts->get(1), parts->get(2), parts->get(3),
-            parts->get(4), parts->get(5), parts->get(6)
+    // 파일 형식: Gifted ID Name School Course Tel ParentName ParentTel
+    if (parts->get(0) == "Gifted")
+    {
+        student = new GiftedStudent(
+            parts->get(1), parts->get(2), parts->get(4), parts->get(5),
+            parts->get(3), parts->get(6), parts->get(7)
         );
-    } else if (parts->get(0) == "LifeLong") {
-        return new LifeLongStudent(
-            parts->get(0), parts->get(1), parts->get(2), parts->get(3),
+    }
+    // 파일 형식: LifeLong ID Name Course Fee Tel
+    else if (parts->get(0) == "LifeLong")
+    {
+        student = new LifeLongStudent(
+            parts->get(1), parts->get(2), parts->get(3), parts->get(5),
             parts->get(4)
         );
-    } else if (parts->get(0) == "EmployeeEdu") {
-        return new EmployeeEdu(
-            parts->get(0), parts->get(1), parts->get(2), parts->get(3),
-            parts->get(4), parts->get(5)
+    }
+    // 파일 형식: EmployeeEdu ID Name Company Position Course Tel
+    else if (parts->get(0) == "EmployeeEdu")
+    {
+        student = new EmployeeEdu(
+            parts->get(1), parts->get(2), parts->get(5), parts->get(6),
+            parts->get(3), parts->get(4)
         );
-    } else if (parts->get(0) == "ShortTermEdu") {
-        return new ShortTermEdu(
-            parts->get(0), parts->get(1), parts->get(2), parts->get(3),
+    }
+    // 파일 형식: ShortTermEdu ID Name Course Dept Tel
+    else if (parts->get(0) == "ShortTermEdu")
+    {
+        student = new ShortTermEdu(
+            parts->get(1), parts->get(2), parts->get(3), parts->get(5),
             parts->get(4)
         );
     }
 
-    return nullptr;
+    delete parts;
+    return student;
 }
 
 MyArrayList<string>* StudentManageSystem::split(string line)
@@ -144,7 +159,8 @@ MyArrayList<string>* StudentManageSystem::split(string line)
     int prevSpaceIndex{0};
     int nextSpaceIndex = line.find(' ', prevSpaceIndex);
 
-    while (nextSpaceIndex != string::npos) {
+    while (nextSpaceIndex != string::npos)
+    {
         parts->append(line.substr(prevSpaceIndex, nextSpaceIndex - prevSpaceIndex));
         prevSpaceIndex = nextSpaceIndex + 1;
         nextSpaceIndex = line.find(' ', nextSpaceIndex + 1);
@@ -177,7 +193,14 @@ void StudentManageSystem::searchStudent(MyLinkedList<AdStudent>& students, const
 
 void StudentManageSystem::insertStudent(MyLinkedList<AdStudent>& students, AdStudent* inputStudent)
 {
-    students.sortedInsert(inputStudent);
+    if (students.find(inputStudent->getPhoneNumber()) != nullptr)
+    {
+        students.sortedInsert(inputStudent);
+        inputStudent->printInfo();
+        cout << endl;
+    }
+
+    cout << "<ERROR> The same ID already exists.";
 }
 
 void StudentManageSystem::modifyStudent(MyLinkedList<AdStudent>& students, const string& inputStudent)
@@ -197,7 +220,11 @@ void StudentManageSystem::modifyStudent(MyLinkedList<AdStudent>& students, const
         MyArrayList<string>* parts = split(line);
         findStudent->modify(*parts);
 
+        AdStudent* modifiedStudent = findStudent->clone();
 
+        students.deleteNode(findStudent->getPhoneNumber());
+
+        students.sortedInsert(modifiedStudent);
     }
 
     cout << "<ERROR> ID or Phone Number is invalid\n";
@@ -210,5 +237,4 @@ void StudentManageSystem::deleteStudent(MyLinkedList<AdStudent>& students, const
 
 void StudentManageSystem::exitProgram(MyLinkedList<AdStudent>& students, const string& fileName)
 {
-
 }
