@@ -17,19 +17,19 @@ public:
     int length() const;
     bool isEmpty() const;
     int getCapacity() const;
-    char &at(int pos);
-    const char &at(int pos) const;
+    char& at(int pos);
+    const char& at(int pos) const;
     int find(const char *cSubStr, int pos = 0) const;
     int find(const MyString &subStr, int pos = 0) const;
     MyString substr(int pos, int len) const;
     void appendCh(char ch);
-    MyString &append(const char *cSubStr);
-    MyString &append(const MyString &subStr);
-    MyString &insert(int pos, const char *csubStr);
-    MyString &insert(int pos, const MyString &subStr);
-    MyString &replace(int pos, int len, const char *csubStr);
-    MyString &replace(int pos, int len, const MyString &subStr);
-    MyString &erase(int pos, int cnt);
+    MyString& append(const char *cSubStr);
+    MyString& append(const MyString &subStr);
+    MyString& insert(int pos, const char *csubStr);
+    MyString& insert(int pos, const MyString &subStr);
+    MyString& replace(int pos, int len, const char *csubStr);
+    MyString& replace(int pos, int len, const MyString &subStr);
+    MyString& erase(int pos, int cnt);
     MyString trim() const;
     MyString padding(int width, char filler) const;
     void clear();
@@ -37,12 +37,12 @@ public:
     //연산자 오버로딩-------------
     const MyString operator+(const char *cstr2nd) const;
     const MyString operator+(const MyString &str2nd) const;
-    MyString &operator+=(const char *cstr2nd);
-    MyString &operator+=(const MyString &str2nd);
-    MyString &operator=(const char *cstr2nd);
-    MyString &operator=(const MyString &srcStr);
-    char &operator[](int pos);
-    const char &operator[](int pos) const;
+    MyString& operator+=(const char *cstr2nd);
+    MyString& operator+=(const MyString &str2nd);
+    MyString& operator=(const char *cstr2nd);
+    MyString& operator=(const MyString &srcStr);
+    char& operator[](int pos);
+    const char& operator[](int pos) const;
 
     bool operator==(const char *cstr2nd) const;
     bool operator==(const MyString &str2nd) const;
@@ -82,8 +82,8 @@ private:
     static int max(int val1, int val2);
 };
 
-ostream &operator<<(ostream &out, const MyString &str);
-istream &operator>>(istream &in, MyString &str);
-istream &getline(istream &in, MyString &str, char delim = '\n');
+ostream& operator<<(ostream& out, const MyString& str);
+istream& operator>>(istream& in, MyString& str);
+istream& getline(istream& in, MyString& str, char delim = '\n');
 int stoi(const MyString &str, int pos = 0, int base = 10);
 MyString itos(int val);
