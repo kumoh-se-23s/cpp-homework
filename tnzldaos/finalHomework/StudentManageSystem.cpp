@@ -228,6 +228,7 @@ void StudentManageSystem::insertStudent(MyLinkedList<AdStudent>& students, AdStu
     }
 
     cout << "<ERROR> The same ID already exists." << endl;
+    delete inputStudent;
 }
 
 void StudentManageSystem::modifyStudent(MyLinkedList<AdStudent>& students, const string& inputStudent)
