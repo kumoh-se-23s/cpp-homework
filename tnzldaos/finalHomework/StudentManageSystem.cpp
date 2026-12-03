@@ -15,6 +15,11 @@ void StudentManageSystem::run(int argc, char* argv[])
 {
     MyLinkedList<AdStudent> students;
     initializeProgram(argc, argv, students);
+
+    cout << "*********************************************" << endl;
+    cout << "--------- AdStudent List ---------" << endl;
+    viewAll(students);
+
     string fileName = (argc >= 2) ? argv[1] : "";
     const string menuPrompt = "[1] View all / [2] Search / [3] Insert New / [4] Modify / [5] Delete / [6] Exit : ";
 
@@ -187,6 +192,7 @@ void StudentManageSystem::searchStudent(MyLinkedList<AdStudent>& students, const
         if (student->getCourse() == inputCourse)
         {
             student->printInfo();
+            cout << endl;
         }
     }
 }
