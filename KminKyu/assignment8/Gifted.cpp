@@ -4,7 +4,6 @@
 
 Gifted::Gifted(const MyArrayList<MyString> &input) : AdStudent(input.at(1), input.at(3), input.at(4)) {
     if (input.getSize() != GIFTED_COLUMN) {
-        std::cout << "error";
         throw std::logic_error("Many or Missing Column");
     }
 

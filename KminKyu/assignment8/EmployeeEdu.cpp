@@ -6,7 +6,6 @@ int EmployeeEdu::LAST_STUDENT_ID = 0;
 
 EmployeeEdu::EmployeeEdu(const MyArrayList<MyString> &input) : AdStudent(input.at(0), input.at(3), input.at(4)) {
     if (input.getSize() != EMPLOYEE_EDU_COLUMN) {
-        std::cout << "error";
         throw std::logic_error("Many or Missing Column");
     }
 

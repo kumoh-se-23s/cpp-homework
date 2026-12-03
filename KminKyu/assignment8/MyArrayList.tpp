@@ -14,6 +14,7 @@ template<typename T>
 MyArrayList<T>::MyArrayList(const MyArrayList &other) {
     this->items = new T[other.capacity];
     this->size = other.size;
+    this->capacity = other.capacity;
 
     for (int index = 0; index < other.size; ++index) {
         this->items[index] = other.items[index];
@@ -68,6 +69,7 @@ MyArrayList<T> & MyArrayList<T>::operator=(MyArrayList &&other) noexcept {
     if (this == &other) {
         return *this;
     }
+    delete[] items;
 
     this->items = other.items;
     other.items = nullptr;
@@ -95,7 +97,8 @@ const T& MyArrayList<T>::at(int pos) const {
     if (0 <= pos && pos < size) {
         return items[pos];
     } else {
-        throw std::out_of_range("index ouf of range");
+        static const T empty{};
+        return empty;
     }
 }
 

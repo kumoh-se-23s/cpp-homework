@@ -22,7 +22,6 @@ App::App(int argc, char* argv[]) : fileIO(argc > 1 ? argv[1] : nullptr) {
 
 void App::start() {
 
-    MyString clear;
     int result = 1;
     while (result != 0) {
         cout << "\n[1] View all / [2] Search / [3] Insert New / [4] Modify / [5] Delete / [6] Exit : ";
@@ -100,8 +99,9 @@ bool App::loadFromFile() {
 
 void App::saveToFile() {
     MyString command;
-    MyString clear;
-
+    if (fileIO.getFilePath() == nullptr) {
+        return;
+    }
     cout << "W/w to save changes to ";
     cout << fileIO.getFilePath();
     cout << " C/c otherwise: ";
@@ -109,6 +109,8 @@ void App::saveToFile() {
     if (!getline(cin, command)) {
         command = "C";
     }
+    command.trim();
+
     if (command.length() == 1 && (command.at(0) == 'W' || command.at(0) == 'w')) {
         cout << "--------- Save changes and Exit ---------";
         if (fileIO.openWrite()) {
@@ -147,7 +149,7 @@ void App::insert(const MyString &studentType, const MyString &input) {
     AdStudent* newStudent;
     try {
         newStudent = getStudent(studentType, input);
-    } catch (const std::logic_error) {
+    } catch (const std::logic_error&) {
         cout << "<ERROR> Invalid Input\n";
         return;
     }
@@ -170,8 +172,7 @@ void App::insert(const MyString& studentType, const MyString& input, const MyStr
 
     try {
         newStudent = getStudent(studentType, input, studentId);
-    } catch (const std::logic_error) {
-        cout << "<ERROR> Invalid Input\n";
+    } catch (const std::logic_error&) {
         return;
     }
 
@@ -249,7 +250,7 @@ void App::remove() {
         cout << "<ERROR> ID or Phone Number is invalid\n";
         return;
     }
-    cout << *removeStudent << "will be deleted. OK? [Y/N] ";
+    cout << *removeStudent << " will be deleted. OK? [Y/N] ";
 
     MyString answer;
     if (!(getline(cin, answer))) {

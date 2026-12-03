@@ -505,7 +505,7 @@ void MyString::copyString(const char *copyStr, int copyStrCapacity) {
 }
 
 int MyString::compare(const char *str2nd) const {
-    if (str2nd == nullptr) {
+    if (str2nd == nullptr || this->charArray == nullptr) {
         return 1;
     }
 

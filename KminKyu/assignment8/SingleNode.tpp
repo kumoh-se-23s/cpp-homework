@@ -23,7 +23,7 @@ SingleNode<T>::SingleNode(SingleNode &&other) noexcept {
 template<typename T>
 SingleNode<T>::~SingleNode() {
     delete this->item;
-    this->nextNode == nullptr;
+    this->nextNode = nullptr;
 }
 
 template <typename T>
