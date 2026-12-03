@@ -39,7 +39,7 @@ public:
 
     void update(const MyArrayList<MyString> &input) override;
 
-
+    AdStudent *clone() const override;
 };
 
 

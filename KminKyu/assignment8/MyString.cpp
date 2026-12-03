@@ -400,13 +400,17 @@ MyArrayList<MyString> MyString::split(int splitSize, char delim) const {
     MyArrayList<MyString> result = MyArrayList<MyString>(splitSize);
     MyString split = MyString();
     for (char *nowChar = charArray; nowChar < charArray + size; ++nowChar) {
-        if (*nowChar == delim && split.size > 0) {
-            MyString copy = split;
-            result.append(copy);
-            split.clear();
+        if (*nowChar == delim) {
+            if (!split.isEmpty()) {
+                result.append(split);
+                split.clear();
+            }
         } else {
             split.append(*nowChar);
         }
+    }
+    if (!split.isEmpty()) {
+        result.append(split);
     }
     return result;
 }
@@ -415,10 +419,11 @@ MyArrayList<MyString> MyString::split(char delim) const {
     MyArrayList<MyString> result = MyArrayList<MyString>();
     MyString split = MyString();
     for (char *nowChar = charArray; nowChar < charArray + size; ++nowChar) {
-        if (*nowChar == delim && !split.isEmpty()) {
-            MyString copy = split;
-            result.append(copy);
-            split.clear();
+        if (*nowChar == delim) {
+            if (!split.isEmpty()) {
+                result.append(split);
+                split.clear();
+            }
         } else {
             split.append(*nowChar);
         }

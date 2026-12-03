@@ -3,15 +3,18 @@
 #include "MyString.h"
 
 class AdStudent {
-    MyString studentTel;
     MyString studentName;
     MyString course;
+    MyString studentTel;
+
 
 public:
     AdStudent(const MyString& studentName, const MyString& course, const MyString& studentTel)
         : studentName(studentName),
         course(course),
         studentTel(studentTel) {}
+
+    AdStudent(const AdStudent &other) = default;
 
     AdStudent(AdStudent &&other) noexcept
         : studentName(std::move(other.studentName)),
@@ -21,6 +24,8 @@ public:
     virtual ~AdStudent() = default;
 
     AdStudent &operator=(AdStudent &&other) noexcept;
+
+    AdStudent &operator=(const AdStudent &other) = default;
 
     const MyString& getStudentTel() const;
 
@@ -71,6 +76,8 @@ public:
     //Modify 연산 시 사용하는 메소드 -> 이미 split 된 MyArrayList를 통해 업데이트
     virtual void update(const MyArrayList<MyString> &input) = 0;
 
+    //Modify 연산 시 사용하는 clone 메소드
+    virtual AdStudent* clone() const = 0;
 
 
 private:

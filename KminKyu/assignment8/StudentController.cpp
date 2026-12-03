@@ -58,16 +58,29 @@ AdStudent* StudentController::findByKey(const MyString &studentKey) const {
     return result;
 }
 
-bool StudentController::update(AdStudent* adStudent, const MyString &input) {
-    MyArrayList<MyString> splitString = input.split();
-
-    if (splitString.getSize() != adStudent->getUpdateFieldCount()) {
-        return false;
+AdStudent* StudentController::update(AdStudent* adStudent, const MyArrayList<MyString>& inputs) {
+    AdStudent* modifyStudent = adStudent->clone();
+    modifyStudent->update(inputs);
+    bool isExist = false;
+    SinglyLinkedListIterator<AdStudent> iterator = SinglyLinkedListIterator(studentList.getHead());
+    while (iterator.hasNext()) {
+        if (
+            modifyStudent->getStudentId() != iterator.peekItem()->getStudentId()
+            && modifyStudent->getStudentTel() == iterator.peekItem()->getStudentTel()
+        ) {
+            isExist = true;
+            break;
+        }
+        iterator.getNext();
     }
-
-    adStudent->update(splitString);
-
-    return true;
+    if (isExist) {
+        delete modifyStudent;
+        return adStudent;
+    } else {
+        studentList.remove(*adStudent);
+        studentList.add(modifyStudent);
+        return modifyStudent;
+    }
 }
 
 void StudentController::remove(AdStudent* adStudent) {

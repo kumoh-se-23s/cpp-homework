@@ -33,6 +33,8 @@ public:
     MyString getUpdateMessage() override;
 
     void update(const MyArrayList<MyString> &input) override;
+
+    AdStudent *clone() const override;
 };
 
 

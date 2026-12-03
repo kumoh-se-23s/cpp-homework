@@ -22,6 +22,10 @@ ShortTermEdu::ShortTermEdu(const MyArrayList<MyString> &input) : AdStudent(input
 }
 
 ShortTermEdu::ShortTermEdu(const MyString &studentId, const MyArrayList<MyString> &input) : AdStudent(input.at(0), input.at(1), input.at(3)) {
+    if (input.getSize() != SHORT_TERM_EDU_COLUMN) {
+        throw std::logic_error("Many or Missing Column");
+    }
+
     this->studentId = studentId;
     int studentIdValue = stoi(studentId, 1, 10);
     LAST_STUDENT_ID = std::max(studentIdValue, LAST_STUDENT_ID);
@@ -61,5 +65,9 @@ void ShortTermEdu::update(const MyArrayList<MyString> &input) {
     this->setCourse(input.at(0));
     this->department = input.at(1);
     this->setStudentTel(input.at(2));
+}
+
+AdStudent *ShortTermEdu::clone() const {
+    return new ShortTermEdu(*this);
 }
 

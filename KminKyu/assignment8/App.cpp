@@ -112,7 +112,7 @@ void App::saveToFile() {
     if (command.length() == 1 && (command.at(0) == 'W' || command.at(0) == 'w')) {
         cout << "--------- Save changes and Exit ---------";
         if (fileIO.openWrite()) {
-            fileIO.getOut() << controller;
+            fileIO.getOut() << controller.toFileString();
         }
 
     } else {
@@ -171,6 +171,7 @@ void App::insert(const MyString& studentType, const MyString& input, const MyStr
     try {
         newStudent = getStudent(studentType, input, studentId);
     } catch (const std::logic_error) {
+        cout << "<ERROR> Invalid Input\n";
         return;
     }
 
@@ -190,7 +191,7 @@ void App::search() const {
         return;
     }
 
-    MyArrayList<AdStudent*> result = controller.findByCourse(studentCourse);
+    MyArrayList<AdStudent*> result = controller.findByCourse(studentCourse.trim());
 
     for (int index = 0; index < result.getSize(); ++index) {
         cout << *result.at(index) << "\n";
@@ -211,16 +212,26 @@ void App::modify() {
 
     if (modifyStudent == nullptr) {
         cout << "<ERROR> ID or Phone Number is invalid\n";
+        return;
+    }
+
+    MyString input;
+
+    cout << "Current: " << *modifyStudent << "\n";
+    cout << modifyStudent->getUpdateMessage();
+
+    getline(cin, input);
+    MyArrayList<MyString> inputs = input.split();
+    if (inputs.getSize() != modifyStudent->getUpdateFieldCount()) {
+        cout << "<ERROR> Invalid Input\n";
+        return;
+    }
+    AdStudent* result = controller.update(modifyStudent, inputs);
+
+    if (result == modifyStudent) {
+        cout << "<ERROR> The same ID already exists.\n";
     } else {
-
-        MyString input;
-
-        cout << "Current: " << *modifyStudent << "\n";
-        cout << modifyStudent->getUpdateMessage();
-
-        getline(cin, input);
-        controller.update(modifyStudent, input);
-        cout << "<UPDATE> " << *modifyStudent << "\n";
+        cout << "<UPDATE> " << *result << "\n";
     }
 }
 
@@ -232,7 +243,7 @@ void App::remove() {
         return;
     }
 
-    AdStudent* removeStudent = controller.findByKey(studentId);
+    AdStudent* removeStudent = controller.findByKey(studentId.trim());
 
     if (removeStudent == nullptr) {
         cout << "<ERROR> ID or Phone Number is invalid\n";
@@ -244,6 +255,7 @@ void App::remove() {
     if (!(getline(cin, answer))) {
         answer = "";
     }
+    answer.trim();
 
     if (answer == "Y" || answer == "y") {
         cout << "<DELETE> " << *removeStudent << "\n";
@@ -253,7 +265,7 @@ void App::remove() {
 
 }
 
-AdStudent * App::getStudent(const MyString &studentType, const MyString &input) {
+AdStudent *App::getStudent(const MyString &studentType, const MyString &input) {
     AdStudent *result;
     MyArrayList<MyString> inputs = input.split();
 

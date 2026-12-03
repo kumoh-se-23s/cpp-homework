@@ -5,8 +5,10 @@
 AdStudent & AdStudent::operator=(AdStudent &&other) noexcept {
     if (this == &other)
         return *this;
-    studentTel = other.studentTel;
+
     std::swap(studentName, other.studentName);
+    std::swap(studentTel, other.studentTel);
+    std::swap(course, other.course);
     return *this;
 }
 

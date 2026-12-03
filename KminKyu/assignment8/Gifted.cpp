@@ -68,3 +68,7 @@ void Gifted::update(const MyArrayList<MyString> &input) {
     this->parentName = input.at(3);
     this->parentTel = input.at(4);
 }
+
+AdStudent *Gifted::clone() const {
+    return new Gifted(*this);
+}

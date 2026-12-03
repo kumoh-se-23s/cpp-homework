@@ -9,13 +9,13 @@ template <typename T>
 class MyArrayList {
     constexpr static int DEFAULT_CAPACITY = 8;
 
-    T *items = new T[DEFAULT_CAPACITY];
+    T *items = nullptr;
 
-    int size = 0;
+    int size;
 
-    int capacity = DEFAULT_CAPACITY;
+    int capacity;
 public:
-    MyArrayList() = default;
+    MyArrayList() : items(new T[DEFAULT_CAPACITY]), size(0), capacity((DEFAULT_CAPACITY)) {}
 
     MyArrayList(int capacity);
 

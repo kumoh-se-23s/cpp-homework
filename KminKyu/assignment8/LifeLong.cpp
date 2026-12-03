@@ -54,3 +54,7 @@ void LifeLong::update(const MyArrayList<MyString> &input) {
     this->tutionFee = stoi(input.at(1),0, 10);
     this->setStudentTel(input.at(2));
 }
+
+AdStudent *LifeLong::clone() const {
+    return new LifeLong(*this);
+}

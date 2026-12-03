@@ -29,7 +29,7 @@ public:
     AdStudent* findByKey(const MyString& studentKey) const;
 
     //학생의 값을 input으로 수정하는 메소드 -> 입력이 잘못됐을시 false 반환
-    bool update(AdStudent* adStudent, const MyString& input);
+    AdStudent* update(AdStudent* adStudent, const MyArrayList<MyString>& inputs);
 
     //학생 객체를 삭제하는 연산을 수행하는 메소드
     void remove(AdStudent* adStudent);

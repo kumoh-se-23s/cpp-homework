@@ -76,3 +76,7 @@ void EmployeeEdu::update(const MyArrayList<MyString> &input) {
     this->setCourse(input.at(2));
     this->setStudentTel(input.at(3));
 }
+
+AdStudent *EmployeeEdu::clone() const {
+    return new EmployeeEdu(*this);
+}

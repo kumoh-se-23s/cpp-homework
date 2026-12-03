@@ -51,7 +51,7 @@ MyArrayList<T> & MyArrayList<T>::operator=(const MyArrayList &other) {
     }
 
     for (int i = 0; i < other.size; ++i) {
-        this->items[i] = other.items[i];
+        result[i] = other.items[i];
     }
     this->size = other.size;
 
