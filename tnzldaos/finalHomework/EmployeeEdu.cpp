@@ -76,9 +76,9 @@ void EmployeeEdu::modify(MyArrayList<string>& parts)
     setPhoneNumber(parts.get(3));
 }
 
-string EmployeeEdu::getType() const
+void EmployeeEdu::printModifyPrompt() const
 {
-    return "EmployeeEdu";
+    cout << "Input Modified Info with Company Position Course Tel\n";
 }
 
 void EmployeeEdu::printType() const

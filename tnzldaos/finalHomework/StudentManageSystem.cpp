@@ -42,7 +42,7 @@ void StudentManageSystem::run(int argc, char* argv[]) {
         {
             string inputLine;
             cout << "Input: ";
-            getline(cin, inputLine);
+            getline(cin >> ws, inputLine);
 
             insertStudent(students, parse(inputLine));
             break;
@@ -110,51 +110,41 @@ void StudentManageSystem::initializeProgram(int argc, char* argv[], MyLinkedList
 }
 
 AdStudent* StudentManageSystem::parse(string line) {
-    MyArrayList<string> parts;
+    MyArrayList<string>* parts = split(line);
 
-    int index{0};
-    int prevSpaceIndex{0};
-    int nextSpaceIndex = line.find(' ', prevSpaceIndex);
-
-    while (prevSpaceIndex != nextSpaceIndex) {
-        parts.append(line.substr(prevSpaceIndex, nextSpaceIndex - prevSpaceIndex));
-        prevSpaceIndex = nextSpaceIndex;
-        nextSpaceIndex = line.find(' ', nextSpaceIndex);
-    }
-
-    if (parts.get(0) == "Gifted") {
+    if (parts->get(0) == "Gifted") {
         return new GiftedStudent(
-            parts.get(0), parts.get(1), parts.get(2), parts.get(3),
-            parts.get(4), parts.get(5), parts.get(6)
+            parts->get(0), parts->get(1), parts->get(2), parts->get(3),
+            parts->get(4), parts->get(5), parts->get(6)
         );
-    } else if (parts.get(0) == "LifeLong") {
+    } else if (parts->get(0) == "LifeLong") {
         return new LifeLongStudent(
-            parts.get(0), parts.get(1), parts.get(2), parts.get(3),
-            parts.get(4)
+            parts->get(0), parts->get(1), parts->get(2), parts->get(3),
+            parts->get(4)
         );
-    } else if (parts.get(0) == "EmployeeEdu") {
+    } else if (parts->get(0) == "EmployeeEdu") {
         return new EmployeeEdu(
-            parts.get(0), parts.get(1), parts.get(2), parts.get(3),
-            parts.get(4), parts.get(5)
+            parts->get(0), parts->get(1), parts->get(2), parts->get(3),
+            parts->get(4), parts->get(5)
         );
-    } else if (parts.get(0) == "ShortTermEdu") {
+    } else if (parts->get(0) == "ShortTermEdu") {
         return new ShortTermEdu(
-            parts.get(0), parts.get(1), parts.get(2), parts.get(3),
-            parts.get(4)
+            parts->get(0), parts->get(1), parts->get(2), parts->get(3),
+            parts->get(4)
         );
-    } else {
     }
+
+    return nullptr;
 }
 
 MyArrayList<string>* StudentManageSystem::split(string line)
 {
     MyArrayList<string>* parts = new MyArrayList<string>();
 
-    int index{0};
     int prevSpaceIndex{0};
     int nextSpaceIndex = line.find(' ', prevSpaceIndex);
 
-    while (prevSpaceIndex != nextSpaceIndex) {
+    while (nextSpaceIndex != string::npos) {
         parts->append(line.substr(prevSpaceIndex, nextSpaceIndex - prevSpaceIndex));
         prevSpaceIndex = nextSpaceIndex + 1;
         nextSpaceIndex = line.find(' ', nextSpaceIndex + 1);
@@ -200,23 +190,7 @@ void StudentManageSystem::modifyStudent(MyLinkedList<AdStudent>& students, const
         findStudent->printInfo();
         cout << '\n';
 
-        string type = findStudent->getType();
-        if (type == "LifeLong")
-        {
-            cout << "Input Modified Info with Course Amount Tel\n";
-        }
-        else if (type == "ShortTermEdu")
-        {
-            cout << "Input Modified Info with Course Dept Tel\n";
-        }
-        else if (type == "EmployeeEdu")
-        {
-            cout << "Input Modified Info with Company Position Course Tel\n";
-        }
-        else if (type == "Gifted")
-        {
-            cout << "Input Modified Info with School Course Tel ParentName ParentTel\n";
-        }
+        findStudent->printModifyPrompt();
 
         string line;
         getline(cin, line);

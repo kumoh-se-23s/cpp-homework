@@ -20,6 +20,7 @@ public:
     string getMiddleSchoolName();
     string getParentName();
     string getParentPhoneNumber();
+
     void setMiddleSchoolName(const string& middleSchoolName);
     void setParentName(const string& parentName);
     void setParentPhoneNumber(const string& parentPhoneNumber);
@@ -28,7 +29,7 @@ public:
     bool operator>(const AdStudent& adStudent) const override;
     bool operator<(const AdStudent& adStudent) const override;
     void modify(MyArrayList<string>& parts) override;
-    string getType() const override;
+    void printModifyPrompt() const override;
     void printType() const override;
     void printInfo() const override;
 };

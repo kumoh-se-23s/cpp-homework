@@ -90,9 +90,9 @@ void GiftedStudent::modify(MyArrayList<string>& parts)
     setParentPhoneNumber(parts.get(4));
 }
 
-string GiftedStudent::getType() const
+void GiftedStudent::printModifyPrompt() const
 {
-    return "Gifted";
+    cout << "Input Modified Info with School Course Tel ParentName ParentTel\n";
 }
 
 void GiftedStudent::printType() const

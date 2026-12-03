@@ -47,9 +47,16 @@ public:
         Node* prevNode = head;
         Node* currentNode = head;
 
+        if (head == nullptr || *head->object > *object)
+        {
+            newNode->next = head;
+            head = newNode;
+            return;
+        }
+
         while (currentNode != nullptr)
         {
-            if (currentNode->object > object)
+            if (*currentNode->object > *object)
             {
                 newNode->next = currentNode;
                 prevNode->next = newNode;
@@ -59,6 +66,8 @@ public:
             prevNode = currentNode;
             currentNode = currentNode->next;
         }
+
+        prevNode->next = newNode;
     }
 
     T* find(const string& input) {

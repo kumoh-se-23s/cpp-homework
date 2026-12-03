@@ -66,9 +66,9 @@ void LifeLongStudent::modify(MyArrayList<string>& parts)
     setPhoneNumber(parts.get(2));
 }
 
-string LifeLongStudent::getType() const
+void LifeLongStudent::printModifyPrompt() const
 {
-    return "LifeLong";
+    cout << "Input Modified Info with Course Amount Tel\n";
 }
 
 void LifeLongStudent::printType() const

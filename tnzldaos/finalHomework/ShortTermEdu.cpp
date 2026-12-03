@@ -66,9 +66,9 @@ void ShortTermEdu::modify(MyArrayList<string>& parts)
     setPhoneNumber(parts.get(2));
 }
 
-string ShortTermEdu::getType() const
+void ShortTermEdu::printModifyPrompt() const
 {
-    return "ShortTermEdu";
+    cout << "Input Modified Info with Course Dept Tel\n";
 }
 
 void ShortTermEdu::printType() const

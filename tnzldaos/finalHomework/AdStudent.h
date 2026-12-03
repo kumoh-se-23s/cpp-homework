@@ -20,7 +20,7 @@ public:
     string getPhoneNumber() const;
     void setCourse(const string& course);
     void setPhoneNumber(const string& phoneNumber);
-    virtual string getType() const = 0;
+    virtual void printModifyPrompt() const = 0;
 
     virtual bool operator==(const string& input) const = 0;
     virtual bool operator> (const AdStudent& adStudent) const = 0;
