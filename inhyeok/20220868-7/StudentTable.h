@@ -36,7 +36,7 @@ public:
 
     StudentTable &operator=(StudentTable &&) = delete;
 
-    void addStudent(Student student);
+    bool addStudent(Student student);
 
     void removeStudent(int num);
 

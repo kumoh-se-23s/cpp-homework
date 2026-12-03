@@ -3,7 +3,7 @@
 //
 
 #pragma once
-#include "DoubleNode.h"
+#include "SingleNode.h"
 
 template<typename NextGen, typename RAIINode>
 class SingleLinkedList {

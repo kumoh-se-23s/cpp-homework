@@ -62,7 +62,9 @@ int main(const int argc, char *argv[]) {
                 getline(std::cin, line); //remove \nq
                 getline(std::cin, line);
                 Student student = readStudent(line);
-                table.addStudent(std::move(student));
+                if (!table.addStudent(std::move(student))) {
+                    std::cout << "[ERROR] student already exists" << std::endl;
+                }
                 break;
             }
             case 'D':

@@ -4,7 +4,6 @@
 
 #pragma once
 #include "SingleLinkedList.h"
-
 template<typename Data>
 struct GenericSingleLinkedList : SingleLinkedList<GenericSingleLinkedList<Data>, RAIISharedPointer<SingleNode<Data>>> {
 

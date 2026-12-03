@@ -41,10 +41,10 @@ void University::remove(const MyString &idOrPhone) {
     } else {
         ptr = phoneNumberToStudent[idOrPhone];
         if (ptr) {
-            auto &v = *ptr;
+            auto v = *ptr;
             students.remove(*ptr);
             phoneNumberToStudent.remove(idOrPhone);
-            keyToStudent.remove((*ptr)->data->key);
+            keyToStudent.remove(v->data->key);
         }
     }
 }

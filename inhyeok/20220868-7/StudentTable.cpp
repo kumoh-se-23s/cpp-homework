@@ -16,78 +16,107 @@ StudentTable::~StudentTable() {
     //noop
 }
 
-void StudentTable::addStudent(Student student) {
+bool StudentTable::addStudent(Student student) {
     const int year = student.getYear();
     const MyString &groupId = student.getGroupId();
-    const RAIISharedPointer node = StudentNode(student);
-    bool inserted = false;
+    RAIISharedPointer node = StudentNode(student);
+    bool containsKey = false;
+    auto ptr = RAIISharedPointer(DoubleNode(KeyValuePair<int, StudentSingleLinkedList>()));
+
     auto studentIt = studentList.begin();
     for (; studentIt.hasNext(); ++studentIt) {
         const int key = (*studentIt)->data.key;
         if (key == year) {
-            (*studentIt)->data.value.addFirst(node);
-            inserted = true;
+            ptr = *studentIt;
+            containsKey = true;
             break;
         }
-        if (key > year) {
-            //key not found
-            KeyValuePair<int, StudentSingleLinkedList> pair;
-            pair.key = year;
-            pair.value.addFirst(node);
-            auto ptr = RAIISharedPointer(DoubleNode(std::move(pair)));
-            studentList.insertBefore(*studentIt, ptr);
-            studentHashMap.put(year, ptr);
-            inserted = true;
-            break;
-        }
+        if (key > year) break;
     }
-    if (!inserted) {
-        KeyValuePair<int, StudentSingleLinkedList> pair;
-        pair.key = year;
-        pair.value.addFirst(node);
-        auto ptr = RAIISharedPointer(DoubleNode(std::move(pair)));
+
+    if (!containsKey) {
+        ptr->data.key = year;
         if (studentList.getSize() == 0) {
             studentList.addFirst(ptr);
+        } else if (studentIt.hasNext()) {
+            studentList.insertBefore(*studentIt, ptr);
         } else {
             studentList.insertAfter(*--studentIt, ptr);
         }
         studentHashMap.put(year, ptr);
     }
 
-    inserted = false;
+    // ptr->data.value.addFirst(node);
+    auto studentIt2 = ptr->data.value.begin();
+    auto head = *studentIt2;
+    if (*studentIt2 && (*studentIt2)->sameYearNext) {
+        bool inserted = false;
+        for (; (*studentIt2)->sameYearNext; ++studentIt2) {
+            const int nextMemberNum = (*studentIt2)->sameYearNext->data.getNum();
+            if (nextMemberNum == student.getNum()) {
+                //duplicate member
+                return false;
+            }
+            if (nextMemberNum > student.getNum()) {
+                inserted = true;
+                if (head->data.getNum() > student.getNum()) {
+                    ptr->data.value.addFirst(node);
+                }else {
+                    ptr->data.value.insertAfter(*studentIt2, node);
+                }
+                break;
+            }
+        }
+        if (!inserted) {
+            ptr->data.value.insertAfter(*studentIt2, node);
+
+        }
+    }else {
+        const int num = *studentIt2 ? (*studentIt2)->data.getNum() : INT_MAX;
+        if (num == student.getNum()) {
+            //duplicate member
+            return false;
+        }
+
+        if (num > student.getNum()) {
+            ptr->data.value.addFirst(node);
+        }else {
+            ptr->data.value.insertAfter(*studentIt2,node);
+        }
+    }
+
+
+
+    KeyValuePair<MyString, TeamMemberCircularLinkedList> teamMemberList;
+    KeyValuePair<MyString, TeamMemberCircularLinkedList> *teamMemberListPtr = &teamMemberList;
+    containsKey = false;
     auto teamIt = teamList.begin();
     for (; teamIt.hasNext(); ++teamIt) {
         const MyString &key = (*teamIt)->data.key;
         if (key == groupId) {
-            (*teamIt)->data.value.addFirst(node);
-            inserted = true;
+            teamMemberListPtr = &(*teamIt)->data;
+            containsKey = true;
             break;
         }
-        if (key > groupId) {
-            KeyValuePair<MyString, TeamMemberCircularLinkedList> pair;
-            pair.key = groupId;
-            pair.value.addFirst(node);
-            auto ptr = RAIISharedPointer(DoubleNode(std::move(pair)));
-            teamList.insertBefore(*teamIt, ptr);
-            teamHashMap.put(groupId, ptr);
-            inserted = true;
-            break;
-        }
+        if (key > groupId) break;
     }
-    if (!inserted) {
-        KeyValuePair<MyString, TeamMemberCircularLinkedList> pair;
-        pair.key = groupId;
-        pair.value.addFirst(node);
-        auto ptr = RAIISharedPointer(DoubleNode(std::move(pair)));
+
+    teamMemberListPtr->value.addFirst(node);
+
+    if (!containsKey) {
+        teamMemberListPtr->key = groupId;
+        auto ptr = RAIISharedPointer(DoubleNode(std::move(*teamMemberListPtr)));
         if (teamList.getSize() == 0) {
             teamList.addFirst(ptr);
+        } else if (teamIt.hasNext()) {
+            teamList.insertBefore(*teamIt, ptr);
         } else {
             teamList.insertAfter(*--teamIt, ptr);
         }
         teamHashMap.put(groupId, ptr);
-
     }
     ++studentCount;
+    return true;
 }
 
 void StudentTable::removeStudent(const int num) {
@@ -216,5 +245,4 @@ void StudentTable::getStudentInfos(int &min, int &max, int &teamCount) const {
     if (teamList.getSize() > 0 && teamList.getHead()->data.key == Student::NO_GROUP) {
         --teamCount;
     }
-
 }
