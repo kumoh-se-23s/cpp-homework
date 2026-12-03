@@ -1,0 +1,84 @@
+--------- AdStudent List ---------
+[ShortTermEdu] Adam(S00004) CAD MECA 010-3738-5465
+[EmployeeEdu] Alex(E00002) ZigTop PM CMS 010-7895-6587
+[EmployeeEdu] Ben(E00001) Hexagon Staff SuperCom 010-1234-5678
+[Gifted] Cathy(230602) HyunggokMid Info 010-9999-8888 Jeny(010-9898-8888)
+[LifeLong] Daniel(Y240134) Yoga 160000 010-9876-4545
+[LifeLong] Henry(23144) Golf 400000 010-1212-3434
+[ShortTermEdu] Jack(S00001) Info CS 010-4567-9876
+[Gifted] Jimin(220107) HaemaruEle MathEle 010-4535-7544 Diana(010-9865-7544)
+[Gifted] Kathy(J240209) BonggokEle ScienceEle 010-9876-5432 Monica(010-7546-5431)
+
+[1] View all / [2] Search / [3] Insert New / [4] Modify / [5] Delete / [6] Exit : 2
+Input Course : Info
+[Gifted] Cathy(230602) HyunggokMid Info 010-9999-8888 Jeny(010-9898-8888)
+[ShortTermEdu] Jack(S00001) Info CS 010-4567-9876
+
+[1] View all / [2] Search / [3] Insert New / [4] Modify / [5] Delete / [6] Exit : 3
+Input: Gifted 230602 Jisuk SongjungMid Info 010-2345-6543 Emile 010-7845-6565
+<ERROR> The same ID already exists.
+
+[1] View all / [2] Search / [3] Insert New / [4] Modify / [5] Delete / [6] Exit : 3
+Input: Gifted 240614 Jisu GumiMid Info 010-2345-6543 Emile 010-7845-6565
+<INSERT> [Gifted] Jisu(240614) GumiMid Info 010-2345-6543 Emile(010-7845-6565)
+
+[1] View all / [2] Search / [3] Insert New / [4] Modify / [5] Delete / [6] Exit : 3
+Input: EmployeeEdu Roxy OneTech Senior SuperCom 010-7843-1275
+<INSERT> [EmployeeEdu] Roxy(E00003) OneTech Senior SuperCom 010-7843-1275
+
+[1] View all / [2] Search / [3] Insert New / [4] Modify / [5] Delete / [6] Exit : 4
+Input ID or Phone Number(XXX-XXXX-XXXX): 010-1212-1234
+<ERROR> ID or Phone Number is invalid
+
+[1] View all / [2] Search / [3] Insert New / [4] Modify / [5] Delete / [6] Exit : 4
+Input ID or Phone Number(XXX-XXXX-XXXX): 010-1212-3434
+Current: [LifeLong] Henry(23144) Golf 400000 010-1212-3434
+Input Modified Info with Course Amount Tel
+Yoga 160000 010-1212-3434
+<UPDATE> [LifeLong] Henry(23144) Yoga 160000 010-1212-3434
+
+[1] View all / [2] Search / [3] Insert New / [4] Modify / [5] Delete / [6] Exit : 4
+Input ID or Phone Number(XXX-XXXX-XXXX): S00004
+Current: [ShortTermEdu] Adam(S00004) CAD MECA 010-3738-5465
+Input Modified Info with Course Dept Tel
+SuperCom CS 010-3738-5465
+<UPDATE> [ShortTermEdu] Adam(S00004) SuperCom CS 010-3738-5465
+
+[1] View all / [2] Search / [3] Insert New / [4] Modify / [5] Delete / [6] Exit : 4
+Input ID or Phone Number(XXX-XXXX-XXXX): E00002
+Current: [EmployeeEdu] Alex(E00002) ZigTop PM CMS 010-7895-6587
+Input Modified Info with Company Position Course Tel
+ZigTop Director CMS 010-7895-6587
+<UPDATE> [EmployeeEdu] Alex(E00002) ZigTop Director CMS 010-7895-6587
+
+[1] View all / [2] Search / [3] Insert New / [4] Modify / [5] Delete / [6] Exit : 4
+Input ID or Phone Number(XXX-XXXX-XXXX): 010-9999-8888
+Current: [Gifted] Cathy(230602) HyunggokMid Info 010-9999-8888 Jeny(010-9898-8888)
+Input Modified Info with School Course Tel ParentName ParentTel
+SangjuMid Info 010-9999-8888 Jeny 010-9898-8888
+<UPDATE> [Gifted] Cathy(230602) SangjuMid Info 010-9999-8888 Jeny(010-9898-8888)
+
+[1] View all / [2] Search / [3] Insert New / [4] Modify / [5] Delete / [6] Exit : 5
+Input ID or Phone Number(XXX-XXXX-XXXX): 010-1212-1234
+<ERROR> ID or Phone Number is invalid
+
+[1] View all / [2] Search / [3] Insert New / [4] Modify / [5] Delete / [6] Exit : 5
+Input ID or Phone Number(XXX-XXXX-XXXX): S00001
+[ShortTermEdu] Jack(S00001) Info CS 010-4567-9876 will be deleted. OK? [Y/N] Y
+<DELETE> [ShortTermEdu] Jack(S00001) Info CS 010-4567-9876
+
+[1] View all / [2] Search / [3] Insert New / [4] Modify / [5] Delete / [6] Exit : 1
+[ShortTermEdu] Adam(S00004) SuperCom CS 010-3738-5465
+[EmployeeEdu] Alex(E00002) ZigTop Director CMS 010-7895-6587
+[EmployeeEdu] Ben(E00001) Hexagon Staff SuperCom 010-1234-5678
+[Gifted] Cathy(230602) SangjuMid Info 010-9999-8888 Jeny(010-9898-8888)
+[LifeLong] Daniel(Y240134) Yoga 160000 010-9876-4545
+[LifeLong] Henry(23144) Yoga 160000 010-1212-3434
+[Gifted] Jimin(220107) HaemaruEle MathEle 010-4535-7544 Diana(010-9865-7544)
+[Gifted] Jisu(240614) GumiMid Info 010-2345-6543 Emile(010-7845-6565)
+[Gifted] Kathy(J240209) BonggokEle ScienceEle 010-9876-5432 Monica(010-7546-5431)
+[EmployeeEdu] Roxy(E00003) OneTech Senior SuperCom 010-7843-1275
+
+[1] View all / [2] Search / [3] Insert New / [4] Modify / [5] Delete / [6] Exit : 6
+W/w to save changes to TestCase1, C/c otherwise: C
+--------- Exit without Saving ---------
