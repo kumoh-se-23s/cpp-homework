@@ -87,7 +87,6 @@ void OwningLinkedList<E>::insert(E *element, const std::function<int(const E &le
 
     if (this->m_head == nullptr) {
         this->link_first_node(new_node);
-        ++this->m_size;
 
     } else {
         DoubleConnectNode<E> *insert_after = this->find_insert_after(*element, comparator);
