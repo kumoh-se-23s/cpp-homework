@@ -42,7 +42,7 @@ void ShortTermEduStudent::modify(istream& in) {
 
 MyString ShortTermEduStudent::getNextKey() {
     MyString key = MyString(6);
-    key += "E";
+    key += "S";
     key += itos(++keyValue).padding(5, '0');
     return key;
 }
