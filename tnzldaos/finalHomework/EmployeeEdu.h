@@ -10,6 +10,8 @@ class EmployeeEdu : public AdStudent {
     string companyName;
     string position;
 
+    string generateId();
+
 public:
     EmployeeEdu(string id,string name,string course,string phoneNumber, string companyName, string position);
     EmployeeEdu(string name,string course,string phoneNumber, string companyName, string position);
@@ -30,6 +32,7 @@ public:
     void printModifyPrompt() const override;
     void printType() const override;
     void printInfo() const override;
+    string writeTo() const override;
 };
 
 

@@ -5,16 +5,36 @@
 
 int ShortTermEdu::lastId = 0;
 
+string ShortTermEdu::generateId()
+{
+    int tempNum = lastId;
+    int tempNumPosition = 0;
+    while (tempNum > 9)
+    {
+        tempNum = tempNum / 10;
+        tempNumPosition++;
+    }
+
+    string resultId = "S";
+    for (int i = 0 ; i < 4 - tempNumPosition ; i++)
+    {
+        resultId = resultId + "0";
+    }
+    resultId = resultId + to_string(lastId + 1);
+    lastId = lastId + 1;
+    return resultId;
+}
+
 ShortTermEdu::ShortTermEdu(string id, string name, string course, string phoneNumber, string programDepartment) : AdStudent(name, course, phoneNumber) {
     this->id = id;
     this->programDepartment = programDepartment;
 
-    lastId = lastId > stoi(id) ? stoi(id) : lastId;
+    lastId = lastId > stoi(id.substr(1)) ? lastId : stoi(id.substr(1));
 }
 
 ShortTermEdu::ShortTermEdu(string name, string course, string phoneNumber,string programDepartment): AdStudent(name, course, phoneNumber)
 {
-    this->id = this->id = to_string(lastId + 1);;
+    this->id = generateId();
     this->programDepartment = programDepartment;
 }
 
@@ -99,4 +119,9 @@ void ShortTermEdu::printInfo() const
     cout << "[ShortTermEdu] " << getName() << "(" << getId() << ") "
          << getCourse() << " " << programDepartment << " "
          << getPhoneNumber();
+}
+
+string ShortTermEdu::writeTo() const {
+    return "ShortTermEdu " + id + " " + getName() + " " + getCourse() + " "
+         + programDepartment + " " + getPhoneNumber();
 }

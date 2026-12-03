@@ -31,4 +31,5 @@ public:
 
     virtual void printType() const = 0;
     virtual void printInfo() const = 0;
+    virtual string writeTo() const = 0;
 };

@@ -16,8 +16,10 @@ void StudentManageSystem::run(int argc, char* argv[])
     MyLinkedList<AdStudent> students;
     initializeProgram(argc, argv, students);
 
-    cout << "*********************************************" << endl;
-    cout << "--------- AdStudent List ---------" << endl;
+    const string borderLine = "*********************************************";
+
+    cout << borderLine << endl;
+    cout << "--------- AdStudent List  ---------" << endl;
     viewAll(students);
 
     string fileName = (argc >= 2) ? argv[1] : "";
@@ -81,12 +83,13 @@ void StudentManageSystem::run(int argc, char* argv[])
                 if (saveChoice == 'W' || saveChoice == 'w')
                 {
                     exitProgram(students, fileName);
-                    cout << "--------- Save changes and Exit ---------\n";
+                    cout << "---------  Save changes and Exit ---------\n";
                 }
                 else
                 {
-                    cout << "--------- Exit without Saving ---------\n";
+                    cout << "---------  Exit without Saving  ---------\n";
                 }
+                cout << borderLine << endl;
                 return;
             }
         }
@@ -120,7 +123,6 @@ AdStudent* StudentManageSystem::parse(string line)
     MyArrayList<string>* parts = split(line);
     AdStudent* student = nullptr;
 
-    // 파일 형식: Gifted ID Name School Course Tel ParentName ParentTel
     if (parts->get(0) == "Gifted")
     {
         student = new GiftedStudent(
@@ -128,7 +130,6 @@ AdStudent* StudentManageSystem::parse(string line)
             parts->get(3), parts->get(6), parts->get(7)
         );
     }
-    // 파일 형식: LifeLong ID Name Course Fee Tel
     else if (parts->get(0) == "LifeLong")
     {
         student = new LifeLongStudent(
@@ -136,21 +137,39 @@ AdStudent* StudentManageSystem::parse(string line)
             parts->get(4)
         );
     }
-    // 파일 형식: EmployeeEdu ID Name Company Position Course Tel
     else if (parts->get(0) == "EmployeeEdu")
     {
-        student = new EmployeeEdu(
-            parts->get(1), parts->get(2), parts->get(5), parts->get(6),
-            parts->get(3), parts->get(4)
-        );
+        if (parts->getSize() == 6)
+        {
+            student = new EmployeeEdu(
+                parts->get(1), parts->get(4), parts->get(5),
+                parts->get(2), parts->get(3)
+            );
+        }
+        else
+        {
+            student = new EmployeeEdu(
+                parts->get(1), parts->get(2), parts->get(5), parts->get(6),
+                parts->get(3), parts->get(4)
+            );
+        }
     }
-    // 파일 형식: ShortTermEdu ID Name Course Dept Tel
     else if (parts->get(0) == "ShortTermEdu")
     {
-        student = new ShortTermEdu(
-            parts->get(1), parts->get(2), parts->get(3), parts->get(5),
-            parts->get(4)
-        );
+        if (parts->getSize() == 5)
+        {
+            student = new ShortTermEdu(
+                parts->get(1), parts->get(2), parts->get(4),
+                parts->get(3)
+            );
+        }
+        else
+        {
+            student = new ShortTermEdu(
+                parts->get(1), parts->get(2), parts->get(3), parts->get(5),
+                parts->get(4)
+            );
+        }
     }
 
     delete parts;
@@ -227,12 +246,17 @@ void StudentManageSystem::modifyStudent(MyLinkedList<AdStudent>& students, const
         getline(cin >> ws, line);
         MyArrayList<string>* parts = split(line);
         findStudent->modify(*parts);
+        delete parts;
 
         AdStudent* modifiedStudent = findStudent->clone();
 
-        students.deleteNode(findStudent->getPhoneNumber());
-
+        students.deleteNode(findStudent->getId());
         students.sortedInsert(modifiedStudent);
+
+        cout << "<UPDATE> ";
+        modifiedStudent->printInfo();
+        cout << '\n';
+        return;
     }
 
     cout << "<ERROR> ID or Phone Number is invalid\n";
@@ -240,9 +264,38 @@ void StudentManageSystem::modifyStudent(MyLinkedList<AdStudent>& students, const
 
 void StudentManageSystem::deleteStudent(MyLinkedList<AdStudent>& students, const string& input)
 {
-    students.deleteNode(input);
+    AdStudent* findStudent = students.find(input);
+
+    if (findStudent != nullptr)
+    {
+        char agree;
+        findStudent->printInfo();
+        cout << " will be deleted. OK? [Y/N] ";
+        cin >> agree;
+        if (toupper(agree) == 'Y')
+        {
+            cout << "<DELETE> ";
+            findStudent->printInfo();
+            cout << '\n';
+            students.deleteNode(input);
+        }
+        return;
+    }
+
+    cout << "<ERROR> ID or Phone Number is invalid\n";
 }
 
 void StudentManageSystem::exitProgram(MyLinkedList<AdStudent>& students, const string& fileName)
 {
+    ofstream out(fileName);
+    if (!out.is_open())
+    {
+        cout << "<ERROR> Could not open file " << fileName << endl;
+        return;
+    }
+
+    for (AdStudent* student : students)
+    {
+        out << student->writeTo() << endl;
+    }
 }

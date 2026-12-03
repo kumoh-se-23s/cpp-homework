@@ -87,3 +87,7 @@ void LifeLongStudent::printInfo() const
          << getCourse() << " " << paidCourseFee << " "
          << getPhoneNumber();
 }
+string LifeLongStudent::writeTo() const {
+    return "LifeLong " + id + " " + getName() + " " + getCourse() + " "
+         + paidCourseFee + " " + getPhoneNumber();
+}

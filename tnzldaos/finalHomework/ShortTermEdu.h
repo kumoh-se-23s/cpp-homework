@@ -9,6 +9,8 @@ class ShortTermEdu : public AdStudent {
     string id;
     string programDepartment;
 
+    string generateId();
+
 public:
     ShortTermEdu(string id, string name, string course, string phoneNumber,string programDepartment);
     ShortTermEdu(string name, string course, string phoneNumber,string programDepartment);
@@ -27,6 +29,7 @@ public:
     void printModifyPrompt() const override;
     void printType() const override;
     void printInfo() const override;
+    string writeTo() const override;
 };
 
 

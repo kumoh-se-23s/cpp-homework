@@ -33,6 +33,7 @@ public:
     void printModifyPrompt() const override;
     void printType() const override;
     void printInfo() const override;
+    string writeTo() const override;
 };
 
 

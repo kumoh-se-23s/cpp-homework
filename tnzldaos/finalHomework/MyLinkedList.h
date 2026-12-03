@@ -25,11 +25,12 @@ public:
     ~MyLinkedList()
     {
         Node* prevNode = head;
-        Node* nextNode = head;
+        Node* currentNode = head;
 
-        while (nextNode != nullptr)
+        while (currentNode != nullptr)
         {
-            nextNode = prevNode->next;
+            prevNode = currentNode;
+            currentNode = currentNode->next;
 
             delete prevNode->object;
             delete prevNode;
@@ -90,13 +91,22 @@ public:
         Node* prevNode = head;
         Node* currentNode = head;
 
+        if (*head->object == input)
+        {
+            head = head->next;
+            delete currentNode->object;
+            delete currentNode;
+            return;
+        }
+
         while (currentNode != nullptr)
         {
-            if (*(currentNode->object) == input)
+            if (*currentNode->object == input)
             {
                 prevNode->next = currentNode->next;
                 delete currentNode->object;
                 delete currentNode;
+                return;
             }
 
             prevNode = currentNode;

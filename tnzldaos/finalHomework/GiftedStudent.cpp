@@ -111,3 +111,9 @@ void GiftedStudent::printInfo() const
          << middleSchoolName << " " << getCourse() << " " << getPhoneNumber() << " "
          << parentName << "(" << parentPhoneNumber << ")";
 }
+
+string GiftedStudent::writeTo() const {
+    return "Gifted " + id + " " + getName() + " " + middleSchoolName + " "
+         + getCourse() + " " + getPhoneNumber() + " "
+         + parentName + " " + parentPhoneNumber;
+}
